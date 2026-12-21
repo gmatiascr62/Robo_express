@@ -16,8 +16,10 @@ func _get_name() -> String:
 	return "RoboAdMob"
 
 
+## Only when the AdMob binaries exist: a plain (non-Gradle) export must not
+## see an Android plugin, or Godot refuses to export.
 func _supports_platform(platform: EditorExportPlatform) -> bool:
-	return platform is EditorExportPlatformAndroid
+	return platform is EditorExportPlatformAndroid and libraries_present()
 
 
 static func libraries_present() -> bool:

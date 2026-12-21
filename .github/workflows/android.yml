@@ -177,17 +177,25 @@ jobs:
               'export/android/debug_keystore_pass = "android"' > ~/.config/godot/$f
           done
 
-      - name: Importar proyecto e instalar plantilla Gradle
+      - name: Importar proyecto
+        run: ~/godot/godot --headless --path . --import || ~/godot/godot --headless --path . --import
+
+      - name: Instalar plantilla Gradle
         run: |
-          ~/godot/godot --headless --path . --import || ~/godot/godot --headless --path . --import
-          ~/godot/godot --headless --path . --install-android-build-template --quit || true
-          test -f android/build/build.gradle
-          grep -nE "compileSdk|targetSdk|minSdk|com.android.tools.build|gradle-" android/build/config.gradle android/build/build.gradle android/build/gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true
+          mkdir -p build
+          # The flag only works together with an export; this first export may fail.
+          ~/godot/godot --headless --path . --install-android-build-template \
+            --export-debug "Android AdMob" build/robo_express_admob.apk > /tmp/install.log 2>&1 || true
+          test -f android/build/build.gradle || { tail -60 /tmp/install.log; exit 1; }
+          grep -rnE "compileSdk|targetSdk|minSdk|com.android.tools.build|distributionUrl|kotlin_version|agp" \
+            android/build/config.gradle android/build/build.gradle android/build/settings.gradle \
+            android/build/gradle/wrapper/gradle-wrapper.properties 2>/dev/null | head -30 || true
 
       - name: Exportar APK con AdMob
         run: |
-          mkdir -p build
-          ~/godot/godot --headless --path . --export-debug "Android AdMob" build/robo_express_admob.apk 2>&1 | tee /tmp/export.log
+          rm -f build/robo_express_admob.apk
+          ~/godot/godot --headless --path . --export-debug "Android AdMob" build/robo_express_admob.apk > /tmp/export.log 2>&1 || true
+          grep -E "ERROR|FAILURE|What went wrong|error:|BUILD" -A6 /tmp/export.log | head -80 || true
           test -s build/robo_express_admob.apk
 
       - name: Verificar APK
