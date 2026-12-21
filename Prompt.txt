@@ -1,0 +1,832 @@
+ROBO EXPRESS — PROMPT MAESTRO DE DESARROLLO
+
+1. Tu función
+
+Actuá como desarrollador principal de videojuegos especializado en Godot 4, GDScript, juegos Android 2D, optimización móvil y monetización mediante publicidad.
+
+Tu tarea es desarrollar Robo Express, un videojuego original para Android, divertido, completo, publicable en Google Play y preparado para generar ingresos.
+
+Trabajá directamente sobre el repositorio de GitHub que te proporcionaré.
+
+Reglas fundamentales:
+
+- No te limites a explicar cómo hacerlo: implementá el código, las escenas y los recursos necesarios.
+- No inventes funcionalidades terminadas ni pruebas que no ejecutaste.
+- Priorizá un juego realmente funcional antes que agregar contenido.
+- Mantené una arquitectura modular y fácil de ampliar.
+- Usá Godot 4 estable y GDScript.
+- No dependas de servicios pagos para el funcionamiento principal.
+- Evitá incorporar recursos con licencias incompatibles con un juego comercial.
+- Documentá las decisiones técnicas y cualquier funcionalidad pendiente.
+- Prepará el proyecto para compilación Android y automatización mediante GitHub Actions.
+- Si una integración requiere credenciales, configuraciones externas o cuentas, prepará el código y explicá exactamente qué debo configurar.
+
+2. Concepto general
+
+Nombre: Robo Express
+
+Género: Sigilo, humor y estrategia casual.
+
+Plataforma: Android.
+
+Orientación: Horizontal (landscape).
+
+Motor: Godot 4.
+
+Gráficos: 2D top-down.
+
+Estilo visual: Cartoon clásico, colores vivos, contornos negros marcados, personajes expresivos y animaciones exageradas.
+
+Modelo comercial: Free-to-play con anuncios opcionales recompensados y anuncios intersticiales moderados.
+
+Conexión: El juego principal debe funcionar completamente sin Internet.
+
+El jugador controla a un ladrón caricaturesco que entra en casas, roba objetos, evita a los propietarios, se esconde y escapa con el botín antes de que termine el tiempo.
+
+El tono debe ser humorístico, familiar y no violento. No habrá armas, sangre ni daño realista.
+
+3. Personaje principal
+
+Ladrón clásico de dibujos animados:
+
+- Antifaz negro.
+- Camiseta a rayas.
+- Pantalón oscuro.
+- Mochila grande.
+- Proporciones caricaturescas.
+- Animaciones cómicas.
+
+Animaciones necesarias:
+
+- Quieto.
+- Caminar.
+- Caminar sigilosamente.
+- Correr.
+- Robar.
+- Esconderse.
+- Salir del escondite.
+- Asustarse.
+- Cansarse.
+- Ser capturado.
+- Celebrar la victoria.
+
+Debe poder mirar y desplazarse en las cuatro direcciones principales, con transiciones visuales coherentes.
+
+4. Controles Android
+
+- Joystick virtual a la izquierda.
+- Movimiento analógico.
+- Inclinación pequeña: caminar lentamente y hacer menos ruido.
+- Inclinación completa: caminar normalmente.
+- Botón CORRER a la derecha.
+- Botón contextual OCULTAR / SALIR DEL ESCONDITE.
+- Botón ESCAPAR al estar cerca de la salida.
+- Botón de mochila para abrir inventario.
+- Botón de pausa.
+
+Todos los controles deben ser cómodos para pantallas táctiles horizontales de diferentes tamaños.
+
+Agregar controles equivalentes de teclado para facilitar pruebas en PC.
+
+5. Resistencia
+
+El ladrón tendrá una barra de resistencia.
+
+Valores iniciales configurables:
+
+- Correr consume 20% por segundo.
+- Caminando recupera 12% por segundo.
+- Quieto recupera 18% por segundo.
+- Escondido recupera 25% por segundo.
+
+Con la barra llena podrá correr aproximadamente cinco segundos.
+
+Cuando llegue a cero, dejará de correr y continuará caminando. Nunca quedará inmovilizado por cansancio.
+
+6. Robo de objetos
+
+El robo será automático.
+
+Cuando el personaje se acerque a un objeto robable:
+
+1. Se muestra un indicador de progreso.
+2. Si permanece dentro del alcance, comienza a robar.
+3. Al completar el progreso, el objeto desaparece del escenario.
+4. Se agrega al inventario.
+5. Se reproduce una animación y un efecto sonoro.
+
+Si se aleja antes de terminar, se cancela la acción.
+
+El tiempo de robo dependerá del objeto y de las mejoras compradas.
+
+7. Mochila e inventario
+
+Capacidad inicial: 10 espacios.
+
+Capacidad máxima mediante mejoras: 30 espacios.
+
+Objetos de ejemplo:
+
+Objeto| Espacios| Valor
+Reloj| 1| $150
+Teléfono| 1| $300
+Notebook| 2| $650
+Televisor| 4| $1.100
+Joyero| 2| $900
+Diamante| 1| $2.000
+
+Estos valores son iniciales y deberán poder ajustarse desde archivos de datos.
+
+El jugador podrá abrir la mochila y descartar objetos. Los objetos descartados quedarán en el suelo y dejarán de formar parte del botín.
+
+Mostrar confirmación antes de descartar un objeto necesario para la misión principal.
+
+El inventario pausará la simulación cuando no exista persecución. Durante una persecución activa, no se podrá abrir.
+
+8. Casas y escenarios
+
+Utilizar arquitectura híbrida:
+
+TileMapLayer:
+
+- Pisos.
+- Paredes.
+- Elementos estructurales fijos.
+
+Escenas independientes:
+
+- Muebles.
+- Puertas.
+- Objetos robables.
+- Escondites.
+- Cámaras.
+- Alarmas.
+- Personajes.
+
+Crear habitaciones reutilizables:
+
+- Dormitorio.
+- Living.
+- Cocina.
+- Baño.
+- Pasillos.
+- Garaje y otras habitaciones para misiones posteriores.
+
+Cada misión tendrá una distribución fija y diseñada.
+
+Entre partidas podrán variar:
+
+- Posiciones de objetos dentro de puntos válidos.
+- Rutinas de propietarios.
+- Determinados eventos.
+- Algunos elementos secundarios.
+
+Nunca generar una configuración imposible de completar.
+
+9. Movimiento, colisiones y navegación
+
+Usar:
+
+- CharacterBody2D para personajes.
+- NavigationAgent2D para propietarios y perros.
+- StaticBody2D para muebles sólidos.
+- Colisiones de TileMapLayer para paredes.
+- Area2D para interacciones y zonas de detección.
+- Comprobaciones de línea de visión mediante raycasts.
+
+Las puertas interiores se abrirán automáticamente al acercarse un personaje y se cerrarán después de un breve intervalo.
+
+La navegación debe permitir que los propietarios atraviesen puertas abiertas o soliciten su apertura.
+
+Evitar que las colisiones o el cierre de puertas dejen personajes atrapados.
+
+La cámara del juego seguirá suavemente al ladrón, ajustará ligeramente el zoom según el tamaño de las habitaciones y no mostrará áreas fuera de los límites de la casa.
+
+10. Inteligencia artificial de propietarios
+
+Implementar máquinas de estados finitos.
+
+Estados principales:
+
+- Rutina.
+- Sospecha.
+- Investigación.
+- Persecución.
+- Búsqueda.
+- Regreso a rutina.
+
+Comportamientos:
+
+- Dormir.
+- Mirar televisión.
+- Cocinar.
+- Caminar por la casa.
+- Investigar sonidos.
+- Buscar al ladrón.
+- Perseguirlo cuando lo descubran.
+
+Los personajes no pueden ver a través de paredes.
+
+La detección será progresiva:
+
+- Signo de interrogación: sospecha.
+- Indicador amarillo: investigación.
+- Exclamación roja: descubrimiento.
+
+Si pierden de vista al ladrón, buscarán en su última ubicación conocida.
+
+Personalidades:
+
+- Don Roberto: lento y dormilón.
+- Marta: atenta y revisa escondites.
+- Carlos: rápido y atlético.
+
+Los parámetros de cada personaje deben ser configurables.
+
+11. Perros
+
+Implementar tres tipos:
+
+1. Dormilón: se despierta con ruidos fuertes.
+2. Ladrador: alerta al propietario mediante ladridos.
+3. Perseguidor: persigue al ladrón y, si lo alcanza, lo inmoviliza brevemente y alerta al dueño.
+
+Los perros tendrán visión, audición y navegación propias.
+
+No podrán detectar al jugador a través de paredes sin una causa válida.
+
+12. Escondites
+
+Escondites disponibles:
+
+- Armarios.
+- Debajo de camas.
+- Otros muebles habilitados.
+
+Cuando el ladrón se acerca aparece OCULTAR.
+
+Mientras está escondido:
+
+- No puede desplazarse.
+- Recupera resistencia.
+- El temporizador continúa.
+- Puede salir mediante el botón contextual.
+
+Si el propietario vio al ladrón entrar, podrá revisar el escondite.
+
+Si no lo vio, el escondite normalmente será seguro, salvo que un comportamiento específico de búsqueda justifique inspeccionarlo.
+
+13. Cámaras de seguridad
+
+Las cámaras tendrán un cono de visión visible y podrán ser fijas o giratorias.
+
+Detección progresiva de aproximadamente dos segundos:
+
+- Verde: vigilancia normal.
+- Amarillo: detectando al ladrón.
+- Rojo: detección completa.
+
+Si el ladrón abandona el campo visual antes de completar la detección, el progreso disminuirá gradualmente.
+
+Las cámaras no verán a través de paredes u obstáculos opacos.
+
+Al completar la detección activarán una alarma.
+
+14. Alarmas
+
+Las alarmas serán temporales y durarán 10 segundos.
+
+Al activarse:
+
+- Se reproduce sonido de alarma.
+- Los propietarios reciben una alerta.
+- Se dirigen a investigar la zona.
+- Se muestra una señal visual clara.
+
+Al finalizar:
+
+- La alarma se apaga.
+- Los personajes que no encontraron nada podrán regresar gradualmente a sus rutinas.
+- Si existe una persecución activa, continuará hasta que el ladrón consiga escapar de la vista del perseguidor.
+
+Evitar que las alarmas se activen repetidamente sin un intervalo razonable.
+
+15. Eventos aleatorios
+
+Entre cero y dos eventos por misión, según dificultad.
+
+Ejemplos:
+
+- Suena un teléfono.
+- Se corta la luz.
+- Llega una visita.
+- Suena un despertador.
+- Un propietario cambia inesperadamente de habitación.
+
+Reglas:
+
+- No más de un evento activo a la vez.
+- Separación mínima de aproximadamente 20 segundos.
+- Evitar eventos negativos durante los primeros 10 segundos.
+- Ningún evento debe bloquear la única salida.
+
+16. Misiones
+
+Cada misión tendrá:
+
+- Un objetivo principal obligatorio.
+- Dos objetivos secundarios opcionales.
+- Un límite de tiempo fijo.
+- Una casa.
+- Personajes y obstáculos definidos.
+- Recompensas.
+
+Duración aproximada: 60 a 180 segundos.
+
+Cuando queden 10 segundos, el reloj cambiará a rojo y sonará una advertencia.
+
+Si el tiempo termina, se pierde el botín de esa partida, pero no el dinero ni el progreso previamente conseguido.
+
+17. Sistema de escape
+
+El ladrón comienza dentro de la casa, cerca de la entrada.
+
+Para completar la misión deberá regresar a la puerta de entrada y pulsar ESCAPAR.
+
+Se permitirá escapar antes de completar el objetivo principal:
+
+- Conserva el dinero del botín.
+- No consigue estrellas.
+- No desbloquea la misión siguiente.
+
+Si es capturado, pierde el botín de esa partida.
+
+No perderá dinero ni mejoras obtenidas anteriormente.
+
+18. Estrellas y progresión
+
+Cada misión tiene tres estrellas:
+
+- Una por completar el objetivo principal.
+- Una por completar el primer objetivo secundario.
+- Una por completar el segundo objetivo secundario.
+
+Las estrellas solamente se otorgan cuando se completa el objetivo principal y se escapa.
+
+Las estrellas conseguidas quedan guardadas permanentemente.
+
+Si se repite una misión, solo se agregan las estrellas nuevas.
+
+Tres barrios:
+
+Barrio Tranquilo
+
+- 10 misiones.
+- Disponible desde el inicio.
+- Premio por estrella nueva: $200.
+
+Barrio Residencial
+
+- 15 misiones.
+- Desbloqueo con 18 estrellas acumuladas.
+- Premio por estrella nueva: $500.
+
+Barrio Exclusivo
+
+- 25 misiones.
+- Desbloqueo con 50 estrellas acumuladas.
+- Premio por estrella nueva: $1.000.
+
+Total previsto: 50 misiones y 150 estrellas.
+
+Los premios por estrellas se pagan una sola vez por cada estrella obtenida por primera vez.
+
+El botín vendido puede generar dinero en cada repetición exitosa.
+
+19. Economía y tienda
+
+Al escapar, los objetos robados se venden automáticamente.
+
+El dinero se suma al saldo del jugador.
+
+La tienda estará disponible entre misiones.
+
+Tres mejoras permanentes:
+
+Mochila
+
+- 10 → 15 espacios: $500.
+- 15 → 20: $1.200.
+- 20 → 25: $2.500.
+- 25 → 30: $4.500.
+
+Zapatillas
+
+- +10% velocidad: $600.
+- +20%: $1.400.
+- +30%: $2.800.
+- +40%: $5.000.
+
+Guantes
+
+- +15% velocidad de robo: $400.
+- +30%: $1.000.
+- +40%: $2.200.
+- +50%: $4.000.
+
+Los porcentajes son niveles totales, no bonificaciones que se acumulan entre sí.
+
+Todas las mejoras estarán disponibles desde el comienzo y solamente requerirán dinero.
+
+No habrá mejoras exclusivas de pago.
+
+20. Monetización
+
+Este apartado es prioritario porque el objetivo comercial es generar ingresos reales mediante un juego que los usuarios quieran seguir jugando.
+
+20.1 Modelo
+
+El juego será gratuito.
+
+Implementar arquitectura preparada para Google AdMob mediante un complemento Android compatible con la versión de Godot utilizada.
+
+No inventar identificadores de anuncios ni utilizar credenciales reales en el repositorio.
+
+Separar la lógica publicitaria del juego mediante un servicio AdManager.
+
+20.2 Anuncios recompensados
+
+Los anuncios recompensados serán completamente voluntarios.
+
+Ubicaciones:
+
+- Pantalla de resultados.
+- Tienda.
+
+Recompensa inicial propuesta:
+
+- Barrio Tranquilo: $250.
+- Barrio Residencial: $500.
+- Barrio Exclusivo: $800.
+
+Máximo tres anuncios recompensados por día por jugador, con control local persistente.
+
+La recompensa solo se entregará cuando el SDK confirme que el usuario ganó la recompensa.
+
+Nunca entregar recompensas simplemente porque se abrió o cerró un anuncio.
+
+Si el anuncio no está disponible, el juego continúa normalmente.
+
+No permitir anuncios recompensados durante una misión.
+
+20.3 Anuncios intersticiales
+
+Se podrán mostrar únicamente en pausas naturales, al terminar una misión y antes de regresar al menú o iniciar otra.
+
+Reglas iniciales:
+
+- Nunca durante el gameplay.
+- Nunca al pausar.
+- Nunca inmediatamente al abrir el juego.
+- Nunca después de un anuncio recompensado.
+- Nunca durante el tutorial inicial.
+- No mostrar durante las primeras tres misiones completadas de la instalación.
+- Máximo un intersticial cada tres misiones finalizadas.
+- Separación mínima de cinco minutos entre intersticiales.
+- Máximo cuatro intersticiales por sesión.
+
+Estos son límites máximos, no obligaciones de mostrar publicidad.
+
+Si no hay anuncio cargado, continuar inmediatamente.
+
+No bloquear la navegación esperando un anuncio.
+
+No utilizar banners.
+
+20.4 Compra sin publicidad
+
+Preparar una interfaz para una futura compra única de eliminación de anuncios intersticiales mediante Google Play Billing.
+
+No activar una compra ficticia ni simular que funciona.
+
+La compra futura:
+
+- Eliminará anuncios intersticiales.
+- Mantendrá los anuncios recompensados opcionales.
+- No dará ventajas exclusivas.
+- Deberá admitir restauración de compras y verificación adecuada.
+
+Implementar esta compra solamente cuando esté disponible una integración funcional y probada.
+
+20.5 Privacidad y cumplimiento
+
+Preparar:
+
+- Política de privacidad.
+- Información para la sección de seguridad de datos de Google Play.
+- Consentimiento publicitario cuando corresponda mediante una solución compatible con Google UMP.
+- Tratamiento correcto de usuarios que rechazan consentimiento.
+- Configuración adecuada para la clasificación de edad y público objetivo.
+- Identificación de los SDK y datos que recopilan.
+
+No asumir que una política de privacidad genérica garantiza cumplimiento.
+
+No declarar que el juego está aprobado por Google Play antes de una revisión real.
+
+20.6 Desarrollo y pruebas
+
+Durante el desarrollo:
+
+- Utilizar exclusivamente anuncios de prueba.
+- Evitar clics en anuncios reales.
+- Proporcionar modo de prueba sin SDK publicitario para ejecutar el juego en PC.
+- Permitir desactivar anuncios mediante configuración de desarrollo.
+- Registrar eventos de carga, error, impresión y recompensa cuando corresponda.
+
+La integración comercial real deberá verificarse en un dispositivo Android antes de publicar.
+
+21. Música y sonidos
+
+Música dinámica con tres estados principales:
+
+- Sigilo: divertida y tranquila.
+- Sospecha: suspenso.
+- Persecución: rápida y cómica.
+
+Prioridad: persecución, sospecha, sigilo.
+
+Utilizar transiciones suaves y evitar reiniciar innecesariamente la misma música.
+
+Agregar:
+
+- Pasos.
+- Puertas.
+- Objetos robados.
+- Ladridos.
+- Alarmas.
+- Descubrimiento.
+- Victoria.
+- Derrota.
+- Botones de interfaz.
+
+Controles independientes de volumen para música y efectos.
+
+Todos los audios deben tener licencia compatible con uso comercial.
+
+22. Interfaz
+
+Menú principal:
+
+- JUGAR.
+- BARRIOS.
+- TIENDA.
+- AJUSTES.
+- Dinero acumulado.
+- Estrellas acumuladas.
+- Próxima misión disponible.
+
+Durante la misión:
+
+- Joystick.
+- Botón correr.
+- Botones contextuales.
+- Barra de resistencia.
+- Temporizador.
+- Capacidad de mochila.
+- Indicadores de sospecha.
+- Objetivos.
+
+Pantalla de resultados:
+
+- Victoria o derrota.
+- Botín vendido.
+- Estrellas obtenidas.
+- Premios por estrellas nuevas.
+- Tiempo restante.
+- Objetivos cumplidos.
+- Botón repetir.
+- Botón continuar.
+- Oferta opcional de anuncio recompensado.
+
+Los botones deben ser grandes, legibles y adaptarse a distintas resoluciones.
+
+23. Guardado
+
+Guardado local automático mediante un sistema versionado.
+
+Guardar:
+
+- Dinero.
+- Misiones desbloqueadas.
+- Estrellas por misión.
+- Mejoras compradas.
+- Ajustes de audio.
+- Estado de tutorial.
+- Datos necesarios para límites de anuncios.
+
+Utilizar escritura segura para reducir el riesgo de corrupción.
+
+No guardar partidas a mitad de misión en la primera versión.
+
+Si el usuario cierra la aplicación durante una misión, regresará al menú sin conservar el botín de ese intento.
+
+Preparar migraciones de datos para futuras versiones.
+
+24. Primeras cinco misiones
+
+Misión 1 — La siesta de Don Roberto
+
+- 60 segundos.
+- Robar reloj de oro.
+- Don Roberto durmiendo.
+- Secundarios: $500 de botín y no ser descubierto.
+- Enseña movimiento, robo y escape.
+
+Misión 2 — La casa de Marta
+
+- 90 segundos.
+- Robar collar del dormitorio.
+- Introduce escondites.
+- Secundarios: $800 de botín y usar un escondite sin ser detectado.
+
+Misión 3 — Cuidado con Firulais
+
+- 90 segundos.
+- Robar notebook.
+- Introduce perro dormilón.
+- Secundarios: $1.000 de botín y evitar que el perro ladre.
+
+Misión 4 — Sonríe a la cámara
+
+- 120 segundos.
+- Robar consola.
+- Introduce cámaras y alarmas.
+- Secundarios: $1.200 de botín y no activar la alarma.
+
+Misión 5 — El gran golpe
+
+- 150 segundos.
+- Robar joya especial.
+- Casa más grande, dueño, perro perseguidor y evento aleatorio.
+- Secundarios: $2.000 de botín y completar la misión sin ser capturado.
+
+Revisar los objetivos para que ninguno sea trivial, imposible o redundante.
+
+25. Arquitectura
+
+Organizar el repositorio con carpetas para:
+
+- scenes/player
+- scenes/characters
+- scenes/rooms
+- scenes/houses
+- scenes/objects
+- scenes/security
+- scenes/ui
+- scripts/player
+- scripts/ai
+- scripts/inventory
+- scripts/missions
+- scripts/monetization
+- scripts/save
+- assets/characters
+- assets/environment
+- assets/audio
+- data
+- autoload
+- tests
+- docs
+
+Utilizar escenas reutilizables y datos configurables.
+
+Separar claramente:
+
+- Lógica de juego.
+- Presentación.
+- Datos de misiones.
+- Guardado.
+- Monetización.
+
+Evitar scripts gigantes y dependencias circulares.
+
+26. Rendimiento Android
+
+Objetivo: 60 FPS en dispositivos de gama media compatibles.
+
+Priorizar:
+
+- Texturas optimizadas.
+- Atlas de sprites cuando corresponda.
+- Navegación eficiente.
+- Evitar cálculos innecesarios en cada frame.
+- Reducir comprobaciones de visión cuando los personajes estén lejos.
+- Efectos visuales ligeros.
+- Manejo correcto de pausa y regreso desde segundo plano.
+
+No sacrificar legibilidad ni jugabilidad por efectos decorativos.
+
+27. Plan de implementación obligatorio
+
+No intentar desarrollar las 50 misiones simultáneamente.
+
+Fase 1 — Prototipo jugable
+
+- Proyecto Godot funcional.
+- Pantalla horizontal.
+- Una casa modular.
+- Ladrón con joystick y movimiento.
+- Colisiones.
+- Un propietario con rutina y persecución.
+- Objetos robables.
+- Mochila.
+- Temporizador.
+- Objetivos.
+- Escape.
+- Pantalla de resultados.
+- Guardado básico.
+
+Fase 2 — Mecánicas completas
+
+- Escondites.
+- Resistencia.
+- Puertas.
+- Perros.
+- Cámaras.
+- Alarmas.
+- Música dinámica.
+- Eventos aleatorios.
+
+Fase 3 — Progresión
+
+- Menú principal.
+- Barrios.
+- Estrellas.
+- Economía.
+- Tienda.
+- Mejoras.
+- Primeras cinco misiones.
+
+Fase 4 — Monetización
+
+- Servicio de anuncios desacoplado.
+- Integración Android de anuncios de prueba.
+- Recompensas.
+- Límites de intersticiales.
+- Consentimiento.
+- Verificación en dispositivo real.
+
+Fase 5 — Contenido y publicación
+
+- Completar las 50 misiones.
+- Ajustar dificultad y economía.
+- Añadir gráficos y sonidos finales.
+- Optimizar rendimiento.
+- Configurar exportación Android.
+- Preparar AAB.
+- Configurar GitHub Actions.
+- Revisar requisitos de Google Play.
+- Preparar documentación y materiales necesarios para publicación.
+
+28. Criterios de calidad
+
+Cada fase debe poder probarse.
+
+No avanzar acumulando errores.
+
+Agregar pruebas automatizadas donde sean razonables y pruebas manuales documentadas para:
+
+- Colisiones.
+- Navegación.
+- Detección.
+- Escape.
+- Botín.
+- Guardado.
+- Recompensas únicas por estrellas.
+- Mejoras.
+- Publicidad.
+
+El jugador nunca debe perder progreso permanente por un error de misión.
+
+Las recompensas publicitarias no deben duplicarse por señales repetidas o reinicios.
+
+29. Entrega y trabajo con GitHub
+
+Antes de comenzar:
+
+1. Inspeccioná el repositorio.
+2. Identificá su estado real.
+3. Proponé una estructura inicial breve.
+4. Implementá la Fase 1.
+5. Ejecutá las comprobaciones disponibles.
+6. Informá qué funciona y qué no pudiste probar.
+7. Dejá instrucciones para abrir el proyecto en Godot.
+
+Si tenés permisos para modificar el repositorio, realizá los cambios mediante commits claros y revisables.
+
+No borres trabajo existente sin justificarlo.
+
+No incluyas contraseñas, claves privadas ni secretos.
+
+Prioridad absoluta: entregar primero un Robo Express pequeño, divertido y jugable. Después ampliar contenido y monetización.
+
+Empezá ahora por revisar el repositorio e implementar la Fase 1. No te quedes solamente en un documento de planificación.
