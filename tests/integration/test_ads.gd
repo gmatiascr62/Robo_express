@@ -148,3 +148,18 @@ func test_ads_can_be_disabled() -> void:
 	r.eq(res, [[false, 0]], "and never rewards")
 	# Restore the simulator for other suites.
 	await _setup("complete")
+
+
+func test_test_ads_flag_forces_google_test_units() -> void:
+	var cfg := {"use_test_ads": true, "android": {"rewarded_unit_id": "ca-app-pub-0000000000000000/1111111111"}}
+	r.check(AdMobProvider.unit_for(cfg, "rewarded") == "ca-app-pub-3940256099942544/5224354917",
+		"use_test_ads ignora el id configurado (bonificado)")
+	r.check(AdMobProvider.unit_for(cfg, "interstitial") == "ca-app-pub-3940256099942544/1033173712",
+		"use_test_ads ignora el id configurado (intersticial)")
+	cfg["use_test_ads"] = false
+	r.check(AdMobProvider.unit_for(cfg, "rewarded") == "ca-app-pub-0000000000000000/1111111111",
+		"sin use_test_ads usa el id configurado")
+	var shipped: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/ads.json"))
+	r.check(bool(shipped.get("use_test_ads", false)), "ads.json del repositorio usa anuncios de prueba")
+	r.check(String(shipped["android"]["app_id"]).begins_with("ca-app-pub-3940256099942544"),
+		"ads.json del repositorio solo tiene el App ID de prueba de Google")

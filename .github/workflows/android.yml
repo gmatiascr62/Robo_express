@@ -155,7 +155,8 @@ jobs:
           gh release view "$ADMOB_PLUGIN_TAG" --repo "$ADMOB_PLUGIN_REPO" --json assets --jq '.assets[].name' | head -40
           gh release download "$ADMOB_PLUGIN_TAG" --repo "$ADMOB_PLUGIN_REPO" \
             --pattern "poing-godot-admob-android-v${GODOT_VERSION}.zip" --dir /tmp/admob
-          sha256sum /tmp/admob/*.zip
+          # Suma verificada al integrar v4.1.0: si el archivo publicado cambia, falla.
+          echo "17a1c9365bf8bcbfe189b783ccd4cca246dc27f5a7f191505fe35fbc399eefdb  /tmp/admob/poing-godot-admob-android-v${GODOT_VERSION}.zip" | sha256sum -c -
           mkdir -p addons/admob/android/bin
           unzip -o -q /tmp/admob/*.zip -d addons/admob/android/bin
           find addons/admob -maxdepth 4 | sort

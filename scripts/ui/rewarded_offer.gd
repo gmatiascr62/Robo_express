@@ -7,6 +7,8 @@ extends VBoxContainer
 var placement := ""
 var amount := 0
 var on_granted: Callable
+## Set before adding to the tree when the offer sits on the art background.
+var on_dark := false
 var _button: Button
 var _note: Label
 var _busy := false
@@ -28,7 +30,7 @@ func _ready() -> void:
 	_button.add_theme_stylebox_override("normal", UiTheme.box(Color("8fc1e3")))
 	_button.add_theme_stylebox_override("hover", UiTheme.box(Color("8fc1e3").lightened(0.15)))
 	add_child(_button)
-	_note = UiTheme.label("", 18, UiTheme.INK.lightened(0.3))
+	_note = UiTheme.label("", 18, Color.WHITE if on_dark else UiTheme.INK.lightened(0.3), on_dark)
 	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_note)
 	AdManager.rewarded_availability_changed.connect(_refresh)
@@ -56,7 +58,7 @@ func _watch() -> void:
 		if granted:
 			_used = true
 			_note.text = "¡Recompensa recibida: +%s!" % Format.money(got)
-			_note.add_theme_color_override("font_color", UiTheme.GREEN.darkened(0.2))
+			_note.add_theme_color_override("font_color", UiTheme.GREEN.lightened(0.4) if on_dark else UiTheme.GREEN.darkened(0.2))
 			if on_granted.is_valid():
 				on_granted.call(got)
 		elif is_inside_tree():

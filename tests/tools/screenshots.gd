@@ -16,6 +16,10 @@ func _ready() -> void:
 	SaveManager.save_path = "user://shots_save.json"
 	SaveManager.delete_all()
 	GameState.data = SaveSchema.default_data()
+	if OS.get_environment("SHOT_ONLY") == "phase4":
+		await _phase4_shots()
+		get_tree().quit()
+		return
 	if OS.get_environment("SHOT_ONLY") == "phase3":
 		await _phase3_shots()
 		get_tree().quit()
@@ -169,6 +173,37 @@ func _phase3_shots() -> void:
 		get_tree().paused = false
 		m.queue_free()
 		await get_tree().process_frame
+
+
+func _phase4_shots() -> void:
+	GameState.data = SaveSchema.default_data()
+	GameState.data["money"] = 1200
+	await _wait(1.0)
+	var shop: Control = load("res://scenes/ui/shop.tscn").instantiate()
+	add_child(shop)
+	await _wait(0.4)
+	await _shot("30_shop_rewarded_offer")
+	shop.queue_free()
+	await get_tree().process_frame
+	var m: MissionController = MISSION_SCENE.instantiate()
+	m.mission_id = "m01"
+	m.seed_value = 7
+	add_child(m)
+	get_tree().current_scene = m
+	while m.phase != MissionController.Phase.PLAYING:
+		await get_tree().process_frame
+	m.hud.drive_player_input = false
+	m.finish("caught")
+	await _wait(1.6)
+	await _shot("31_results_rewarded_offer")
+	AdManager.show_rewarded("results", 250, func(_g: bool, _a: int) -> void: pass)
+	await _wait(1.0)
+	await _shot("32_simulated_rewarded_ad")
+	await _wait(5.0)
+	await _shot("33_simulated_rewarded_done")
+	get_tree().current_scene = null
+	get_tree().paused = false
+	m.queue_free()
 
 
 func _wait(seconds: float) -> void:

@@ -88,3 +88,34 @@ Marcar cada punto en PC y en un dispositivo Android antes de cerrar la fase.
 - [ ] M4: esperar a que la cámara gire para robar la consola sin alarma.
 - [ ] M5: Tornado persigue en la sala de trofeos; el ropero de la sala sirve para esperar.
 - [ ] Resultados: SIGUIENTE abre la misión siguiente; TIENDA abre la tienda.
+
+## Fase 4 — Anuncios
+
+Usar `robo_express-admob-apk` (anuncios de prueba reales de Google) salvo que se indique.
+Para ver el registro: `adb logcat -s godot | grep AdManager`.
+
+### Consentimiento
+- [ ] Primer inicio: fuera de Europa normalmente no aparece formulario (es lo esperado).
+- [ ] Ajustes → PRIVACIDAD DE ANUNCIOS aparece solo si hay formulario; al tocarlo se abre.
+- [ ] Rechazar en el formulario: el juego sigue y los anuncios (si hay) siguen funcionando.
+
+### Bonificados
+- [ ] Resultados: aparece "VER ANUNCIO: +$250" (Barrio Tranquilo) y "quedan N hoy".
+- [ ] El anuncio dice "Test Ad"; al verlo completo suma $250 y aparece el aviso.
+- [ ] Cerrar el anuncio antes de tiempo **no** suma plata.
+- [ ] Tras 3 vistos en el día el botón desaparece; al día siguiente vuelve.
+- [ ] Tienda: mismo botón con el monto del barrio de la próxima misión.
+- [ ] Nunca aparece durante la misión ni en la pausa.
+- [ ] Modo avión: el botón no aparece y todo sigue funcionando.
+
+### Intersticiales
+- [ ] Instalación limpia: misiones 1, 2 y 3 sin intersticial.
+- [ ] Al terminar la 4.ª misión (con más de 1 min de app abierta) puede aparecer uno al tocar REPETIR/TIENDA/SIGUIENTE/MENÚ.
+- [ ] Después no vuelve a aparecer hasta 3 misiones más y 5 minutos.
+- [ ] No aparece justo después de ver un bonificado (5 min).
+- [ ] Al cerrar el intersticial se llega a la pantalla elegida; sin anuncio, se llega al instante.
+- [ ] No hay banners en ningún lado.
+
+### APK simulado (`robo_express-apk`)
+- [ ] El anuncio simulado dice "ANUNCIO DE PRUEBA (SIMULADO)" y paga al terminar la cuenta.
+

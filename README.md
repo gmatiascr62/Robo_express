@@ -28,7 +28,20 @@ En PC el mouse simula el toque, así que también podés probar el joystick y lo
 
 ## APK de prueba
 
-Cada push compila un APK de depuración en GitHub Actions (workflow **Android APK**). Se descarga desde la pestaña **Actions** → la ejecución más reciente → **Artifacts** → `robo_express-apk`. Está firmado con una clave de depuración generada en cada compilación: para actualizarlo hay que desinstalar la versión anterior. No sirve para Google Play.
+Cada push compila en GitHub Actions (workflow **Android APK**) dos APK de depuración. Se descargan
+desde **Actions** → la ejecución más reciente → **Artifacts**:
+
+| Artifact | Anuncios |
+|---|---|
+| `robo_express-apk` | **Simulados** (cartel "SIMULADO"), sin SDK ni red. Liviano. |
+| `robo_express-admob-apk` | **SDK real de Google con anuncios de prueba** y consentimiento UMP. Pesado (~176 MB). |
+
+Los dos usan el mismo nombre de paquete y se firman con una clave de depuración generada en cada
+compilación: para cambiar de uno a otro, o actualizar, hay que desinstalar la versión anterior.
+No sirven para Google Play.
+
+Anuncios, consentimiento y privacidad: ver `docs/ANUNCIOS.md`, `docs/POLITICA_PRIVACIDAD.md` y
+`docs/PLAY_SEGURIDAD_DATOS.md`. Para jugar en PC sin anuncios: `godot --path . -- --no-ads`.
 
 ## Pruebas automáticas
 

@@ -16,6 +16,12 @@ const S_CONSENT := "PoingGodotAdMobConsentInformation"
 const S_UMP := "PoingGodotAdMobUserMessagingPlatform"
 const STATUS_REQUIRED := 2
 const RETRY_SECONDS := [10.0, 30.0, 60.0, 120.0]
+## Google's public test units. Used whenever "use_test_ads" is true, whatever
+## the configured unit ids say, so a real id can never be hit by mistake.
+const TEST_UNITS := {
+	"rewarded": "ca-app-pub-3940256099942544/5224354917",
+	"interstitial": "ca-app-pub-3940256099942544/1033173712",
+}
 
 var _admob: Object
 var _rewarded: Object
@@ -151,7 +157,13 @@ func _request() -> Dictionary:
 
 
 func _unit(kind: String) -> String:
-	return String(config.get("android", {}).get(kind + "_unit_id", ""))
+	return unit_for(config, kind)
+
+
+static func unit_for(cfg: Dictionary, kind: String) -> String:
+	if bool(cfg.get("use_test_ads", true)):
+		return String(TEST_UNITS.get(kind, ""))
+	return String(cfg.get("android", {}).get(kind + "_unit_id", ""))
 
 
 func _load_rewarded() -> void:

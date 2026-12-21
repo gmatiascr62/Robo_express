@@ -111,10 +111,62 @@ Cada misión muestra consejos propios hasta que se cumple su objetivo principal 
 - JUGAR del menú principal entra directo a la próxima misión; la ficha con objetivos está en BARRIOS.
 - Al cambiar de misión el mapa de navegación del mundo se reutiliza: ahora la misión espera a que la casa nueva esté sincronizada (antes podía arrancar con la casa anterior; lo detectaron las pruebas nuevas).
 
+## Fase 4 — Monetización: ✅ implementada (anuncios de prueba)
+
+Detalle técnico en `docs/ANUNCIOS.md`.
+
+| Requisito | Estado |
+|---|---|
+| Juego gratis, `AdManager` desacoplado de la UI | ✅ proveedores intercambiables: AdMob, simulado, desactivado |
+| AdMob con plugin compatible con Godot 4.4 | ✅ Poing Studios v4.1.0 (MIT), descargado y verificado en CI; no está en el repositorio |
+| Bonificados solo en resultados y tienda; $250/$500/$800 por barrio | ✅ |
+| Máximo 3 bonificados por día, guardado local | ✅ |
+| Recompensa solo con confirmación del SDK; nunca doble | ✅ probado con el proveedor simulado |
+| Sin anuncio disponible → el juego sigue; nada durante la misión | ✅ |
+| Intersticiales solo al salir de resultados; nunca en misión, pausa, inicio, tras bonificado ni tutorial | ✅ |
+| Sin intersticiales en las 3 primeras misiones; 1 cada 3; 5 min; 4 por sesión; sin banners | ✅ |
+| Navegación nunca bloqueada por un intersticial | ✅ |
+| Compra "quitar anuncios" (Play Billing) | 🟡 solo interfaz y campo de guardado, **sin implementar ni simular** |
+| Consentimiento UMP (incluye rechazo) y cambio desde Ajustes | ✅ código; 🟡 no probado en dispositivo |
+| Política de privacidad, seguridad de datos, público objetivo, lista de datos del SDK | 🟡 borradores en `docs/` (requieren revisión legal) |
+| Solo anuncios de prueba; modo sin SDK en PC; desactivar por configuración; registro de eventos | ✅ |
+| Verificación en dispositivo real | ❌ pendiente (la hace el usuario con `robo_express-admob-apk`) |
+
+### Verificado (Fase 4)
+
+- 1437 comprobaciones automáticas pasan. Nuevas: reglas de bonificados e intersticiales
+  (`test_ad_policy`), recompensa solo al confirmarse y una sola vez aunque la señal se repita,
+  límite diario, nada durante la misión, intersticial bloqueado en las primeras misiones y luego
+  permitido, navegación inmediata sin anuncio cargado, proveedor desactivado,
+  `use_test_ads` fuerza los bloques de prueba de Google.
+- CI compila dos APK: el normal (anuncios simulados) y el de AdMob. En el de AdMob se comprobó con
+  `aapt`: `minSdk 24`, App ID de **prueba** de Google en el manifiesto y el plugin registrado.
+- Capturas revisadas: oferta en tienda y resultados, anuncio simulado y recompensa.
+
+### No verificado (Fase 4)
+
+- Carga y muestra de anuncios de prueba reales de Google, y el formulario UMP, en un teléfono.
+- Comportamiento sin conexión con el SDK real (debería ocultar el botón y seguir).
+
+## Decisiones de diseño (Fase 4)
+
+- **Dos APK de prueba:** el normal no incluye el SDK (más liviano, sin red) y muestra anuncios
+  **simulados** marcados como tales; el de AdMob trae el SDK real con anuncios de prueba.
+- Los IDs del repositorio son los **públicos de prueba de Google**. Con `use_test_ads: true`
+  el código ignora cualquier otro bloque configurado. Los reales irán como secrets de CI (Fase 5).
+- **Tutorial** = misión 1 completada; además las 3 primeras misiones terminadas están libres de
+  intersticiales, así que el primero puede aparecer al terminar la 4.ª.
+- No se aceptan intersticiales en los primeros 60 s de la sesión ni 5 min después de un bonificado.
+- La tienda ofrece la recompensa del barrio de la próxima misión.
+- Si el consentimiento es requerido y no se pudo obtener, no se piden anuncios.
+- El plugin no tiene la API de "opciones de privacidad" de UMP: el botón de Ajustes vuelve a
+  mostrar el formulario de consentimiento.
+- Guardado v2: agrega `ads.missions_since_interstitial` (migración automática desde v1).
+
 ## Pendiente
 
-- **Fase 4:** `AdManager` desacoplado, AdMob (solo anuncios de prueba), UMP, límites de intersticiales (el guardado ya reserva los campos).
-- **Fase 5:** misiones 6–50 (Barrio Tranquilo 6–10, Residencial y Exclusivo), arte y audio finales, exportación Android/AAB, firma, CI de compilación, documentación para Google Play.
+- **Fase 4 (resto):** probar en dispositivo; compra "quitar anuncios" con Play Billing; revisión legal de la política.
+- **Fase 5:** misiones 6–50 (Barrio Tranquilo 6–10, Residencial y Exclusivo), arte y audio finales, exportación Android/AAB, firma, CI de compilación, documentación para Google Play, IDs reales de AdMob como secrets, enlace a la política de privacidad y créditos en el juego.
 
 ## Limitaciones conocidas
 

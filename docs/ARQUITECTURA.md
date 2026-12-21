@@ -72,6 +72,20 @@ Estados nuevos del dueño: INSPECCIÓN (revisa un escondite) y DISTRACCIÓN (ati
   - `settings.tscn` — volúmenes (se aplican al mover y se guardan al soltar) y borrar progreso.
 - Las misiones se ordenan en `data/missions/index.json`; cada una indica su barrio y número.
 
+## Anuncios (Fase 4)
+
+- `AdManager` (autoload) es lo único que usan las pantallas: `can_offer_rewarded()`,
+  `show_rewarded(placement, amount, on_done)`, `maybe_show_interstitial(then)`, `on_mission_finished()`,
+  `can_change_consent()`/`change_consent()`.
+- Backends `AdProvider` (interfaz con señales) → `AdMobProvider` (Android + plugin Poing),
+  `MockAdProvider` (simulado, depuración), base (desactivado).
+- Reglas puras en `AdPolicy`; estado en el bloque `ads` del guardado (v2).
+- `MissionController` registra cada misión terminada y pasa por `maybe_show_interstitial` al salir
+  de resultados; `RewardedOffer` es el botón de la oferta.
+- Exportación: `addons/robo_admob/` (plugin de exportación propio) agrega las AAR del plugin y el
+  App ID al manifiesto solo si las librerías están presentes (preset "Android AdMob", Gradle).
+- Detalle en `docs/ANUNCIOS.md`.
+
 ## Arte y sonido provisorios
 
 Todo se dibuja por código (`_draw`) y los sonidos se sintetizan al iniciar: no hay recursos de terceros. Reemplazarlos en la Fase 5 no cambia la lógica (ver `assets/README.md`).

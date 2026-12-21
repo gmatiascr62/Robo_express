@@ -25,7 +25,7 @@ func _build(box: VBoxContainer) -> void:
 	var offer := RewardedOffer.new("shop", AdManager.reward_for(hood), func(_amount: int) -> void:
 		Sfx.play("win")
 		_refresh())
-	offer.add_theme_constant_override("separation", 2)
+	offer.on_dark = true
 	box.add_child(offer)
 	var note := UiTheme.label("Las mejoras son permanentes y solo se compran con el dinero del juego.", 20, Color.WHITE, true)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
