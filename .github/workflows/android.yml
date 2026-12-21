@@ -78,6 +78,20 @@ jobs:
           ls -la build
           test -s build/robo_express.apk
 
+      - name: Verificar APK
+        run: |
+          set -e
+          apk=build/robo_express.apk
+          unzip -l "$apk" | grep -E "lib/|\.pck|AndroidManifest" | head -20
+          unzip -p "$apk" assets/project.godot >/dev/null 2>&1 || true
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --print-certs "$apk" | head -5
+          "$bt/aapt" dump badging "$apk" | grep -E "^package|sdkVersion|application-label:|native-code"
+          # Los JSON de datos tienen que estar dentro del paquete.
+          unzip -l "$apk" | grep -q "lib/arm64-v8a/" 
+          strings -n 8 "$apk" | grep -q "missions/m01.json" || { echo "Faltan los JSON de data/"; exit 1; }
+          echo "APK OK: $(du -h "$apk" | cut -f1)"
+
       - uses: actions/upload-artifact@v4
         with:
           name: robo_express-apk
