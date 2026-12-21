@@ -169,7 +169,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 |---|---|
 | 50 misiones | ✅ 50 de 50: Barrio Tranquilo (10), Barrio Residencial (15) y Barrio Exclusivo (25) |
 | Ajustar dificultad y economía | 🟡 misiones 6–50 probadas con el bot; falta balance jugando |
-| Gráficos y sonidos finales | 🟡 pasada de arte por código: muebles, pisos, paredes con sombra, botín que brilla, personajes y perros; sonidos siguen los provisorios |
+| Gráficos y sonidos finales | ✅ arte y sonido propios generados por código (sin archivos de terceros); falta escucharlos y verlos en un teléfono |
 | Optimizar rendimiento | ❌ sin medir en un teléfono de gama media |
 | Exportación Android y AAB | ✅ preset "Android Release" (Gradle, `targetSdk` 36, `minSdk` 24, arm64 + armv7) |
 | GitHub Actions | ✅ pruebas + APK simulado + APK con AdMob + AAB firmado (secrets) |
@@ -290,6 +290,19 @@ contornos negros marcados y colores vivos.
   caídas, párpados pesados), **terrier** el ladrador (chico, orejas paradas, barba) y **dóberman** el
   perseguidor (grande, orejas en punta, collar con pinches). Ladran con la boca abierta y sacan la
   lengua al correr. Hoja de personajes: `SHOT_ONLY=characters` en `tests/tools/screenshots.tscn`.
+
+### Sonidos
+
+33 efectos nuevos sintetizados con `tools/generate_sfx.py` (osciladores, ruido filtrado, campanas y
+un poco de reverb; sin grabaciones de terceros) y guardados como OGG en `assets/audio/sfx/` (380 KB).
+
+- Pasos, robo y ladridos tienen 3 variantes cada uno y se reproducen con un leve cambio de tono.
+- Cada raza ladra distinto: el terrier chilla, el dóberman retumba y el basset hace un "guau" lento.
+- Robo: campanitas que suben. Alerta "!": golpe de metales. Sospecha: silbido curioso.
+- Atrapado: silbato que baja y "boing". Perder: trombón triste. Ganar: fanfarria de campanas.
+- Eventos: teléfono antiguo, timbre "din-don", despertador de campanas, corte de luz con zumbido que se
+  apaga; alarma con sirena, cámara con chirrido de servo, puerta que cruje, ropa al esconderse.
+- Comprobado con espectrogramas (sin cortes ni clics); no se pudo escuchar desde aquí.
 
 ### Verificado (Fase 5)
 

@@ -1,16 +1,29 @@
 extends Node
-## Placeholder sound effects synthesized at startup (no external assets,
-## so there are no licensing concerns). Replace with final audio in Phase 5.
+## Sound effects: original sounds synthesized offline by tools/generate_sfx.py
+## (no samples, no third-party audio). Sounds heard often have variants that
+## are picked at random with a slight pitch change so they never repeat exactly.
 
-const RATE := 22050
-const VOICES := 10
+const DIR := "res://assets/audio/sfx/"
+const VOICES := 12
+## name -> number of variants (0 = a single file named <name>.ogg).
+const SOUNDS := {
+	"step": 3, "steal": 3, "bark": 3, "bark_big": 3, "bark_low": 3,
+	"full": 0, "alert": 0, "suspicious": 0, "caught": 0, "win": 0, "lose": 0, "warn": 0,
+	"click": 0, "drop": 0, "door": 0, "hide": 0, "pinned": 0, "siren": 0, "phone": 0,
+	"doorbell": 0, "alarm_clock": 0, "power_down": 0, "camera": 0,
+}
+## Sounds that get a small random pitch change on every play.
+const JITTER := {"step": 0.08, "steal": 0.04, "bark": 0.06, "bark_big": 0.05, "bark_low": 0.05,
+	"door": 0.06, "hide": 0.06, "drop": 0.05, "click": 0.03}
 
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
+var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_rng.randomize()
 	if AudioServer.get_bus_index("SFX") == -1:
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, "SFX")
@@ -19,29 +32,24 @@ func _ready() -> void:
 		p.bus = "SFX"
 		add_child(p)
 		_players.append(p)
-	# Each sound: list of [start_hz, end_hz, seconds, volume].
-	_streams["steal"] = _synth([[660, 990, 0.06, 0.5], [990, 1320, 0.08, 0.5]], "square")
-	_streams["full"] = _synth([[220, 180, 0.15, 0.5]], "square")
-	_streams["alert"] = _synth([[880, 880, 0.08, 0.6], [0, 0, 0.03, 0], [1175, 1175, 0.14, 0.6]], "square")
-	_streams["suspicious"] = _synth([[440, 620, 0.18, 0.35]], "triangle")
-	_streams["caught"] = _synth([[520, 120, 0.7, 0.6]], "saw")
-	_streams["win"] = _synth([[523, 523, 0.1, 0.5], [659, 659, 0.1, 0.5], [784, 784, 0.1, 0.5], [1047, 1047, 0.3, 0.5]], "square")
-	_streams["lose"] = _synth([[392, 392, 0.18, 0.5], [330, 330, 0.18, 0.5], [262, 200, 0.45, 0.5]], "triangle")
-	_streams["warn"] = _synth([[1000, 1000, 0.07, 0.4]], "square")
-	_streams["click"] = _synth([[1200, 900, 0.03, 0.3]], "triangle")
-	_streams["drop"] = _synth([[300, 150, 0.12, 0.5]], "triangle")
-	_streams["step"] = _synth([[140, 90, 0.04, 0.35]], "triangle")
-	_streams["door"] = _synth([[180, 260, 0.09, 0.3], [260, 220, 0.06, 0.2]], "saw")
-	_streams["hide"] = _synth([[500, 300, 0.08, 0.35], [300, 200, 0.08, 0.25]], "triangle")
-	_streams["bark"] = _synth([[420, 700, 0.05, 0.6], [700, 380, 0.09, 0.6], [0, 0, 0.05, 0], [450, 720, 0.05, 0.6], [720, 400, 0.08, 0.6]], "saw")
-	_streams["pinned"] = _synth([[300, 600, 0.1, 0.5], [600, 250, 0.25, 0.5]], "square")
-	_streams["siren"] = _synth([[700, 1000, 0.22, 0.45], [1000, 700, 0.22, 0.45]], "square")
-	_streams["phone"] = _synth([[1300, 1300, 0.05, 0.35], [1600, 1600, 0.05, 0.35], [1300, 1300, 0.05, 0.35], [1600, 1600, 0.05, 0.35], [1300, 1300, 0.05, 0.35]], "square")
-	_streams["doorbell"] = _synth([[784, 784, 0.35, 0.45], [622, 622, 0.5, 0.45]], "triangle")
-	_streams["alarm_clock"] = _synth([[1900, 1900, 0.06, 0.4], [0, 0, 0.04, 0], [1900, 1900, 0.06, 0.4], [0, 0, 0.04, 0], [1900, 1900, 0.06, 0.4]], "square")
-	_streams["power_down"] = _synth([[600, 60, 0.6, 0.5]], "saw")
-	_streams["camera"] = _synth([[1500, 1500, 0.04, 0.25]], "square")
+	for name: String in SOUNDS:
+		var variants: Array[AudioStream] = []
+		var n: int = SOUNDS[name]
+		for i in maxi(1, n):
+			var path := DIR + (name if n == 0 else "%s_%d" % [name, i + 1]) + ".ogg"
+			var stream: AudioStream = load(path)
+			if stream:
+				variants.append(stream)
+		_streams[name] = variants
 	apply_volume()
+
+
+func has_sound(sound: String) -> bool:
+	return not (_streams.get(sound, []) as Array).is_empty()
+
+
+func variant_count(sound: String) -> int:
+	return (_streams.get(sound, []) as Array).size()
 
 
 func apply_volume() -> void:
@@ -52,43 +60,15 @@ func apply_volume() -> void:
 
 
 func play(sound: String, volume_db: float = 0.0) -> void:
-	if not _streams.has(sound):
+	var variants: Array = _streams.get(sound, [])
+	if variants.is_empty():
 		push_warning("Sonido desconocido: %s" % sound)
 		return
 	for p in _players:
 		if not p.playing:
-			p.stream = _streams[sound]
+			p.stream = variants[_rng.randi() % variants.size()]
 			p.volume_db = volume_db
+			var j: float = JITTER.get(sound, 0.0)
+			p.pitch_scale = 1.0 + _rng.randf_range(-j, j)
 			p.play()
 			return
-
-
-func _synth(segments: Array, wave: String) -> AudioStreamWAV:
-	var samples := PackedFloat32Array()
-	var phase := 0.0
-	for seg: Array in segments:
-		var n := int(seg[2] * RATE)
-		for i in n:
-			var t := float(i) / maxf(1.0, n - 1)
-			var hz: float = lerpf(seg[0], seg[1], t)
-			phase = fmod(phase + hz / RATE, 1.0)
-			var v := 0.0
-			match wave:
-				"square":
-					v = 1.0 if phase < 0.5 else -1.0
-				"triangle":
-					v = 4.0 * absf(phase - 0.5) - 1.0
-				_:
-					v = 2.0 * phase - 1.0
-			var env := minf(1.0, i / (0.005 * RATE)) * (1.0 - 0.6 * t)
-			samples.append(v * env * float(seg[3]) * 0.6)
-	var bytes := PackedByteArray()
-	bytes.resize(samples.size() * 2)
-	for i in samples.size():
-		bytes.encode_s16(i * 2, int(clampf(samples[i], -1.0, 1.0) * 32767.0))
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = RATE
-	wav.stereo = false
-	wav.data = bytes
-	return wav

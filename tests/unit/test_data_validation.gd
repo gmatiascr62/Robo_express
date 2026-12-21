@@ -97,3 +97,17 @@ func test_characters_look_distinct() -> void:
 		r.check(DogVisual.BREEDS.has(breed), "%s has a known breed" % kind)
 		r.check(not breeds.has(breed), "%s breed is unique" % kind)
 		breeds[breed] = kind
+
+
+func test_all_sounds_load() -> void:
+	for name: String in Sfx.SOUNDS:
+		r.check(Sfx.has_sound(name), "sound %s loads" % name)
+		r.check(Sfx.variant_count(name) == maxi(1, Sfx.SOUNDS[name]), "sound %s has every variant" % name)
+	var dog := Dog.new()
+	var barks := {}
+	for kind: String in ["sleeper", "barker", "chaser"]:
+		dog.kind = kind
+		r.check(Sfx.has_sound(dog.bark_sound()), "%s bark exists" % kind)
+		barks[dog.bark_sound()] = true
+	r.check(barks.size() == 3, "each dog type barks differently")
+	dog.free()

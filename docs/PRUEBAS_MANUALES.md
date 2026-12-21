@@ -167,3 +167,11 @@ Para ver el registro: `adb logcat -s godot | grep AdManager`.
 - [ ] El rendimiento no baja con muchas misiones grandes (Exclusivo).
 - [ ] Cada dueño se reconoce por su peinado, sombrero o ropa; las caras cambian al sospechar y perseguir.
 - [ ] Los tres perros se distinguen por la raza (basset, terrier, dóberman) a simple vista.
+
+## Sonidos (Fase 5)
+
+- [ ] Ningún sonido se corta, chirría o suena demasiado fuerte comparado con la música.
+- [ ] Los pasos no suenan repetitivos; caminando en silencio no se oyen.
+- [ ] Los tres perros ladran distinto (terrier agudo, dóberman grave, basset lento).
+- [ ] Teléfono, timbre, despertador y corte de luz se reconocen sin mirar la pantalla.
+- [ ] El volumen de efectos de Ajustes los controla a todos.

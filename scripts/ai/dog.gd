@@ -209,9 +209,17 @@ func _set_state(s: int) -> void:
 	_stuck_time = 0.0
 
 
+## Each breed barks differently: terrier yaps, doberman booms, basset woofs.
+func bark_sound() -> String:
+	match kind:
+		"chaser": return "bark_big"
+		"sleeper": return "bark_low"
+	return "bark"
+
+
 func _bark(at: Vector2) -> void:
 	bark_flash = 0.5
-	Sfx.play("bark")
+	Sfx.play(bark_sound())
 	barked.emit(self, at, _bark_spot)
 
 

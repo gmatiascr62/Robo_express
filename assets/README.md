@@ -9,7 +9,8 @@ En la Fase 1 todo el arte y el sonido son **provisorios y generados por código*
 - Muebles: `scripts/objects/furniture.gd`. Objetos: `scripts/objects/item_icon.gd`; el brillo del
   botín (dorado = principal, celeste = común) está en `scripts/objects/stealable.gd`.
 - Sombras y contornos de paredes: `scripts/houses/wall_shade.gd` (Fase 5).
-- Sonidos: `autoload/sfx.gd` (sintetizados al iniciar).
+- Sonidos (Fase 5): `assets/audio/sfx/*.ogg`, compuestos por código con `tools/generate_sfx.py`
+  (`python3 tools/generate_sfx.py`, necesita numpy y ffmpeg). `autoload/sfx.gd` los carga y elige variantes.
 - Perros, cámaras y luces de alarma: `scripts/ai/dog_visual.gd`, `scripts/security/*.gd`.
 - Música (Fase 2): `assets/audio/music_{stealth,suspicion,chase}.ogg`, tres capas de 16 s
   (120 bpm, re menor) compuestas por código en `tools/generate_music.py`. Son originales;
