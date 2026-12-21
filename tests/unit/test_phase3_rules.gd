@@ -63,7 +63,10 @@ func test_mission_ladder() -> void:
 	var saved := GameState.data
 	GameState.data = SaveSchema.default_data()
 	var ids := GameData.missions.map(func(m: Dictionary) -> String: return m["id"])
-	r.eq(ids, ["m01", "m02", "m03", "m04", "m05"], "missions 1-5 in order")
+	var expected_ids := []
+	for i in ids.size():
+		expected_ids.append("m%02d" % (i + 1))
+	r.eq(ids, expected_ids, "missions in order m01..m%02d" % ids.size())
 	r.check(GameState.is_mission_playable("m01"), "m01 playable at start")
 	r.check(not GameState.is_mission_playable("m02"), "m02 locked at start")
 	r.eq(GameState.next_mission_id(), "m01", "next is m01")
@@ -75,11 +78,20 @@ func test_mission_ladder() -> void:
 	Progression.apply_result(GameState.data, m1, hood, {"run_id": "b", "escaped": true, "main_done": true, "secondary": [false, false], "loot_value": 100}, "m02")
 	r.check(GameState.is_mission_playable("m02"), "m02 unlocked after main objective")
 	r.eq(GameState.next_mission_id(), "m02", "next is m02")
-	var numbers := []
+	# Numbers restart at 1 in each neighborhood and never exceed its planned count;
+	# neighborhoods come in order (all Tranquilo, then Residencial, then Exclusivo).
+	var counts := {}
+	var hood_order := ["tranquilo", "residencial", "exclusivo"]
+	var last_hood := 0
 	for m: Dictionary in GameData.missions:
-		numbers.append(int(m["number"]))
-		r.eq(m["neighborhood"], "tranquilo", "%s in Barrio Tranquilo" % m["id"])
-	r.eq(numbers, [1, 2, 3, 4, 5], "mission numbers")
+		var h: String = m["neighborhood"]
+		r.check(hood_order.has(h), "%s: known neighborhood" % m["id"])
+		r.check(hood_order.find(h) >= last_hood, "%s: neighborhoods in order" % m["id"])
+		last_hood = hood_order.find(h)
+		counts[h] = int(counts.get(h, 0)) + 1
+		r.eq(int(m["number"]), counts[h], "%s: number within its neighborhood" % m["id"])
+	for h: String in counts:
+		r.check(counts[h] <= int(GameData.get_neighborhood(h)["mission_count"]), "%s: no more missions than planned" % h)
 	GameState.data = saved
 
 

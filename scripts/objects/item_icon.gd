@@ -40,6 +40,42 @@ static func draw(canvas: CanvasItem, icon: String, color: Color, center: Vector2
 			_box(canvas, Rect2(center + Vector2(-20, -10) * s, Vector2(40, 20) * s), color)
 			canvas.draw_circle(center + Vector2(-10, 0) * s, 4 * s, Color("e84a3c"))
 			canvas.draw_circle(center + Vector2(10, 0) * s, 4 * s, Color("3fae5a"))
+		"painting":
+			_box(canvas, Rect2(center + Vector2(-22, -16) * s, Vector2(44, 32) * s), color)
+			canvas.draw_rect(Rect2(center + Vector2(-17, -11) * s, Vector2(34, 22) * s), Color("8fd3f4"))
+			canvas.draw_colored_polygon(PackedVector2Array([
+				center + Vector2(-17, 11) * s, center + Vector2(-5, -4) * s,
+				center + Vector2(4, 6) * s, center + Vector2(10, 0) * s, center + Vector2(17, 11) * s]), Color("3fae5a"))
+			canvas.draw_circle(center + Vector2(9, -6) * s, 3.5 * s, Color("ffcf3f"))
+		"guitar":
+			canvas.draw_line(center + Vector2(0, -2) * s, center + Vector2(0, -24) * s, OUTLINE, 7 * s)
+			canvas.draw_line(center + Vector2(0, -2) * s, center + Vector2(0, -24) * s, Color("5e3b1a"), 4 * s)
+			canvas.draw_circle(center + Vector2(0, 4) * s, 12 * s, OUTLINE)
+			canvas.draw_circle(center + Vector2(0, 4) * s, 10 * s, color)
+			canvas.draw_circle(center + Vector2(0, -6) * s, 8 * s, OUTLINE)
+			canvas.draw_circle(center + Vector2(0, -6) * s, 6 * s, color)
+			canvas.draw_circle(center + Vector2(0, 2) * s, 3.5 * s, OUTLINE)
+		"camera":
+			_box(canvas, Rect2(center + Vector2(-16, -10) * s, Vector2(32, 22) * s), color)
+			_box(canvas, Rect2(center + Vector2(-8, -15) * s, Vector2(12, 5) * s), color)
+			canvas.draw_circle(center + Vector2(0, 1) * s, 8 * s, OUTLINE)
+			canvas.draw_circle(center + Vector2(0, 1) * s, 5.5 * s, Color("5aa9e6"))
+		"piggy":
+			canvas.draw_circle(center, 13 * s, OUTLINE)
+			canvas.draw_circle(center, 11 * s, color)
+			canvas.draw_circle(center + Vector2(12, 1) * s, 5 * s, OUTLINE)
+			canvas.draw_circle(center + Vector2(12, 1) * s, 3.5 * s, color.darkened(0.15))
+			canvas.draw_rect(Rect2(center + Vector2(-4, -12) * s, Vector2(8, 3) * s), OUTLINE)
+			canvas.draw_circle(center + Vector2(5, -3) * s, 1.8 * s, OUTLINE)
+		"trophy":
+			_box(canvas, Rect2(center + Vector2(-10, 10) * s, Vector2(20, 6) * s), Color("5e3b1a"))
+			canvas.draw_rect(Rect2(center + Vector2(-3, 2) * s, Vector2(6, 8) * s), color.darkened(0.2))
+			canvas.draw_colored_polygon(PackedVector2Array([
+				center + Vector2(-12, -14) * s, center + Vector2(12, -14) * s,
+				center + Vector2(7, 2) * s, center + Vector2(-7, 2) * s]), color)
+			canvas.draw_polyline(PackedVector2Array([
+				center + Vector2(-12, -14) * s, center + Vector2(12, -14) * s,
+				center + Vector2(7, 2) * s, center + Vector2(-7, 2) * s, center + Vector2(-12, -14) * s]), OUTLINE, 3 * s)
 		_:
 			_box(canvas, Rect2(center + Vector2(-14, -12) * s, Vector2(28, 24) * s), color)
 			canvas.draw_rect(Rect2(center + Vector2(-14, -4) * s, Vector2(28, 4) * s), Color("f2d16b"))

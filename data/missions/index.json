@@ -5,6 +5,11 @@
 		"res://data/missions/m02.json",
 		"res://data/missions/m03.json",
 		"res://data/missions/m04.json",
-		"res://data/missions/m05.json"
+		"res://data/missions/m05.json",
+		"res://data/missions/m06.json",
+		"res://data/missions/m07.json",
+		"res://data/missions/m08.json",
+		"res://data/missions/m09.json",
+		"res://data/missions/m10.json"
 	]
 }

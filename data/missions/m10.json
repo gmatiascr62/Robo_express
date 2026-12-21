@@ -1,0 +1,545 @@
+{
+	"id": "m10",
+	"neighborhood": "tranquilo",
+	"number": 10,
+	"title": "El vecino del año",
+	"description": "Don Ramiro ganó el trofeo al Vecino del Año y lo cuida como a nada: cámaras, alarma y Rocky, su perro guardián. Es el golpe más grande del barrio.",
+	"time_limit": 180,
+	"hints": [
+		"La sala de trofeos tiene cámara y a Rocky patrullando: entrá cuando se alejen.",
+		"Don Ramiro revisa los escondites y corre rápido: no dejes que te vea.",
+		"¡El trofeo es tuyo! El Barrio Residencial te espera."
+	],
+	"layout": [
+		"####################################",
+		"#~~~~~~~~#...............#,,,,,,,,,#",
+		"#~~~~~~~~#...............#,,,,,,,,,#",
+		"#~~~~~~~~.................,,,,,,,,,#",
+		"#~~~~~~~~.................,,,,,,,,,#",
+		"#~~~~~~~~#...............#,,,,,,,,,#",
+		"####..##########..############..####",
+		"#..................................#",
+		"#..................................#",
+		"####..###########..##########..#####",
+		"#~~~~~~~~~~~~~~~#..#...............#",
+		"#~~~~~~~~~~~~~~~#..#...............#",
+		"#~~~~~~~~~~~~~~~#..#...............#",
+		"#~~~~~~~~~~~~~~~#..#...............#",
+		"#~~~~~~~~~~~~~~~#..#...............#",
+		"#~~~~~~~~~~~~~~~#..#...............#",
+		"#################EE#################",
+		"####################################"
+	],
+	"player_start": [
+		18.0,
+		14.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				6,
+				5,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				17,
+				1,
+				4,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				19,
+				4,
+				3,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				10,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				24,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				12,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "counter",
+			"rect": [
+				28,
+				1,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				34,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				29,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				7,
+				10,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				6,
+				13,
+				4,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				11,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				15,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				24,
+				12,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				33,
+				10,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				20,
+				14,
+				1,
+				2
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				9,
+				3,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				25,
+				3,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				4,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				30,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				29,
+				9,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "trophy",
+			"spots": [
+				[
+					2.0,
+					11.0
+				],
+				[
+					6.0,
+					15.4
+				]
+			]
+		},
+		{
+			"id": "diamond",
+			"spots": [
+				[
+					7.5,
+					1.7
+				],
+				[
+					2.0,
+					4.6
+				]
+			]
+		},
+		{
+			"id": "jewelry_box",
+			"spots": [
+				[
+					5.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "painting",
+			"spots": [
+				[
+					23.5,
+					1.7
+				],
+				[
+					11.5,
+					5.4
+				]
+			]
+		},
+		{
+			"id": "tv",
+			"spots": [
+				[
+					20.5,
+					5.5
+				]
+			]
+		},
+		{
+			"id": "guitar",
+			"spots": [
+				[
+					33.5,
+					14.5
+				],
+				[
+					21.5,
+					10.6
+				]
+			]
+		},
+		{
+			"id": "console",
+			"spots": [
+				[
+					27.6,
+					12.5
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					33.5,
+					4.6
+				]
+			]
+		},
+		{
+			"id": "piggy_bank",
+			"spots": [
+				[
+					27.2,
+					3.5
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "ramiro",
+			"routine": [
+				{
+					"action": "snack",
+					"at": [
+						31.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						19.0,
+						2.5
+					],
+					"facing": "down",
+					"duration": [
+						18,
+						22
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						8.0,
+						12.0
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						27.5,
+						13.6
+					],
+					"facing": "left",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						26.0,
+						8.0
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "perseguidor",
+			"name": "Rocky",
+			"routine": [
+				{
+					"at": [
+						13.0,
+						14.0
+					],
+					"facing": "left",
+					"duration": [
+						2,
+						4
+					]
+				},
+				{
+					"at": [
+						13.0,
+						11.0
+					],
+					"facing": "down",
+					"duration": [
+						2,
+						4
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				15.4,
+				10.4
+			],
+			"facing": 150,
+			"sweep": 60,
+			"speed": 25,
+			"range": 400,
+			"fov": 45
+		},
+		{
+			"at": [
+				34.5,
+				7.5
+			],
+			"facing": 180,
+			"sweep": 30,
+			"speed": 20,
+			"range": 380,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			3.0,
+			8.0
+		],
+		[
+			32.0,
+			8.0
+		]
+	],
+	"events": {
+		"count": [
+			1,
+			1
+		],
+		"pool": [
+			"phone",
+			"power_cut",
+			"visitor",
+			"alarm_clock",
+			"owner_relocate"
+		],
+		"points": {
+			"phone": [
+				22.0,
+				4.5
+			],
+			"visitor": [
+				18.0,
+				8.6
+			],
+			"alarm_clock": [
+				3.5,
+				2.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "trophy"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 3500
+			},
+			{
+				"type": "not_discovered"
+			}
+		]
+	}
+}

@@ -10,6 +10,11 @@
 		"gold_watch": {"name": "Reloj de oro", "slots": 1, "value": 250, "steal_time": 1.5, "icon": "watch", "color": "#ffc425"},
 		"necklace": {"name": "Collar", "slots": 1, "value": 400, "steal_time": 1.5, "icon": "necklace", "color": "#f4f0ff"},
 		"console": {"name": "Consola", "slots": 2, "value": 500, "steal_time": 2.0, "icon": "console", "color": "#4b4b63"},
-		"special_jewel": {"name": "Joya especial", "slots": 1, "value": 1500, "steal_time": 3.0, "icon": "diamond", "color": "#ff5fa2"}
+		"special_jewel": {"name": "Joya especial", "slots": 1, "value": 1500, "steal_time": 3.0, "icon": "diamond", "color": "#ff5fa2"},
+		"painting": {"name": "Cuadro", "slots": 3, "value": 1300, "steal_time": 3.0, "icon": "painting", "color": "#c08a52"},
+		"guitar": {"name": "Guitarra", "slots": 3, "value": 800, "steal_time": 2.5, "icon": "guitar", "color": "#e8913c"},
+		"camera": {"name": "Cámara de fotos", "slots": 1, "value": 600, "steal_time": 1.5, "icon": "camera", "color": "#3a3a46"},
+		"piggy_bank": {"name": "Alcancía", "slots": 1, "value": 350, "steal_time": 1.2, "icon": "piggy", "color": "#ff8fb8"},
+		"trophy": {"name": "Trofeo", "slots": 2, "value": 700, "steal_time": 2.0, "icon": "trophy", "color": "#ffcf3f"}
 	}
 }

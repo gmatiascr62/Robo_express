@@ -1,0 +1,467 @@
+{
+	"id": "m07",
+	"neighborhood": "tranquilo",
+	"number": 7,
+	"title": "Doble turno",
+	"description": "Javier y Lucía están los dos en casa. Lucía no se pierde su novela y Javier arregla cosas en el garaje. Llevate el televisor gigante sin que ninguno de los dos te vea.",
+	"time_limit": 120,
+	"hints": [
+		"Hay dos dueños: mirá dónde está cada uno antes de moverte.",
+		"El televisor ocupa 4 espacios y tarda en robarse: esperá a que Lucía deje el sillón.",
+		"¡Tenés la tele! Salí por el pasillo de la entrada."
+	],
+	"layout": [
+		"################################",
+		"#~~~~~~~#..............#,,,,,,,#",
+		"#~~~~~~~#..............#,,,,,,,#",
+		"#~~~~~~~................,,,,,,,#",
+		"#~~~~~~~................,,,,,,,#",
+		"#~~~~~~~#..............#,,,,,,,#",
+		"####..####..##############..####",
+		"#..............................#",
+		"#..............................#",
+		"###..########..##.#######..#####",
+		"#...........#..#;;;;#~~~~~~~~~~#",
+		"#...........#..#;;;;#~~~~~~~~~~#",
+		"#...........#..#;;;;#~~~~~~~~~~#",
+		"#...........#..#;;;;#~~~~~~~~~~#",
+		"#...........#..#;;;;#~~~~~~~~~~#",
+		"#############EE#################",
+		"################################"
+	],
+	"player_start": [
+		14.0,
+		12.5
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				14,
+				1,
+				4,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				14,
+				4,
+				3,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				22,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				9,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				25,
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				30,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				27,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				8,
+				10,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				5,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				1,
+				13,
+				1,
+				2
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				19,
+				10,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				16,
+				13,
+				3,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				23,
+				12,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				29,
+				10,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				21,
+				14,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				8,
+				3,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				23,
+				3,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				4,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				10,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				3,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				17,
+				9,
+				1,
+				1
+			]
+		},
+		{
+			"rect": [
+				25,
+				9,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "tv",
+			"spots": [
+				[
+					15.5,
+					5.5
+				]
+			]
+		},
+		{
+			"id": "painting",
+			"spots": [
+				[
+					22.5,
+					10.6
+				],
+				[
+					27.5,
+					13.6
+				]
+			]
+		},
+		{
+			"id": "guitar",
+			"spots": [
+				[
+					2.0,
+					11.0
+				],
+				[
+					10.5,
+					13.6
+				]
+			]
+		},
+		{
+			"id": "jewelry_box",
+			"spots": [
+				[
+					3.5,
+					2.5
+				],
+				[
+					6.5,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					28.5,
+					4.6
+				]
+			]
+		},
+		{
+			"id": "camera",
+			"spots": [
+				[
+					29.5,
+					13.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "lucia",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						16.0,
+						2.5
+					],
+					"facing": "down",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						27.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						4.5,
+						3.5
+					],
+					"facing": "left",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						20.0,
+						7.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		},
+		{
+			"id": "javier",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						6.0,
+						11.6
+					],
+					"facing": "down",
+					"duration": [
+						8,
+						12
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						24.5,
+						11.4
+					],
+					"facing": "down",
+					"duration": [
+						7,
+						10
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						29.0,
+						4.5
+					],
+					"facing": "up",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						7.0,
+						8.0
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "tv"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 1800
+			},
+			{
+				"type": "not_discovered"
+			}
+		]
+	}
+}

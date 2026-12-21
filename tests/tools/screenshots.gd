@@ -16,6 +16,10 @@ func _ready() -> void:
 	SaveManager.save_path = "user://shots_save.json"
 	SaveManager.delete_all()
 	GameState.data = SaveSchema.default_data()
+	if OS.get_environment("SHOT_ONLY") == "phase5":
+		await _phase5_shots()
+		get_tree().quit()
+		return
 	if OS.get_environment("SHOT_ONLY") == "phase4":
 		await _phase4_shots()
 		get_tree().quit()
@@ -161,6 +165,38 @@ func _phase3_shots() -> void:
 		await get_tree().process_frame
 	var n := 20
 	for id: String in ["m02", "m03", "m04", "m05"]:
+		var m: MissionController = MISSION_SCENE.instantiate()
+		m.mission_id = id
+		m.seed_value = 5
+		add_child(m)
+		while m.phase != MissionController.Phase.PLAYING:
+			await get_tree().process_frame
+		await _wait(0.8)
+		await _shot("%d_%s_start" % [n, id])
+		n += 1
+		get_tree().paused = false
+		m.queue_free()
+		await get_tree().process_frame
+
+
+func _phase5_shots() -> void:
+	GameState.data = SaveSchema.default_data()
+	GameState.data["money"] = 5400
+	var ids := ["m01", "m02", "m03", "m04", "m05", "m06", "m07"]
+	GameState.data["unlocked_missions"] = ids
+	for id: String in ids.slice(0, 6):
+		GameState.data["mission_stars"][id] = [true, id < "m04", false]
+	var hoods: Control = load("res://scenes/ui/neighborhoods.tscn").instantiate()
+	add_child(hoods)
+	await _wait(0.3)
+	await _shot("40_neighborhoods_10")
+	hoods.open_briefing("m07")
+	await _wait(0.2)
+	await _shot("41_briefing_m07")
+	hoods.queue_free()
+	await get_tree().process_frame
+	var n := 42
+	for id: String in ["m06", "m07", "m08", "m09", "m10"]:
 		var m: MissionController = MISSION_SCENE.instantiate()
 		m.mission_id = id
 		m.seed_value = 5

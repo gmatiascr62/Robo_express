@@ -1,10 +1,10 @@
 extends RefCounted
-## Missions 2-5 in the real scene: everything reachable, the start is safe and
+## Campaign missions (2 onwards) in the real scene: everything reachable, the start is safe and
 ## a bot (with threats frozen) can steal the main item and escape in time.
 
 const MISSION_SCENE := preload("res://scenes/mission/mission.tscn")
 const DT := 1.0 / 60.0
-const IDS := ["m02", "m03", "m04", "m05"]
+var IDS: Array = []
 
 var r
 
@@ -12,7 +12,7 @@ var r
 func _start(id: String, seed_value: int = 3) -> MissionController:
 	r.get_tree().paused = false
 	GameState.data = SaveSchema.default_data()
-	GameState.data["unlocked_missions"] = ["m01", "m02", "m03", "m04", "m05"]
+	GameState.data["unlocked_missions"] = _all_ids()
 	var m: MissionController = MISSION_SCENE.instantiate()
 	m.mission_id = id
 	m.seed_value = seed_value
@@ -23,6 +23,22 @@ func _start(id: String, seed_value: int = 3) -> MissionController:
 		guard += 1
 	m.hud.drive_player_input = false
 	return m
+
+
+static func _all_ids() -> Array:
+	var out := []
+	for m: Dictionary in GameData.missions:
+		out.append(m["id"])
+	return out
+
+
+func _ids() -> Array:
+	if IDS.is_empty():
+		IDS = _all_ids().filter(func(id: String) -> bool: return id != "m01")
+		var only := OS.get_environment("MISSIONS")
+		if only != "":
+			IDS = IDS.filter(func(id: String) -> bool: return only.split(",").has(id))
+	return IDS
 
 
 func _end(m: MissionController) -> void:
@@ -64,7 +80,7 @@ func _walk_to(m: MissionController, target: Vector2, timeout: float = 30.0) -> b
 
 
 func test_missions_are_reachable_and_start_safe() -> void:
-	for id: String in IDS:
+	for id: String in _ids():
 		var m := await _start(id)
 		var start := m.player.global_position
 		r.eq(m.context_action(), "", "%s: no action button at the start" % id)
@@ -89,7 +105,7 @@ func test_missions_are_reachable_and_start_safe() -> void:
 
 
 func test_bot_can_finish_each_mission_in_time() -> void:
-	for id: String in IDS:
+	for id: String in _ids():
 		for seed_value in [3, 11]:
 			var m := await _start(id, seed_value)
 			# Freeze threats and move NPCs out of the way: this checks the layout, not stealth.
@@ -121,12 +137,14 @@ func test_bot_can_finish_each_mission_in_time() -> void:
 
 func test_secondary_loot_is_reachable_with_base_backpack() -> void:
 	# The loot objective must be achievable with the starting 10-slot backpack.
-	for id: String in IDS:
+	for id: String in _ids():
 		var m: Dictionary = GameData.get_mission(id)
 		var target := 0
 		for o: Dictionary in m["objectives"]["secondary"]:
 			if o["type"] == "loot_value":
 				target = int(o["value"])
+		if target == 0:
+			continue
 		var items := []
 		for it: Dictionary in m["items"]:
 			items.append(GameData.get_item(it["id"]))
@@ -187,7 +205,7 @@ func test_shop_screen_buys_and_settings_persist() -> void:
 	r.add_child(hoods)
 	await r.get_tree().process_frame
 	await r.get_tree().process_frame
-	r.eq(hoods._grid.get_child_count(), 5, "five mission cards in Barrio Tranquilo")
+	r.eq(hoods._grid.get_child_count(), GameState.missions_in("tranquilo").size(), "one card per Barrio Tranquilo mission")
 	hoods.selected = "residencial"
 	hoods._refresh()
 	await r.get_tree().process_frame

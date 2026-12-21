@@ -115,6 +115,144 @@
     "mustache": false,
     "bald": false
    }
+  },
+  "nico": {
+   "name": "Nico",
+   "walk_speed": 120,
+   "chase_speed": 255,
+   "vision_range": 320,
+   "vision_angle": 100,
+   "detection_rate": 0.95,
+   "suspicion_decay": 0.3,
+   "hearing": 0.5,
+   "sleep_hearing": 0.4,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#3a8dde",
+    "pants": "#2f2f40",
+    "skin": "#f2c49b",
+    "hair": "#f2d16b",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "javier": {
+   "name": "Javier",
+   "walk_speed": 115,
+   "chase_speed": 250,
+   "vision_range": 320,
+   "vision_angle": 100,
+   "detection_rate": 1.0,
+   "suspicion_decay": 0.3,
+   "hearing": 1.0,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#f2994a",
+    "pants": "#3f5e8c",
+    "skin": "#c68c5c",
+    "hair": "#2f2f40",
+    "mustache": true,
+    "bald": false
+   }
+  },
+  "lucia": {
+   "name": "Lucía",
+   "walk_speed": 105,
+   "chase_speed": 240,
+   "vision_range": 330,
+   "vision_angle": 110,
+   "detection_rate": 1.05,
+   "suspicion_decay": 0.3,
+   "hearing": 1.1,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#e8e05a",
+    "pants": "#5e3b1a",
+    "skin": "#e8b48a",
+    "hair": "#b0306a",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "don_tito": {
+   "name": "Don Tito",
+   "walk_speed": 80,
+   "chase_speed": 205,
+   "vision_range": 290,
+   "vision_angle": 95,
+   "detection_rate": 0.85,
+   "suspicion_decay": 0.3,
+   "hearing": 1.0,
+   "sleep_hearing": 0.55,
+   "catch_distance": 38,
+   "suspicious_time": 1.5,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#8a8aa0",
+    "pants": "#4a4a5e",
+    "skin": "#f0c8a8",
+    "hair": "#e8e8e8",
+    "mustache": true,
+    "bald": true
+   }
+  },
+  "beatriz": {
+   "name": "Beatriz",
+   "walk_speed": 110,
+   "chase_speed": 235,
+   "vision_range": 340,
+   "vision_angle": 115,
+   "detection_rate": 1.15,
+   "suspicion_decay": 0.3,
+   "hearing": 1.4,
+   "sleep_hearing": 0.7,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 10.0,
+   "checks_hiding_spots": true,
+   "look": {
+    "shirt": "#c94f7c",
+    "pants": "#2c3e50",
+    "skin": "#e0a77f",
+    "hair": "#8c8c9a",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "ramiro": {
+   "name": "Don Ramiro",
+   "walk_speed": 125,
+   "chase_speed": 270,
+   "vision_range": 340,
+   "vision_angle": 105,
+   "detection_rate": 1.1,
+   "suspicion_decay": 0.3,
+   "hearing": 1.15,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 9.0,
+   "checks_hiding_spots": true,
+   "look": {
+    "shirt": "#1d1d2b",
+    "pants": "#4a4a5e",
+    "skin": "#d9a37a",
+    "hair": "#c9ccd6",
+    "mustache": true,
+    "bald": false
+   }
   }
  },
  "dogs": {

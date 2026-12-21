@@ -13,25 +13,33 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	SaveManager.save_path = "user://bot_save.json"
 	var tilts := {"sigilo": 0.5, "caminando": 1.0}
+	# BOT_WAIT=10,25 adds "patient" runs that sneak after waiting N seconds at the start.
+	var waits := [0.0]
+	for w in OS.get_environment("BOT_WAIT").split(",", false):
+		waits.append(float(w))
 	var only := OS.get_environment("BOT_MISSIONS")
 	for m_data: Dictionary in GameData.missions:
 		var id: String = m_data["id"]
 		if only != "" and not only.split(",").has(id):
 			continue
-		for style: String in tilts:
-			var summary := {}
-			for seed_value in range(1, 7):
-				var result := await _run(id, seed_value, tilts[style])
-				summary[result] = int(summary.get(result, 0)) + 1
-			print("%s %-9s %s" % [id, style, str(summary)])
+		for wait: float in waits:
+			for style: String in tilts:
+				if wait > 0.0 and style != "sigilo":
+					continue
+				var summary := {}
+				for seed_value in range(1, 7):
+					var result := await _run(id, seed_value, tilts[style], wait)
+					summary[result] = int(summary.get(result, 0)) + 1
+				var label := style if wait == 0.0 else "espera %ds" % int(wait)
+				print("%s %-9s %s" % [id, label, str(summary)])
 	SaveManager.delete_all()
 	get_tree().quit()
 
 
-func _run(id: String, seed_value: int, tilt: float) -> String:
+func _run(id: String, seed_value: int, tilt: float, wait: float = 0.0) -> String:
 	get_tree().paused = false
 	GameState.data = SaveSchema.default_data()
-	GameState.data["unlocked_missions"] = ["m01", "m02", "m03", "m04", "m05"]
+	GameState.data["unlocked_missions"] = GameData.missions.map(func(m: Dictionary) -> String: return m["id"])
 	var m: MissionController = MISSION_SCENE.instantiate()
 	m.mission_id = id
 	m.seed_value = seed_value
@@ -61,6 +69,9 @@ func _run(id: String, seed_value: int, tilt: float) -> String:
 			max_detection = maxf(max_detection, c.detection)
 		for d in m.threats.dogs:
 			dog_woke = dog_woke or not d.is_asleep()
+		if t < wait:
+			m.player.touch_vector = Vector2.ZERO
+			continue
 		var map: RID = (m.house["region"] as NavigationRegion2D).get_navigation_map()
 		var path := NavigationServer2D.map_get_path(map, m.player.global_position, waypoint, true)
 		var next := waypoint
@@ -75,6 +86,10 @@ func _run(id: String, seed_value: int, tilt: float) -> String:
 	if label == "escaped":
 		var sec: Array = outcome.get("secondary", [false, false])
 		label = "escapó(%d★)" % (1 + int(sec[0]) + int(sec[1]))
+	if label == "caught" and OS.get_environment("BOT_WHERE") != "":
+		var tile := (m.player.global_position / Layers.TILE).floor()
+		label += "@%d,%d%s%s" % [tile.x, tile.y, " robado" if m.player.inventory.has_item(main_id) else "",
+			" inmovilizado" if m.tracker.pinned else ""]
 	if not m.threats.cameras.is_empty():
 		label += " cámara≤%d%%" % roundi(max_detection * 100.0)
 	if m.threats.dogs.any(func(d: Dog) -> bool: return d.kind == "sleeper"):
