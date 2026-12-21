@@ -16,3 +16,16 @@ Arte y audio finales (Fase 5) irán en:
 
 Cada archivo agregado debe tener licencia compatible con uso comercial; registrá
 autor, licencia y enlace en `assets/CREDITS.md`.
+
+## Marca (`assets/branding/`)
+
+Arte provisto por el dueño del proyecto.
+
+| Archivo | Uso |
+|---|---|
+| `icon_512.png` | Ícono del proyecto (`application/config/icon`) |
+| `icon_1024.png`, `icon_192.png` | Ícono en alta resolución / launcher Android (`main_192x192`) |
+| `adaptive_foreground_432.png`, `adaptive_background_432.png` | Ícono adaptable de Android |
+| `splash.png` | Pantalla de carga (`boot_splash`) y escena `scenes/ui/splash_screen.tscn` |
+
+Las esquinas blancas del ícono original se volvieron transparentes. Al crear el preset de exportación Android (Fase 5), asignar estos archivos en **Launcher Icons**.

@@ -9,7 +9,7 @@ Controlás a un ladrón de dibujos animados que entra en casas, roba objetos, ev
 
 1. Instalá **Godot 4.4.x estable** (versión estándar, no hace falta la de .NET): <https://godotengine.org/download>
 2. Abrí Godot → **Importar** → elegí `project.godot` de este repositorio.
-3. Presioná **F5** (o ▶). Arranca en el menú principal; tocá **JUGAR**.
+3. Presioná **F5** (o ▶). Arranca con la pantalla de presentación y después el menú principal; tocá **JUGAR**.
 
 La primera vez Godot importa el proyecto y crea la carpeta `.godot/` (está en `.gitignore`).
 

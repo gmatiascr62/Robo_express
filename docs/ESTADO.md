@@ -17,6 +17,7 @@
 | Pantalla de resultados (botín, estrellas, premios, tiempo, objetivos) | ✅ |
 | Guardado local versionado y seguro | ✅ |
 | Resistencia (adelantada de la Fase 2) | ✅ |
+| Ícono y pantalla de presentación (boot splash + escena de 1,5 s) | ✅ |
 | Menú principal mínimo | ✅ (barrios, tienda y ajustes deshabilitados) |
 
 ### Verificado
