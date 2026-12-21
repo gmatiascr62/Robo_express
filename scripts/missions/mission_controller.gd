@@ -9,7 +9,6 @@ signal finished(outcome: Dictionary)
 enum Phase { LOADING, PLAYING, INVENTORY, PAUSED, FINISHED }
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
-const OWNER_SCENE := preload("res://scenes/characters/house_owner.tscn")
 const STEALABLE_SCENE := preload("res://scenes/objects/stealable.tscn")
 const MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 
@@ -23,6 +22,9 @@ var time_left := 0.0
 var tracker: ObjectiveTracker
 var player: Player
 var owners: Array[HouseOwner] = []
+var dogs: Array[Dog] = []
+var threats: ThreatCoordinator
+var darkness: CanvasModulate
 var hud: Hud
 var house: Dictionary
 var entities: Node2D
@@ -68,34 +70,46 @@ func _ready() -> void:
 	exit.setup(house["exit_rect"])
 	add_child(exit)
 
+	darkness = CanvasModulate.new()
+	darkness.color = Color.WHITE
+	add_child(darkness)
+
 	_spawn_items()
 	_spawn_player()
-	_spawn_owners()
+	threats = ThreatCoordinator.new()
+	threats.name = "Threats"
+	add_child(threats)
+	threats.setup(mission, house, entities, self, player, tracker, rng)
+	owners = threats.owners
+	dogs = threats.dogs
+	threats.player_discovered.connect(_on_discovered)
+	threats.player_caught.connect(_on_caught)
 
 	hud = preload("res://scenes/ui/hud.tscn").instantiate()
 	add_child(hud)
 	hud.bind(player, tracker)
 	_connect_hud()
+	threats.toast.connect(hud.show_toast)
+	threats.alarm_changed.connect(hud.set_alarm)
+	threats.lights_changed.connect(_on_lights_changed)
 	var relay := InputRelay.new()
 	relay.target = self
 	add_child(relay)
 	hud.show_toast(mission.get("title", ""), Color.WHITE)
 	_show_hint(0)
 
-	# Let the navigation map sync before owners start moving.
+	# Let the navigation map sync before owners and dogs start moving.
 	set_physics_process(false)
-	for o in owners:
-		o.set_physics_process(false)
 	var map := (house["region"] as NavigationRegion2D).get_navigation_map()
 	var guard := 0
 	while NavigationServer2D.map_get_iteration_id(map) == 0 and guard < 120:
 		await get_tree().physics_frame
 		guard += 1
 	await get_tree().physics_frame
-	for o in owners:
-		o.set_physics_process(true)
+	threats.set_active(true)
 	set_physics_process(true)
 	phase = Phase.PLAYING
+	Music.set_state("stealth")
 
 
 # --- Spawning ----------------------------------------------------------------
@@ -135,9 +149,8 @@ func _spawn_player() -> void:
 	player.steal_blocked.connect(func(msg: String) -> void:
 		Sfx.play("full")
 		hud.show_toast(msg, UiTheme.RED))
-	player.noise_emitted.connect(func(at: Vector2, radius: float) -> void:
-		for o in owners:
-			o.on_noise(at, radius))
+	player.pinned.connect(func() -> void:
+		hud.show_toast("¡El perro te agarró!", UiTheme.RED))
 
 	var cam := Camera2D.new()
 	cam.position_smoothing_enabled = true
@@ -155,20 +168,8 @@ func _spawn_player() -> void:
 	player.add_child(cam)
 
 
-func _spawn_owners() -> void:
-	for i in mission.get("owners", []).size():
-		var def: Dictionary = mission["owners"][i]
-		var o: HouseOwner = OWNER_SCENE.instantiate()
-		o.setup(GameData.get_owner_profile(def["id"]), def.get("routine", []), rng.randi())
-		o.player = player
-		entities.add_child(o)
-		o.discovered_player.connect(_on_discovered)
-		o.caught_player.connect(_on_caught)
-		owners.append(o)
-
-
 func _connect_hud() -> void:
-	hud.action_pressed.connect(request_escape)
+	hud.action_pressed.connect(request_action)
 	hud.inventory_requested.connect(open_inventory)
 	hud.inventory_closed.connect(_close_inventory)
 	hud.drop_requested.connect(drop_item)
@@ -194,7 +195,7 @@ func _physics_process(delta: float) -> void:
 		time_left = 0.0
 		finish("time_up")
 		return
-	hud.set_action("ESCAPAR" if player.in_exit_zone else "")
+	hud.set_action(context_action())
 	if _hint_index == 0 and player.global_position.distance_to(_start_position) > 180.0:
 		_show_hint(1)
 
@@ -214,7 +215,7 @@ func handle_input(event: InputEvent) -> void:
 		elif phase == Phase.INVENTORY:
 			_close_inventory()
 	elif event.is_action_pressed("action") and phase == Phase.PLAYING:
-		request_escape()
+		request_action()
 
 
 func _notification(what: int) -> void:
@@ -235,10 +236,37 @@ class InputRelay extends Node:
 
 
 func is_chase_active() -> bool:
-	for o in owners:
-		if o.state == HouseOwner.State.CHASE:
-			return true
-	return false
+	return threats.any_chase()
+
+
+## The contextual button: SALIR (leave hiding) > ESCAPAR (front door) > OCULTAR.
+func context_action() -> String:
+	if player.is_hidden:
+		return "SALIR"
+	if player.pinned_time > 0.0:
+		return ""
+	if player.in_exit_zone:
+		return "ESCAPAR"
+	if player.can_hide():
+		return "OCULTAR"
+	return ""
+
+
+func request_action() -> void:
+	if phase != Phase.PLAYING:
+		return
+	match context_action():
+		"SALIR":
+			player.leave_hiding()
+		"ESCAPAR":
+			request_escape()
+		"OCULTAR":
+			player.hide_in(player.nearest_hiding_spot())
+
+
+func _on_lights_changed(dark: bool) -> void:
+	var tw := create_tween()
+	tw.tween_property(darkness, "color", Color(0.32, 0.32, 0.5) if dark else Color.WHITE, 0.4)
 
 
 # --- Player intents -------------------------------------------------------------
@@ -325,14 +353,14 @@ func _on_item_stolen(entry: Dictionary) -> void:
 		_show_hint(2)
 
 
-func _on_discovered(_who: HouseOwner) -> void:
+func _on_discovered() -> void:
 	tracker.discovered = true
 	player.react_scared()
 	hud.show_toast("¡TE DESCUBRIERON!", UiTheme.RED)
 	hud.refresh_status()
 
 
-func _on_caught(_who: HouseOwner) -> void:
+func _on_caught() -> void:
 	if phase != Phase.PLAYING:
 		return
 	tracker.caught = true
@@ -372,8 +400,8 @@ func finish(reason: String) -> void:
 		"loot_value": inv.total_value() if escaped else 0,
 		"time_left": time_left,
 	}
-	for o in owners:
-		o.freeze()
+	threats.freeze_all()
+	Music.stop()
 	if escaped:
 		player.celebrate()
 		Sfx.play("win")
@@ -394,11 +422,13 @@ func finish(reason: String) -> void:
 
 
 func restart() -> void:
+	Music.stop(0.2)
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 
 func go_to_menu() -> void:
+	Music.stop(0.3)
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MENU_SCENE)
 

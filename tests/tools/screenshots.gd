@@ -72,7 +72,61 @@ func _ready() -> void:
 	m.request_escape()
 	await _wait(1.6)
 	await _shot("09_results")
+	get_tree().paused = false
+	m.queue_free()
+	await get_tree().process_frame
+	await _phase2_shots()
 	get_tree().quit()
+
+
+func _phase2_shots() -> void:
+	GameState.data = SaveSchema.default_data()
+	var m: MissionController = MISSION_SCENE.instantiate()
+	m.mission_id = "dev_playground"
+	m.seed_value = 3
+	add_child(m)
+	while m.phase != MissionController.Phase.PLAYING:
+		await get_tree().process_frame
+	m.hud.drive_player_input = false
+	m.threats.events.schedule.clear()
+	var o: HouseOwner = m.threats.owners[0]
+	o.set_physics_process(false)
+	for d in m.threats.dogs:
+		d.set_physics_process(false)
+	# Hidden in the bedroom wardrobe, door open.
+	m.player.global_position = HouseBuilder.tile_to_world([6.0, 2.6])
+	await _wait(0.4)
+	m.request_action()
+	await _wait(0.5)
+	await _shot("10_hidden")
+	m.request_action()
+	# Hallway camera detecting (yellow), then alarm.
+	m.player.global_position = HouseBuilder.tile_to_world([24.5, 8.5])
+	await _wait(1.1)
+	await _shot("11_camera_detecting")
+	await _wait(1.4)
+	await _shot("12_alarm")
+	m.player.global_position = HouseBuilder.tile_to_world([13.5, 9.2])
+	m.threats.alarm.time_left = 0.01
+	await _wait(0.3)
+	# Barking dog in the kitchen.
+	var barker: Dog
+	for d in m.threats.dogs:
+		if d.kind == "barker":
+			barker = d
+	barker.set_physics_process(true)
+	barker.global_position = HouseBuilder.tile_to_world([21.0, 4.5])
+	barker.facing = Vector2.RIGHT
+	m.player.global_position = HouseBuilder.tile_to_world([24.0, 6.2])
+	await _wait(1.0)
+	await _shot("13_dog_barking")
+	# Power cut.
+	m.player.global_position = HouseBuilder.tile_to_world([13.5, 5.2])
+	m.threats._on_event_started("power_cut")
+	await _wait(0.6)
+	await _shot("14_power_cut")
+	get_tree().paused = false
+	m.queue_free()
 
 
 func _wait(seconds: float) -> void:

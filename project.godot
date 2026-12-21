@@ -25,6 +25,7 @@ GameData="*res://autoload/game_data.gd"
 SaveManager="*res://autoload/save_manager.gd"
 GameState="*res://autoload/game_state.gd"
 Sfx="*res://autoload/sfx.gd"
+Music="*res://autoload/music.gd"
 
 [display]
 

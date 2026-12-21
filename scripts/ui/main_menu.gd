@@ -69,6 +69,16 @@ func _ready() -> void:
 		b.disabled = true
 		b.tooltip_text = "Próximamente"
 		more.add_child(b)
+	if OS.is_debug_build():
+		# Development only (hidden in release builds): Phase 2 playground.
+		var dev := UiTheme.button("CASA DE PRUEBAS", func() -> void:
+			GameState.current_mission_id = "dev_playground"
+			get_tree().change_scene_to_file(MISSION_SCENE), 300)
+		dev.custom_minimum_size.y = 56
+		dev.add_theme_font_size_override("font_size", 20)
+		dev.add_theme_stylebox_override("normal", UiTheme.box(Color("8fc1e3")))
+		dev.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		box.add_child(dev)
 	var soon := UiTheme.label("Barrios, tienda y ajustes: próximamente", 18, Color.WHITE, true)
 	soon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(soon)

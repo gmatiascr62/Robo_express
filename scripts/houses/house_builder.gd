@@ -36,18 +36,38 @@ static func build(mission: Dictionary, parent: Node2D) -> Dictionary:
 				var r := Rect2(x * T, y * T, T, T)
 				exit_rect = r if exit_rect.size == Vector2.ZERO else exit_rect.merge(r)
 
+	var hiding_spots: Array[HidingSpot] = []
 	for f: Dictionary in mission.get("furniture", []):
 		var piece: Furniture = FURNITURE_SCENE.instantiate()
-		var rect: Array = f["rect"]
-		piece.setup(f["type"], Rect2(rect[0] * T, rect[1] * T, rect[2] * T, rect[3] * T))
+		var rect := tile_rect(f["rect"])
+		piece.setup(f["type"], rect)
 		region.add_child(piece)
+		if f.get("hide", false):
+			var spot := HidingSpot.new()
+			spot.name = "HidingSpot"
+			spot.setup(rect.size)
+			piece.add_child(spot)
+			hiding_spots.append(spot)
+
+	var doors: Array[Door] = []
+	for d: Dictionary in mission.get("doors", []):
+		var door := Door.new()
+		door.setup(tile_rect(d["rect"]))
+		region.add_child(door)
+		doors.append(door)
 
 	return {
 		"region": region,
 		"tiles": tiles,
 		"bounds": Rect2(0, 0, width * T, layout.size() * T),
 		"exit_rect": exit_rect,
+		"hiding_spots": hiding_spots,
+		"doors": doors,
 	}
+
+
+static func tile_rect(r: Array) -> Rect2:
+	return Rect2(float(r[0]) * T, float(r[1]) * T, float(r[2]) * T, float(r[3]) * T)
 
 
 ## Bakes navigation from wall tiles and furniture colliders. Call after build().

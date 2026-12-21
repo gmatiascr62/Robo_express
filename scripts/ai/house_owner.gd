@@ -3,6 +3,7 @@ extends CharacterBody2D
 ## Home owner AI. Finite state machine:
 ## ROUTINE -> SUSPICIOUS -> INVESTIGATE -> RETURN -> ROUTINE
 ##              \-> CHASE -> SEARCH -> RETURN
+## Extra states: INSPECT (check a hiding spot), DISTRACTED (random events).
 ## Vision is a cone checked with raycasts (no seeing through walls).
 ## Detection is progressive through `suspicion` (0..1).
 
@@ -10,7 +11,7 @@ signal discovered_player(who: HouseOwner)
 signal caught_player(who: HouseOwner)
 signal state_changed(who: HouseOwner, new_state: int)
 
-enum State { ROUTINE, SUSPICIOUS, INVESTIGATE, CHASE, SEARCH, RETURN }
+enum State { ROUTINE, SUSPICIOUS, INVESTIGATE, CHASE, SEARCH, RETURN, INSPECT, DISTRACTED }
 
 const PERCEPTION_INTERVAL := 0.1
 const CONE_RAYS := 14
@@ -35,6 +36,11 @@ var last_known := Vector2.ZERO
 var lost_sight_time := 0.0
 var facing := Vector2.DOWN
 var cone_points := PackedVector2Array()
+## Hiding spots of the house (Marta-like owners check them when searching).
+var hiding_spots: Array[HidingSpot] = []
+## Lowered during a power cut.
+var vision_scale := 1.0
+var inspect_spot: HidingSpot = null
 
 var _step_index := 0
 var _step_arrived := true
@@ -47,6 +53,9 @@ var _search_wait := 0.0
 var _has_search_target := false
 var _last_nav_target := Vector2.INF
 var _stuck_time := 0.0
+var _investigate_speed := 1.25
+var _wait_time := 0.0
+var _checked_spots: Array[HidingSpot] = []
 
 @onready var nav: NavigationAgent2D = $Nav
 @onready var visual: CharacterVisual = $Visual
@@ -101,6 +110,8 @@ func _physics_process(delta: float) -> void:
 		State.CHASE: _process_chase()
 		State.SEARCH: _process_search(delta)
 		State.RETURN: _process_return()
+		State.INSPECT: _process_inspect(delta)
+		State.DISTRACTED: _process_distracted(delta)
 	_update_visual()
 
 
@@ -119,10 +130,10 @@ func _perceive(dt: float) -> void:
 	_update_cone()
 	sees_player = player.controls_enabled and _can_see(to_p, dist)
 	if sees_player:
-		var proximity := lerpf(1.6, 0.5, clampf(dist / p("vision_range", 300), 0.0, 1.0))
+		var proximity := lerpf(1.6, 0.5, clampf(dist / vision_range(), 0.0, 1.0))
 		var visibility: float = {Player.Mode.IDLE: 0.8, Player.Mode.SNEAK: 0.7,
 				Player.Mode.WALK: 1.0, Player.Mode.RUN: 1.4}[player.mode]
-		var alert := 1.5 if state in [State.SUSPICIOUS, State.INVESTIGATE, State.SEARCH] else 1.0
+		var alert := 1.5 if state in [State.SUSPICIOUS, State.INVESTIGATE, State.SEARCH, State.INSPECT] else 1.0
 		suspicion = minf(1.0, suspicion + p("detection_rate", 1.0) * dt * proximity * visibility * alert)
 		last_known = player.global_position
 	elif state != State.CHASE:
@@ -138,16 +149,20 @@ func _perceive(dt: float) -> void:
 	if sees_player:
 		if suspicion >= 1.0:
 			_start_chase()
-		elif suspicion >= SUSPICIOUS_THRESHOLD and state in [State.ROUTINE, State.RETURN]:
+		elif suspicion >= SUSPICIOUS_THRESHOLD and state in [State.ROUTINE, State.RETURN, State.DISTRACTED]:
 			_set_suspicious(player.global_position)
-		elif state == State.INVESTIGATE or state == State.SEARCH:
+		elif state in [State.INVESTIGATE, State.SEARCH, State.INSPECT]:
 			focus_point = player.global_position
-			if state == State.SEARCH:
+			if state != State.INVESTIGATE:
 				_change_state(State.INVESTIGATE)
 
 
+func vision_range() -> float:
+	return p("vision_range", 300) * vision_scale
+
+
 func _can_see(to_p: Vector2, dist: float) -> bool:
-	if asleep or dist > p("vision_range", 300):
+	if asleep or player.is_hidden or dist > vision_range():
 		return false
 	var half := PI / 2.0 if state == State.CHASE else deg_to_rad(p("vision_angle", 90)) / 2.0
 	if dist > CLOSE_SENSE and absf(facing.angle_to(to_p)) > half:
@@ -168,7 +183,7 @@ func on_noise(at: Vector2, radius: float) -> void:
 	if global_position.distance_to(at) > radius * mult:
 		return
 	match state:
-		State.ROUTINE, State.RETURN:
+		State.ROUTINE, State.RETURN, State.DISTRACTED:
 			suspicion = maxf(suspicion, SUSPICIOUS_THRESHOLD + 0.05)
 			_set_suspicious(at)
 		State.SUSPICIOUS, State.INVESTIGATE:
@@ -181,13 +196,61 @@ func on_noise(at: Vector2, radius: float) -> void:
 				last_known = at
 
 
+## A dog barked or an alarm went off at `at`. Alarms send owners straight
+## to investigate (faster); barks make them suspicious first.
+func on_alert(at: Vector2, urgent: bool) -> void:
+	if state == State.CHASE:
+		return
+	if state == State.INSPECT and not urgent:
+		return
+	var was_asleep := asleep
+	asleep = false
+	focus_point = at
+	suspicion = maxf(suspicion, 0.5)
+	if urgent:
+		_investigate_speed = 1.5
+		_change_state(State.INVESTIGATE)
+	elif state in [State.ROUTINE, State.RETURN, State.DISTRACTED] or was_asleep:
+		_set_suspicious(at)
+	else:
+		_change_state(State.INVESTIGATE)
+
+
+## The owner saw the player get into `spot`: go and check it.
+func investigate_hiding_spot(spot: HidingSpot) -> void:
+	asleep = false
+	inspect_spot = spot
+	suspicion = 1.0
+	_change_state(State.INSPECT)
+
+
+## Random events (phone ringing, doorbell...): walk there and stay a while.
+func on_distraction(at: Vector2, duration: float) -> bool:
+	if not state in [State.ROUTINE, State.RETURN]:
+		return false
+	asleep = false
+	focus_point = at
+	_wait_time = duration
+	_change_state(State.DISTRACTED)
+	return true
+
+
+## Jump to the next routine step (owner changes room unexpectedly).
+func skip_routine_step() -> void:
+	if routine.is_empty() or state != State.ROUTINE:
+		return
+	_step_index = (_step_index + 1) % routine.size()
+	_step_arrived = false
+	asleep = false
+
+
 func _update_cone() -> void:
 	if asleep:
 		cone_points = PackedVector2Array()
 		return
 	var space := get_world_2d().direct_space_state
 	var half := deg_to_rad(p("vision_angle", 90)) / 2.0
-	var reach := p("vision_range", 300)
+	var reach := vision_range()
 	var pts := PackedVector2Array([Vector2.ZERO])
 	for i in CONE_RAYS + 1:
 		var ang := facing.angle() - half + (2.0 * half) * i / CONE_RAYS
@@ -200,6 +263,10 @@ func _update_cone() -> void:
 # --- State machine ----------------------------------------------------------
 
 func _change_state(s: int) -> void:
+	if s != State.INVESTIGATE:
+		_investigate_speed = 1.25
+	if s == State.SEARCH and state != State.SEARCH:
+		_checked_spots.clear()
 	state = s
 	state_time = 0.0
 	_look_timer = 0.0
@@ -264,7 +331,7 @@ func _process_suspicious() -> void:
 
 
 func _process_investigate(delta: float) -> void:
-	if global_position.distance_to(focus_point) > 20.0 and not _move_to(focus_point, p("walk_speed", 100) * 1.25):
+	if global_position.distance_to(focus_point) > 20.0 and not _move_to(focus_point, p("walk_speed", 100) * _investigate_speed):
 		return
 	velocity = Vector2.ZERO
 	_look_around(delta)
@@ -276,7 +343,7 @@ func _process_chase() -> void:
 	var target := player.global_position if sees_player else last_known
 	var reached := _move_to(target, p("chase_speed", 200))
 	var d := global_position.distance_to(player.global_position)
-	if player.controls_enabled and d <= p("catch_distance", 36) and has_line_of_sight(player.global_position):
+	if player.controls_enabled and not player.is_hidden and d <= p("catch_distance", 36) and has_line_of_sight(player.global_position):
 		velocity = Vector2.ZERO
 		caught_player.emit(self)
 		return
@@ -290,6 +357,12 @@ func _process_search(delta: float) -> void:
 		_change_state(State.RETURN)
 		return
 	if not _has_search_target:
+		var spot := _spot_to_check()
+		if spot != null:
+			_checked_spots.append(spot)
+			inspect_spot = spot
+			_change_state(State.INSPECT)
+			return
 		var offset := Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(60.0, 220.0)
 		_search_target = NavigationServer2D.map_get_closest_point(nav.get_navigation_map(), last_known + offset)
 		_has_search_target = true
@@ -300,6 +373,53 @@ func _process_search(delta: float) -> void:
 		_search_wait += delta
 		if _search_wait > 0.9:
 			_has_search_target = false
+
+
+## Owners with checks_hiding_spots sometimes open a nearby hiding place.
+func _spot_to_check() -> HidingSpot:
+	if not profile.get("checks_hiding_spots", false) or rng.randf() > 0.45:
+		return null
+	var best: HidingSpot = null
+	var best_d := 280.0
+	for s in hiding_spots:
+		if _checked_spots.has(s):
+			continue
+		var d := s.global_position.distance_to(last_known)
+		if d < best_d:
+			best_d = d
+			best = s
+	return best
+
+
+func _process_inspect(delta: float) -> void:
+	if inspect_spot == null or not is_instance_valid(inspect_spot):
+		_change_state(State.SEARCH)
+		return
+	var target := inspect_spot.access_point(global_position)
+	if global_position.distance_to(target) > 16.0 and not _move_to(target, p("chase_speed", 200) * 0.6):
+		return
+	velocity = Vector2.ZERO
+	facing = (inspect_spot.global_position - global_position).normalized()
+	inspect_spot.inspected = 0.3
+	_look_timer += delta
+	if _look_timer < 1.0:
+		return
+	if player.is_hidden and player.hiding_spot == inspect_spot:
+		caught_player.emit(self)
+		return
+	last_known = inspect_spot.global_position
+	inspect_spot = null
+	suspicion = 0.6
+	_change_state(State.SEARCH)
+
+
+func _process_distracted(delta: float) -> void:
+	if global_position.distance_to(focus_point) > 20.0 and not _move_to(focus_point, p("walk_speed", 100) * 1.2):
+		return
+	velocity = Vector2.ZERO
+	_wait_time -= delta
+	if _wait_time <= 0.0:
+		_change_state(State.RETURN)
 
 
 func _process_return() -> void:
@@ -350,7 +470,7 @@ func _update_visual() -> void:
 		visual.anim = &"sleep"
 	elif velocity.length() > 10.0:
 		visual.anim = &"run" if state == State.CHASE else &"walk"
-	elif state == State.SUSPICIOUS or state == State.INVESTIGATE or state == State.SEARCH:
+	elif state in [State.SUSPICIOUS, State.INVESTIGATE, State.SEARCH, State.INSPECT]:
 		visual.anim = &"look"
 	else:
 		visual.anim = &"idle"

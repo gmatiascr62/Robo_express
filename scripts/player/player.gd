@@ -6,6 +6,9 @@ extends CharacterBody2D
 signal item_stolen(entry: Dictionary)
 signal steal_blocked(reason: String)
 signal noise_emitted(at: Vector2, radius: float)
+signal hid(spot: HidingSpot)
+signal unhid(spot: HidingSpot)
+signal pinned
 
 enum Mode { IDLE, SNEAK, WALK, RUN }
 const MODE_NAMES := {Mode.IDLE: "idle", Mode.SNEAK: "sneak", Mode.WALK: "walk", Mode.RUN: "run"}
@@ -26,6 +29,13 @@ var exhausted := false
 var noise_radius := 0.0
 var in_exit_zone := false
 var controls_enabled := true
+
+var is_hidden := false
+var hiding_spot: HidingSpot = null
+var pinned_time := 0.0
+var _hide_return := Vector2.ZERO
+var _spots: Array[HidingSpot] = []
+var _step_time := 0.0
 
 var steal_target: Stealable = null
 var steal_progress := 0.0
@@ -59,6 +69,82 @@ func unregister_stealable(s: Stealable) -> void:
 	_nearby.erase(s)
 
 
+func register_hiding_spot(s: HidingSpot) -> void:
+	if not _spots.has(s):
+		_spots.append(s)
+
+
+func unregister_hiding_spot(s: HidingSpot) -> void:
+	_spots.erase(s)
+
+
+func nearest_hiding_spot() -> HidingSpot:
+	var best: HidingSpot = null
+	var best_d := INF
+	for s in _spots:
+		if is_instance_valid(s) and not s.occupied:
+			var d := global_position.distance_squared_to(s.global_position)
+			if d < best_d:
+				best_d = d
+				best = s
+	return best
+
+
+func can_hide() -> bool:
+	return controls_enabled and not is_hidden and pinned_time <= 0.0 and nearest_hiding_spot() != null
+
+
+func hide_in(spot: HidingSpot) -> void:
+	if spot == null or is_hidden:
+		return
+	is_hidden = true
+	hiding_spot = spot
+	spot.occupied = true
+	_hide_return = global_position
+	global_position = spot.global_position
+	velocity = Vector2.ZERO
+	noise_radius = 0.0
+	collision_layer = 0
+	visual.visible = false
+	if is_instance_valid(steal_target):
+		steal_target.set_progress(0.0)
+	steal_target = null
+	steal_progress = 0.0
+	Sfx.play("hide")
+	hid.emit(spot)
+
+
+func leave_hiding() -> void:
+	if not is_hidden:
+		return
+	var spot := hiding_spot
+	is_hidden = false
+	hiding_spot = null
+	spot.occupied = false
+	global_position = _hide_return
+	collision_layer = Layers.PLAYER
+	visual.visible = true
+	Sfx.play("hide")
+	unhid.emit(spot)
+
+
+## Pulled out of a hiding place (an owner found the player).
+func force_out_of_hiding() -> void:
+	if is_hidden:
+		leave_hiding()
+
+
+## A chasing dog holds the player still for a moment.
+func pin(duration: float) -> void:
+	if is_hidden or not controls_enabled:
+		return
+	pinned_time = duration
+	velocity = Vector2.ZERO
+	visual.play_once(&"scared", duration)
+	Sfx.play("pinned")
+	pinned.emit()
+
+
 func read_input() -> Vector2:
 	if touch_vector.length() > 0.05:
 		return touch_vector.limit_length(1.0)
@@ -77,6 +163,20 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		noise_radius = 0.0
 		return
+	if is_hidden:
+		noise_radius = 0.0
+		mode = Mode.IDLE
+		stamina = minf(float(stamina_cfg.get("max", 100)), stamina + float(stamina_cfg.get("hidden_regen", 25)) * delta)
+		if exhausted and stamina >= float(stamina_cfg.get("restart_threshold", 15)):
+			exhausted = false
+		return
+	if pinned_time > 0.0:
+		pinned_time -= delta
+		velocity = Vector2.ZERO
+		mode = Mode.IDLE
+		noise_radius = 0.0
+		_update_stamina(delta)
+		return
 	var input := read_input()
 	_update_mode(input)
 	var speeds := {
@@ -89,6 +189,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_stamina(delta)
 	noise_radius = float(cfg.get("noise", {}).get(MODE_NAMES[mode], 0))
+	_update_steps(delta)
 	_update_steal(delta)
 	_update_visual(input)
 
@@ -105,6 +206,16 @@ func _update_mode(input: Vector2) -> void:
 		mode = Mode.SNEAK
 	else:
 		mode = Mode.WALK
+
+
+func _update_steps(delta: float) -> void:
+	if mode == Mode.IDLE or mode == Mode.SNEAK:
+		_step_time = 0.0
+		return
+	_step_time -= delta
+	if _step_time <= 0.0:
+		_step_time = 0.22 if mode == Mode.RUN else 0.36
+		Sfx.play("step", -6.0 if mode == Mode.RUN else -12.0)
 
 
 func _update_stamina(delta: float) -> void:

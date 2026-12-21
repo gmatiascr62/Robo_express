@@ -3,7 +3,7 @@
 Juego 2D top-down de sigilo y humor para Android, hecho en **Godot 4.4** con GDScript.
 Controlás a un ladrón de dibujos animados que entra en casas, roba objetos, evita a los dueños y escapa antes de que se acabe el tiempo.
 
-> Estado: **Fase 1 (prototipo jugable)**. Ver [`docs/ESTADO.md`](docs/ESTADO.md).
+> Estado: **Fase 2 (escondites, puertas, perros, cámaras, alarmas, música dinámica y eventos)**. Ver [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ## Abrir el proyecto
 
@@ -20,7 +20,7 @@ La primera vez Godot importa el proyecto y crea la carpeta `.godot/` (está en `
 | Moverse | Joystick a la izquierda (tocá en cualquier parte de la mitad izquierda) | WASD / flechas |
 | Caminar en silencio | Inclinar poco el joystick | Mantener Ctrl o Alt |
 | Correr | Botón **CORRER** (mantener) | Mantener Shift |
-| Escapar | Botón **ESCAPAR** (aparece en la puerta) | E o Espacio |
+| Escapar / Ocultarse / Salir del escondite | Botón de acción (**ESCAPAR**, **OCULTAR** o **SALIR** según dónde estés) | E o Espacio |
 | Mochila | Botón **MOCHILA** | I o Tab |
 | Pausa | Botón **II** | Esc o P |
 
@@ -42,13 +42,24 @@ Capturas de referencia (necesitan un renderizador real; en Linux sin pantalla, c
 SHOT_DIR=/tmp/shots godot --path . --rendering-driver opengl3 res://tests/tools/screenshots.tscn
 ```
 
+En builds de depuración el menú muestra **CASA DE PRUEBAS** (`data/missions/dev_playground.json`): una casa con todos los sistemas de la Fase 2 (perros, cámaras, alarma, eventos). No modifica el guardado.
+
+Prueba de resistencia (un bot juega varias partidas con distintas semillas y reporta errores):
+
+```bash
+godot --headless --path . --fixed-fps 60 res://tests/tools/soak.tscn
+```
+
+La música (`assets/audio/music_*.ogg`) se genera con `python3 tools/generate_music.py` (necesita numpy y ffmpeg con libvorbis).
+
 ## Estructura
 
 ```
 autoload/      Servicios globales: datos, guardado, progreso, sonido, teclas
 data/          Balance, objetos, personajes, barrios y misiones (JSON editables)
 scenes/        Escenas: player, characters, objects, mission, ui
-scripts/       Lógica: player, ai, inventory, missions, houses, objects, save, ui, core
+scripts/       Lógica: player, ai, security, inventory, missions, houses, objects, save, ui, core
+tools/         Generador de música
 tests/         Pruebas unitarias, de integración y herramienta de capturas
 docs/          Arquitectura, estado del proyecto y pruebas manuales
 ```

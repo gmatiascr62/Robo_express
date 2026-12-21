@@ -26,7 +26,7 @@ func _draw_cone() -> void:
 		return
 	var col := Color(1, 1, 0.85, 0.13)
 	match who.state:
-		HouseOwner.State.SUSPICIOUS, HouseOwner.State.INVESTIGATE, HouseOwner.State.SEARCH:
+		HouseOwner.State.SUSPICIOUS, HouseOwner.State.INVESTIGATE, HouseOwner.State.SEARCH, HouseOwner.State.INSPECT:
 			col = Color(1, 0.85, 0.2, 0.2)
 		HouseOwner.State.CHASE:
 			col = Color(1, 0.25, 0.2, 0.22)
@@ -45,8 +45,10 @@ func _draw_indicator() -> void:
 	match who.state:
 		HouseOwner.State.SUSPICIOUS:
 			_bubble(top, "?", Color.WHITE)
-		HouseOwner.State.INVESTIGATE, HouseOwner.State.SEARCH:
+		HouseOwner.State.INVESTIGATE, HouseOwner.State.SEARCH, HouseOwner.State.INSPECT:
 			_bubble(top, "?", Color("ffcf3f"))
+		HouseOwner.State.DISTRACTED:
+			_bubble(top, "...", Color("bfe8ff"))
 		HouseOwner.State.CHASE:
 			_bubble(top + Vector2(0, -absf(sin(_t * 10.0)) * 4.0), "!", Color("e84a3c"))
 	if who.state != HouseOwner.State.CHASE and who.suspicion > 0.02:

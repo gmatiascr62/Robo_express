@@ -3,7 +3,7 @@ extends Node
 ## so there are no licensing concerns). Replace with final audio in Phase 5.
 
 const RATE := 22050
-const VOICES := 6
+const VOICES := 10
 
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
@@ -30,6 +30,17 @@ func _ready() -> void:
 	_streams["warn"] = _synth([[1000, 1000, 0.07, 0.4]], "square")
 	_streams["click"] = _synth([[1200, 900, 0.03, 0.3]], "triangle")
 	_streams["drop"] = _synth([[300, 150, 0.12, 0.5]], "triangle")
+	_streams["step"] = _synth([[140, 90, 0.04, 0.35]], "triangle")
+	_streams["door"] = _synth([[180, 260, 0.09, 0.3], [260, 220, 0.06, 0.2]], "saw")
+	_streams["hide"] = _synth([[500, 300, 0.08, 0.35], [300, 200, 0.08, 0.25]], "triangle")
+	_streams["bark"] = _synth([[420, 700, 0.05, 0.6], [700, 380, 0.09, 0.6], [0, 0, 0.05, 0], [450, 720, 0.05, 0.6], [720, 400, 0.08, 0.6]], "saw")
+	_streams["pinned"] = _synth([[300, 600, 0.1, 0.5], [600, 250, 0.25, 0.5]], "square")
+	_streams["siren"] = _synth([[700, 1000, 0.22, 0.45], [1000, 700, 0.22, 0.45]], "square")
+	_streams["phone"] = _synth([[1300, 1300, 0.05, 0.35], [1600, 1600, 0.05, 0.35], [1300, 1300, 0.05, 0.35], [1600, 1600, 0.05, 0.35], [1300, 1300, 0.05, 0.35]], "square")
+	_streams["doorbell"] = _synth([[784, 784, 0.35, 0.45], [622, 622, 0.5, 0.45]], "triangle")
+	_streams["alarm_clock"] = _synth([[1900, 1900, 0.06, 0.4], [0, 0, 0.04, 0], [1900, 1900, 0.06, 0.4], [0, 0, 0.04, 0], [1900, 1900, 0.06, 0.4]], "square")
+	_streams["power_down"] = _synth([[600, 60, 0.6, 0.5]], "saw")
+	_streams["camera"] = _synth([[1500, 1500, 0.04, 0.25]], "square")
 	apply_volume()
 
 
@@ -40,13 +51,14 @@ func apply_volume() -> void:
 	AudioServer.set_bus_mute(idx, vol <= 0.0)
 
 
-func play(sound: String) -> void:
+func play(sound: String, volume_db: float = 0.0) -> void:
 	if not _streams.has(sound):
 		push_warning("Sonido desconocido: %s" % sound)
 		return
 	for p in _players:
 		if not p.playing:
 			p.stream = _streams[sound]
+			p.volume_db = volume_db
 			p.play()
 			return
 

@@ -11,6 +11,7 @@ const MISSIONS_INDEX_PATH := "res://data/missions/index.json"
 var items: Dictionary = {}
 var balance: Dictionary = {}
 var owners: Dictionary = {}
+var dogs: Dictionary = {}
 var neighborhoods: Array = []
 var missions: Array = []
 
@@ -22,7 +23,9 @@ func _ready() -> void:
 func load_all() -> void:
 	items = load_json(ITEMS_PATH).get("items", {})
 	balance = load_json(BALANCE_PATH)
-	owners = load_json(CHARACTERS_PATH).get("owners", {})
+	var characters := load_json(CHARACTERS_PATH)
+	owners = characters.get("owners", {})
+	dogs = characters.get("dogs", {})
 	neighborhoods = load_json(NEIGHBORHOODS_PATH).get("neighborhoods", [])
 	missions.clear()
 	for path: String in load_json(MISSIONS_INDEX_PATH).get("missions", []):
@@ -41,7 +44,13 @@ func get_owner_profile(id: String) -> Dictionary:
 	return owners.get(id, {})
 
 
+func get_dog_profile(id: String) -> Dictionary:
+	return dogs.get(id, {})
+
+
 func get_mission(id: String) -> Dictionary:
+	if id.begins_with("dev_"):
+		return load_json("res://data/missions/%s.json" % id)
 	for m: Dictionary in missions:
 		if m.get("id") == id:
 			return m

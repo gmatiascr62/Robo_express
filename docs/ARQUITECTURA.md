@@ -16,6 +16,7 @@
 | `SaveManager` | `autoload/save_manager.gd` | Escritura segura: archivo temporal → verificación → reemplazo; conserva un `.bak` |
 | `GameState` | `autoload/game_state.gd` | Dinero, estrellas, desbloqueos, mejoras y ajustes; usa `Progression` |
 | `Sfx` | `autoload/sfx.gd` | Efectos de sonido provisorios sintetizados |
+| `Music` | `autoload/music.gd` | Tres capas de música sincronizadas (bus `Music`), fundido de 0,8 s entre estados |
 
 ## Misión
 
@@ -26,6 +27,8 @@
 3. Crea al ladrón (`Player`, `CharacterBody2D`) con la cámara (suavizado + límites de la casa) y a los propietarios (`HouseOwner`, `CharacterBody2D` + `NavigationAgent2D`).
 4. Espera a que el mapa de navegación esté sincronizado antes de mover a los NPC.
 5. Controla temporizador, objetivos, inventario (pausa la simulación), pausa, escape y resultados.
+
+6. `ThreatCoordinator` (`scripts/missions/threat_coordinator.gd`) crea y coordina todas las amenazas: dueños, perros, cámaras, alarma, luces y eventos. `MissionController` solo escucha sus señales (`player_discovered`, `player_caught`, `toast`, `alarm_changed`, `lights_changed`).
 
 Capas de colisión (`scripts/core/layers.gd`): paredes, muebles, jugador, NPC, interactuables y bloqueadores de visión (paredes y muebles altos).
 
@@ -44,6 +47,20 @@ RUTINA ──(lo ve: sospecha ≥ 0.25 / oye ruido)──► SOSPECHA ──► 
 - **Oído:** radio de ruido según el modo del ladrón (silencio/caminar/correr/robar); las paredes lo reducen y dormido se oye menos.
 - **Rendimiento:** percepción cada 0,1 s (no en cada frame) y se omite si el ladrón está a más de 900 px.
 - Rutinas con duración aleatoria dentro de un rango (variación entre partidas).
+
+## Sistemas de la Fase 2
+
+| Sistema | Archivo | Notas |
+|---|---|---|
+| Escondites | `scripts/objects/hiding_spot.gd` | `Area2D` hijo de un mueble con `"hide": true`. Si un dueño ve al ladrón esconderse, pasa a INSPECCIÓN y lo atrapa al abrirlo. Escondido no puede ser capturado en persecución. |
+| Puertas | `scripts/objects/door.gd` | No sólidas. Un sensor las abre; se cierran 1 s después de quedar libres. Cerradas están en `VISION_BLOCK`. Abrirlas genera ruido (radio 70). |
+| Perros | `scripts/ai/dog.gd` | Estados DORMIDO, PATRULLA, ALERTA, LADRIDO, PERSECUCIÓN, ENFRIAMIENTO, REGRESO. Perfiles en `characters.json` (`dogs`). El ladrido alerta a los dueños dentro de `bark_radius`. |
+| Cámaras | `scripts/security/security_camera.gd` | Fija o de barrido. Detección en 2 s, decae 0,35/s, raycast contra paredes. Al completarse pide la alarma. |
+| Alarma | `scripts/security/alarm_system.gd`, `alarm_light.gd` | 10 s activa, 12 s de enfriamiento. Los dueños investigan con urgencia el punto de origen. |
+| Eventos | `scripts/missions/event_director.gd` | `plan()` es estático y determinista con semilla (se prueba unitariamente). Efectos aplicados por `ThreatCoordinator` (corte de luz: visión ×0,55 y cámaras apagadas; teléfono/visita/despertador: distracción; cambio de habitación). |
+| Música | `autoload/music.gd` | `pick_state(chase, suspicion)` → persecución > sospecha > sigilo; se evalúa en cada frame de física. |
+
+Estados nuevos del dueño: INSPECCIÓN (revisa un escondite) y DISTRACCIÓN (atiende un evento, muestra "...").
 
 ## Arte y sonido provisorios
 

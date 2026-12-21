@@ -31,6 +31,10 @@ var stamina_bar: ProgressBar
 var objectives_box: VBoxContainer
 var toast: Label
 var hint: Label
+var alarm_overlay: ColorRect
+var hidden_label: Label
+var _alarm := false
+var _t := 0.0
 
 var _modal: Control = null
 var _confirm: Control = null
@@ -70,6 +74,22 @@ func _corner(c: Control, preset: int, sz: Vector2, margin: Vector2) -> void:
 
 
 func _build_controls() -> void:
+	alarm_overlay = ColorRect.new()
+	alarm_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	alarm_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	alarm_overlay.color = Color(1, 0.1, 0.05, 0.0)
+	root.add_child(alarm_overlay)
+
+	hidden_label = UiTheme.label("ESCONDIDO", 30, Color("bfe8ff"), true)
+	hidden_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hidden_label.set_anchors_preset(Control.PRESET_CENTER)
+	hidden_label.offset_left = -200
+	hidden_label.offset_right = 200
+	hidden_label.offset_top = 40
+	hidden_label.offset_bottom = 90
+	hidden_label.visible = false
+	root.add_child(hidden_label)
+
 	joystick = VirtualJoystick.new()
 	joystick.anchor_left = 0.0
 	joystick.anchor_right = 0.45
@@ -171,9 +191,12 @@ func _build_status() -> void:
 
 # --- Per-frame state ---------------------------------------------------------
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_t += delta
+	alarm_overlay.color.a = (0.22 + 0.08 * sin(_t * 12.0)) if _alarm else 0.0
 	if player == null:
 		return
+	hidden_label.visible = player.is_hidden
 	if drive_player_input:
 		player.touch_vector = joystick.output
 		player.touch_run = run_button.held
@@ -191,10 +214,22 @@ func set_time(seconds: float, warning: bool) -> void:
 		timer_label.scale = Vector2.ONE * (1.0 + 0.08 * absf(sin(seconds * PI)))
 
 
+const ACTION_COLORS := {
+	"ESCAPAR": Color("67d17f"),
+	"OCULTAR": Color("8fc1e3"),
+	"SALIR": Color("8fc1e3"),
+}
+
+
 func set_action(text: String) -> void:
 	action_button.visible = text != ""
-	if text != "":
+	if text != "" and action_button.text != text:
+		action_button.color = ACTION_COLORS.get(text, UiTheme.YELLOW)
 		action_button.set_text(text)
+
+
+func set_alarm(active: bool) -> void:
+	_alarm = active
 
 
 func refresh_status() -> void:
@@ -232,6 +267,7 @@ func set_gameplay_controls_visible(v: bool) -> void:
 	if not v:
 		action_button.visible = false
 		joystick.release()
+		_alarm = false
 
 
 func has_modal() -> bool:

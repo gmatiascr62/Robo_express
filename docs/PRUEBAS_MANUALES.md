@@ -1,4 +1,4 @@
-# Pruebas manuales — Fase 1
+# Pruebas manuales — Fases 1 y 2
 
 Marcar cada punto en PC y en un dispositivo Android antes de cerrar la fase.
 
@@ -36,3 +36,28 @@ Marcar cada punto en PC y en un dispositivo Android antes de cerrar la fase.
 - [ ] Cerrar la app y volver a abrirla conserva dinero y estrellas.
 - [ ] Cerrar la app durante una misión no guarda el botín de ese intento.
 - [ ] Mandar la app a segundo plano durante la misión la pausa.
+
+## Fase 2 (usar CASA DE PRUEBAS en build de depuración)
+
+### Escondites y puertas
+- [ ] Junto a cama/ropero el botón dice OCULTAR; escondido dice SALIR y se ven los ojos.
+- [ ] Esconderse sin que te vean: el dueño pasa de largo.
+- [ ] Esconderse a la vista: el dueño abre el escondite y te atrapa.
+- [ ] Las puertas se abren al acercarse (ladrón, dueños, perros) y se cierran solas; cerradas cortan el cono de visión.
+
+### Perros
+- [ ] Dormilón: caminando en silencio no se despierta; corriendo cerca sí y ladra.
+- [ ] Ladrador: al verte ladra ("¡GUAU!") y el dueño cercano va a investigar.
+- [ ] Perseguidor: te alcanza, quedás inmovilizado un momento y después podés seguir.
+
+### Cámaras y alarma
+- [ ] El cono se pone amarillo mientras te detecta y rojo al completarse.
+- [ ] La alarma pone la pantalla roja intermitente, enciende las luces y suena la sirena unos 10 s.
+- [ ] No se puede volver a disparar enseguida (enfriamiento).
+
+### Música y eventos
+- [ ] La música cambia suave de sigilo → sospecha → persecución y vuelve.
+- [ ] Volumen de música y efectos equilibrado (no verificado: no se escuchó todavía).
+- [ ] Corte de luz: la casa se oscurece, las cámaras se apagan y los dueños ven menos.
+- [ ] Teléfono / timbre / despertador distraen al dueño ("...").
+- [ ] Nunca hay más de 2 eventos ni uno en los primeros 10 s.

@@ -137,11 +137,14 @@ func test_owner_cannot_see_through_walls() -> void:
 	m.player.global_position = HouseBuilder.tile_to_world([5.5, 1.9])
 	await _frames(2)
 	r.check(not o.has_line_of_sight(m.player.global_position), "wall blocks line of sight")
-	# Same distance through the open doorway.
-	o.global_position = HouseBuilder.tile_to_world([9.0, 3.9])
-	m.player.global_position = HouseBuilder.tile_to_world([5.5, 3.9])
-	await _frames(2)
-	r.check(o.has_line_of_sight(m.player.global_position), "doorway allows line of sight")
+	# Through the doorway: the closed door blocks sight, the open door does not.
+	o.global_position = HouseBuilder.tile_to_world([10.0, 3.9])
+	m.player.global_position = HouseBuilder.tile_to_world([5.0, 3.9])
+	await _frames(5)
+	r.check(not o.has_line_of_sight(m.player.global_position), "closed door blocks line of sight")
+	o.global_position = HouseBuilder.tile_to_world([8.2, 3.9])
+	await _frames(5)
+	r.check(o.has_line_of_sight(m.player.global_position), "door opens when someone approaches")
 	await _end(m)
 
 
