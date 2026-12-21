@@ -247,3 +247,19 @@ func test_escape_without_main_objective_requires_confirmation() -> void:
 	await _frames(3)
 	r.eq(m.phase, MissionController.Phase.PLAYING, "cancel returns to gameplay")
 	await _end(m)
+
+
+func test_loot_glows_apart_from_furniture() -> void:
+	var m := await _start()
+	var main_glow := Color()
+	var loot_glow := Color()
+	for n in m.entities.get_children():
+		if n is Stealable:
+			if n.is_main:
+				main_glow = n.glow_color()
+			else:
+				loot_glow = n.glow_color()
+	r.check(main_glow == Stealable.GLOW_MAIN, "main item glows gold")
+	r.check(loot_glow == Stealable.GLOW_LOOT, "regular loot glows cyan")
+	r.check(main_glow != loot_glow, "main item and loot look different")
+	await _end(m)

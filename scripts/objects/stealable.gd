@@ -69,25 +69,59 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+## Loot must read at a glance as "this can be stolen", unlike the furniture:
+## a pulsing glow ring on the floor, a white sticker outline and sparkles.
+## Gold for the main objective, cyan for regular loot.
+const GLOW_MAIN := Color("ffcf3f")
+const GLOW_LOOT := Color("5fe0ff")
+
+
+func glow_color() -> Color:
+	return GLOW_MAIN if is_main else GLOW_LOOT
+
+
 func _draw() -> void:
 	var bob := sin(_t * 3.0) * 2.0
-	draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.45))
-	draw_circle(Vector2(0, 30), 16, Color(0, 0, 0, 0.25))
+	var glow := glow_color()
+	var pulse := 0.5 + 0.5 * sin(_t * (4.0 if is_main else 3.0))
+	# Floor: soft glow pool and a pulsing ring.
+	draw_set_transform(Vector2(0, 26), 0, Vector2(1, 0.42))
+	for i in 4:
+		draw_circle(Vector2.ZERO, 34.0 - i * 6.0, Color(glow, 0.07 + 0.03 * i))
+	draw_arc(Vector2.ZERO, 26.0 + 6.0 * pulse, 0, TAU, 40, Color(glow, 0.85 - 0.5 * pulse), 4.0)
+	draw_circle(Vector2.ZERO, 14, Color(0, 0, 0, 0.22))
 	draw_set_transform(Vector2.ZERO)
+	# Halo behind the icon.
+	var halo := 26.0 if is_main else 22.0
+	draw_circle(Vector2(0, bob), halo + 4.0 * pulse, Color(glow, 0.2 + 0.15 * pulse))
+	# Sticker: dark rim, colored ring, white face, then the icon on top.
+	draw_circle(Vector2(0, bob), halo - 1.0, Color(0.08, 0.07, 0.1))
+	draw_circle(Vector2(0, bob), halo - 3.5, glow)
+	draw_circle(Vector2(0, bob), halo - 7.0, Color(1, 1, 1, 0.95))
+	ItemIcon.draw(self, item.get("icon", "box"), Color(item.get("color", "#ffffff")), Vector2(0, bob), 0.8 if is_main else 0.72)
+	# Sparkles orbiting.
+	for i in 3:
+		var a := _t * 1.4 + i * TAU / 3.0
+		var tw := 0.5 + 0.5 * sin(_t * 5.0 + i * 2.1)
+		_draw_sparkle(Vector2(cos(a) * (halo + 6.0), sin(a) * (halo + 2.0) - 4.0 + bob), 3.0 + 4.0 * tw, tw)
 	if is_main:
-		var glow := 0.35 + 0.15 * sin(_t * 4.0)
-		draw_circle(Vector2(0, bob), 26, Color(1, 0.85, 0.2, glow))
-	ItemIcon.draw(self, item.get("icon", "box"), Color(item.get("color", "#ffffff")), Vector2(0, bob))
-	if is_main:
-		_draw_star(Vector2(16, -18 + bob), 7)
+		_draw_star(Vector2(halo - 4.0, -halo + 2.0 + bob), 8)
 	if progress > 0.0:
-		var c := Vector2(0, -34)
+		var c := Vector2(0, -40)
 		draw_circle(c, 15, Color(0.08, 0.07, 0.1, 0.8))
 		draw_arc(c, 11, -PI / 2, -PI / 2 + TAU * clampf(progress, 0, 1), 32, Color("ffcf3f"), 5)
 	if blocked:
-		draw_circle(Vector2(0, -34), 13, Color("e84a3c"))
-		draw_line(Vector2(-6, -40), Vector2(6, -28), Color.WHITE, 3)
-		draw_line(Vector2(6, -40), Vector2(-6, -28), Color.WHITE, 3)
+		draw_circle(Vector2(0, -40), 13, Color("e84a3c"))
+		draw_line(Vector2(-6, -46), Vector2(6, -34), Color.WHITE, 3)
+		draw_line(Vector2(6, -46), Vector2(-6, -34), Color.WHITE, 3)
+
+
+func _draw_sparkle(c: Vector2, r: float, alpha: float) -> void:
+	var col := Color(1, 1, 1, 0.35 + 0.65 * alpha)
+	var pts := PackedVector2Array([
+		c + Vector2(0, -r), c + Vector2(r * 0.25, -r * 0.25), c + Vector2(r, 0), c + Vector2(r * 0.25, r * 0.25),
+		c + Vector2(0, r), c + Vector2(-r * 0.25, r * 0.25), c + Vector2(-r, 0), c + Vector2(-r * 0.25, -r * 0.25)])
+	draw_colored_polygon(pts, col)
 
 
 func _draw_star(c: Vector2, r: float) -> void:

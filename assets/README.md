@@ -5,7 +5,9 @@ En la Fase 1 todo el arte y el sonido son **provisorios y generados por código*
 
 - Personajes: `scripts/player/character_visual.gd` (dibujo vectorial con `_draw`).
 - Pisos y paredes: `scripts/houses/tileset_factory.gd` (atlas generado en memoria).
-- Muebles: `scripts/objects/furniture.gd`. Objetos: `scripts/objects/item_icon.gd`.
+- Muebles: `scripts/objects/furniture.gd`. Objetos: `scripts/objects/item_icon.gd`; el brillo del
+  botín (dorado = principal, celeste = común) está en `scripts/objects/stealable.gd`.
+- Sombras y contornos de paredes: `scripts/houses/wall_shade.gd` (Fase 5).
 - Sonidos: `autoload/sfx.gd` (sintetizados al iniciar).
 - Perros, cámaras y luces de alarma: `scripts/ai/dog_visual.gd`, `scripts/security/*.gd`.
 - Música (Fase 2): `assets/audio/music_{stealth,suspicion,chase}.ogg`, tres capas de 16 s

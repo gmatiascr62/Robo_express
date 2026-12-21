@@ -158,3 +158,10 @@ Para ver el registro: `adb logcat -s godot | grep AdManager`.
 - [ ] Después de la misión 50, CONTINUAR vuelve al menú.
 - [ ] Iconos nuevos: corona, huevo enjoyado, estampilla, violín y disco de oro se distinguen.
 
+
+## Arte (pasada de la Fase 5)
+
+- [ ] El botín se distingue de los muebles: brilla, flota y tiene destellos.
+- [ ] El objetivo principal es dorado con estrella; el botín común, celeste.
+- [ ] Muebles, pisos y paredes se ven nítidos en el teléfono y no confunden dónde se puede pasar.
+- [ ] El rendimiento no baja con muchas misiones grandes (Exclusivo).

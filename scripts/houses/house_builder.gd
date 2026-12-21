@@ -36,6 +36,11 @@ static func build(mission: Dictionary, parent: Node2D) -> Dictionary:
 				var r := Rect2(x * T, y * T, T, T)
 				exit_rect = r if exit_rect.size == Vector2.ZERO else exit_rect.merge(r)
 
+	var shade := WallShade.new()
+	shade.name = "WallShade"
+	region.add_child(shade)
+	shade.setup(layout)
+
 	var hiding_spots: Array[HidingSpot] = []
 	for f: Dictionary in mission.get("furniture", []):
 		var piece: Furniture = FURNITURE_SCENE.instantiate()

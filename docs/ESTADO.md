@@ -169,7 +169,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 |---|---|
 | 50 misiones | ✅ 50 de 50: Barrio Tranquilo (10), Barrio Residencial (15) y Barrio Exclusivo (25) |
 | Ajustar dificultad y economía | 🟡 misiones 6–50 probadas con el bot; falta balance jugando |
-| Gráficos y sonidos finales | ❌ siguen los provisorios (dibujados y sintetizados por código), salvo icono, portada y fondo del menú |
+| Gráficos y sonidos finales | 🟡 pasada de arte por código: muebles, pisos, paredes con sombra y botín que brilla; personajes y sonidos siguen los provisorios |
 | Optimizar rendimiento | ❌ sin medir en un teléfono de gama media |
 | Exportación Android y AAB | ✅ preset "Android Release" (Gradle, `targetSdk` 36, `minSdk` 24, arm64 + armv7) |
 | GitHub Actions | ✅ pruebas + APK simulado + APK con AdMob + AAB firmado (secrets) |
@@ -266,6 +266,21 @@ duras para el bot son la 5 (El guardaespaldas), 11 (Corte total) y 12 (Fiesta en
 escapa 1 vez de 24; la más fácil es la 15 (La herencia), 22 de 24. Se corrigieron la 1, 17, 19, 20, 23
 y 24, donde el bot nunca escapaba (un dueño arrancaba al lado del objetivo, un perro perseguidor tapaba el
 pasillo o una cámara miraba directo al objeto). El bot ahora informa qué dueño lo atrapó.
+
+### Pasada de arte
+
+Todo sigue dibujado por código (sin archivos de terceros), pero con el estilo del documento:
+contornos negros marcados y colores vivos.
+
+- **Botín:** cada objeto robable flota dentro de una "calcomanía" blanca con borde de color, un anillo
+  que late en el piso y destellos que giran. **Dorado** = objetivo principal (con estrella);
+  **celeste** = botín común. Así no se confunde con los muebles de la casa.
+- **Muebles:** formas redondeadas con borde grueso, brillo arriba y sombra. Más detalle: almohadas y
+  sábana en las camas, cajones con manijas, bacha y hornallas en la mesada, platos en la mesa, plantas
+  con hojas, pantalla con reflejo, espuma en la bañera.
+- **Pisos y paredes:** tablas de madera con vetas y tonos alternados, cerámica con brillo, alfombra
+  con motivo, azulejos con brillo, felpudo de salida rayado, paredes con ladrillos. Las paredes
+  proyectan sombra sobre el piso y tienen contorno negro donde tocan el piso (`scripts/houses/wall_shade.gd`).
 
 ### Verificado (Fase 5)
 
