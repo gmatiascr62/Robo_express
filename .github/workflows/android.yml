@@ -5,6 +5,11 @@ name: Android APK
 on:
   push:
   workflow_dispatch:
+    inputs:
+      ids_reales:
+        description: "AAB con los IDs REALES de AdMob (secrets ROBO_ADMOB_*). Solo para subir a Google Play."
+        type: boolean
+        default: false
 
 jobs:
   apk:
@@ -211,12 +216,97 @@ jobs:
           unzip -l "$apk" | grep -c "classes" 
           echo "APK OK: $(du -h "$apk" | cut -f1)"
 
-      - name: Log de exportación (si falla)
-        if: failure()
-        run: tail -150 /tmp/export.log || true
-
       - uses: actions/upload-artifact@v4
         with:
           name: robo_express-admob-apk
           path: build/robo_express_admob.apk
+          if-no-files-found: error
+
+      # AAB de publicación (Google Play). Firma con la clave de subida guardada en
+      # los secrets ROBO_UPLOAD_*; sin ellos usa una clave temporal (no sirve para
+      # Play). Los IDs reales de AdMob solo se usan al lanzarlo a mano con
+      # "ids_reales"; en cualquier otro caso quedan los de prueba de Google.
+      - name: Preparar compilación de publicación (SDK 36)
+        run: |
+          set -e
+          # Google Play exige un targetSdk reciente; la plantilla de Godot 4.4.1 compila con 34.
+          ls "$ANDROID_HOME/platforms"
+          test -d "$ANDROID_HOME/platforms/android-36" || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+          sed -i -E 's/(compileSdk *: *)[0-9]+/\136/; s/(targetSdk *: *)[0-9]+/\136/' android/build/config.gradle
+          grep -nE "compileSdk|targetSdk|minSdk" android/build/config.gradle
+
+      - name: Exportar AAB de publicación
+        id: aab
+        env:
+          KEYSTORE_B64: ${{ secrets.ROBO_UPLOAD_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ROBO_UPLOAD_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ROBO_UPLOAD_KEYSTORE_PASSWORD }}
+          ADMOB_APP: ${{ secrets.ROBO_ADMOB_APP_ID }}
+          ADMOB_REWARDED: ${{ secrets.ROBO_ADMOB_REWARDED_ID }}
+          ADMOB_INTERSTITIAL: ${{ secrets.ROBO_ADMOB_INTERSTITIAL_ID }}
+          REAL_ADS: ${{ github.event_name == 'workflow_dispatch' && inputs.ids_reales }}
+        run: |
+          set -e
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$KEY_ALIAS"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$KEY_PASS"
+            echo "firma=subida" >> "$GITHUB_OUTPUT"
+          else
+            tmp_pass=$(openssl rand -hex 16)
+            echo "::add-mask::$tmp_pass"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/upload.keystore" -storepass "$tmp_pass" -keypass "$tmp_pass" \
+              -alias temporal -dname "CN=Robo Express prueba" -keyalg RSA -keysize 2048 -validity 365
+            export GODOT_ANDROID_KEYSTORE_RELEASE_USER=temporal
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$tmp_pass"
+            echo "::warning::AAB firmado con una clave TEMPORAL: no sirve para Google Play (faltan los secrets ROBO_UPLOAD_*)."
+            echo "firma=temporal" >> "$GITHUB_OUTPUT"
+          fi
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/upload.keystore"
+          if [ "$REAL_ADS" = "true" ]; then
+            if [ -z "$ADMOB_APP" ] || [ -z "$ADMOB_REWARDED" ] || [ -z "$ADMOB_INTERSTITIAL" ]; then
+              echo "::error::Faltan los secrets ROBO_ADMOB_APP_ID / ROBO_ADMOB_REWARDED_ID / ROBO_ADMOB_INTERSTITIAL_ID"
+              exit 1
+            fi
+            python3 tools/release/set_ad_ids.py data/ads.json
+            export ROBO_ADMOB_APP_ID="$ADMOB_APP"
+            echo "anuncios=reales" >> "$GITHUB_OUTPUT"
+          else
+            echo "anuncios=prueba" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f build/robo_express.aab
+          ~/godot/godot --headless --path . --export-release "Android Release" build/robo_express.aab > /tmp/aab.log 2>&1 || true
+          grep -E "ERROR|FAILURE|What went wrong|error:" -A6 /tmp/aab.log | head -60 || true
+          git checkout -- data/ads.json
+          rm -f "$RUNNER_TEMP/upload.keystore"
+          test -s build/robo_express.aab
+
+      - name: Verificar AAB
+        env:
+          EXPECT_ADS: ${{ steps.aab.outputs.anuncios }}
+        run: |
+          set -e
+          aab=build/robo_express.aab
+          jarsigner -verify "$aab" | tail -1
+          unzip -l "$aab" | grep -E "base/lib/arm64-v8a/|base/lib/armeabi-v7a/|base/assets/.*\.pck|BundleConfig" | head -10
+          curl -sSL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          java -jar /tmp/bundletool.jar dump manifest --bundle "$aab" > /tmp/manifest.xml
+          grep -oE 'package="[^"]+"|versionCode="[^"]+"|versionName="[^"]+"|minSdkVersion="[^"]+"|targetSdkVersion="[^"]+"|android:debuggable="[^"]+"' /tmp/manifest.xml | sort -u
+          ! grep -q 'android:debuggable="true"' /tmp/manifest.xml
+          grep -A1 "com.google.android.gms.ads.APPLICATION_ID" /tmp/manifest.xml | grep -oE 'ca-app-pub-[0-9]{4}' | head -1
+          if [ "$EXPECT_ADS" = "prueba" ]; then
+            grep -q "ca-app-pub-3940256099942544~3347511713" /tmp/manifest.xml
+          fi
+          echo "AAB OK: $(du -h "$aab" | cut -f1) — firma ${{ steps.aab.outputs.firma }}, anuncios $EXPECT_ADS"
+
+      - name: Log de exportación (si falla)
+        if: failure()
+        run: |
+          tail -150 /tmp/export.log || true
+          tail -150 /tmp/aab.log || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robo_express-aab-${{ steps.aab.outputs.firma }}-anuncios-${{ steps.aab.outputs.anuncios }}
+          path: build/robo_express.aab
           if-no-files-found: error
