@@ -1,0 +1,506 @@
+{
+	"id": "m33",
+	"neighborhood": "exclusivo",
+	"number": 8,
+	"title": "Museo privado",
+	"description": "Dos galerías, cuatro cámaras y Ernesto, el mayordomo, cuidando la colección. El huevo enjoyado está en la galería del este.",
+	"time_limit": 170,
+	"hints": [
+		"Cuatro cámaras: aprendé hacia dónde mira cada una antes de entrar.",
+		"Si suena la alarma, Ernesto va directo al lugar.",
+		"¡Tenés el huevo! Cuidado con la cámara del pasillo."
+	],
+	"layout": [
+		"#######################################",
+		"#~~~~~~~~~~~~#...........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#...........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#...........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#...........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#...........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#...........#~~~~~~~~~~~~#",
+		"######..##########..###########..######",
+		"#.....................................#",
+		"#.....................................#",
+		"#####..#####..##..##########..#########",
+		"#~~~~~~~~~~#..#;;;;#~~~~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;#~~~~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;#~~~~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;#~~~~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;#~~~~~~~~~~~~~~~~~~#",
+		"############EE#########################",
+		"#######################################"
+	],
+	"player_start": [
+		13.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				11,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				18,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				17,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				14,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				24,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				22,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				30,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				26,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				36,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				26,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				18,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				15,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				20,
+				13,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				22,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				36,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				28,
+				15,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				6,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				18,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				31,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					31.5,
+					2.4
+				],
+				[
+					27.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "sculpture",
+			"spots": [
+				[
+					6.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "painting",
+			"spots": [
+				[
+					2.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					22.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					5.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					16.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "violin",
+			"spots": [
+				[
+					14.5,
+					2.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "ernesto",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						31.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						19.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						6.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						5.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						20.5,
+						9.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				2.4,
+				1.4
+			],
+			"facing": 29,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				37.6,
+				2.4
+			],
+			"facing": 164,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				26.4,
+				6.6
+			],
+			"facing": -25,
+			"sweep": 50,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				1.5,
+				8.5
+			],
+			"facing": 0,
+			"sweep": 30,
+			"speed": 25,
+			"range": 420,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			8.6
+		],
+		[
+			35.5,
+			8.6
+		]
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "jeweled_egg"
+		},
+		"secondary": [
+			{
+				"type": "no_alarm"
+			},
+			{
+				"type": "hide_undetected"
+			}
+		]
+	}
+}

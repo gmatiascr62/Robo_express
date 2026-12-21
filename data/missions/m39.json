@@ -1,0 +1,575 @@
+{
+	"id": "m39",
+	"neighborhood": "exclusivo",
+	"number": 14,
+	"title": "Doble vigilancia",
+	"description": "Ernesto y Gorila hacen rondas: uno por arriba, otro por abajo. Revisan roperos y no se cansan nunca. El diamante está en la oficina.",
+	"time_limit": 170,
+	"hints": [
+		"Dos que patrullan sin parar: mirá su recorrido desde un escondite.",
+		"Ernesto revisa roperos; Gorila corre rápido.",
+		"¡Tenés el diamante! Salí entre ronda y ronda."
+	],
+	"layout": [
+		"##############################################",
+		"#~~~~~~~~~~#~~~~~~~~~~#............#~~~~~~~~~#",
+		"#~~~~~~~~~~#~~~~~~~~~~#............#~~~~~~~~~#",
+		"#~~~~~~~~~~#~~~~~~~~~~#............#~~~~~~~~~#",
+		"#~~~~~~~~~~#~~~~~~~~~~#............#~~~~~~~~~#",
+		"#~~~~~~~~~~#~~~~~~~~~~#............#~~~~~~~~~#",
+		"#~~~~~~~~~~#~~~~~~~~~~#............#~~~~~~~~~#",
+		"#####..#########..##########..#########..#####",
+		"#............................................#",
+		"#............................................#",
+		"####..#########..#####..##..#########..#######",
+		"#,,,,,,,,,#..........#..#;;;;;#~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#;;;;;#~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#;;;;;#~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#;;;;;#~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#;;;;;#~~~~~~~~~~~~~~#",
+		"######################EE######################",
+		"##############################################"
+	],
+	"player_start": [
+		23.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				15,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				20,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				27,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				27,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				23,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				34,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				32,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "bed",
+			"rect": [
+				36,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				38,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				43,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				39,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				1,
+				15,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				9,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				18,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				14,
+				13,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				29,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				25,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				36,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				31,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				43,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				31,
+				15,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				39,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				15,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				37,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "diamond",
+			"spots": [
+				[
+					16.5,
+					2.4
+				],
+				[
+					21.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					40.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					37.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "violin",
+			"spots": [
+				[
+					23.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					19.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					26.0,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "ernesto",
+			"routine": [
+				{
+					"action": "walk",
+					"at": [
+						3.5,
+						9.6
+					],
+					"facing": "down",
+					"duration": [
+						2,
+						3
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						10.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						3,
+						4
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						21.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						3,
+						4
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						33.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						3,
+						4
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						44.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						3,
+						4
+					]
+				}
+			]
+		},
+		{
+			"id": "gorila",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						4.0,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						16.0,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						42.5,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						2,
+						3
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						44.0,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "diamond"
+		},
+		"secondary": [
+			{
+				"type": "not_discovered"
+			},
+			{
+				"type": "loot_value",
+				"value": 6000
+			}
+		]
+	}
+}

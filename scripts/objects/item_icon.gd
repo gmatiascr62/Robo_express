@@ -103,6 +103,39 @@ static func draw(canvas: CanvasItem, icon: String, color: Color, center: Vector2
 			_box(canvas, Rect2(center + Vector2(-10, -4) * s, Vector2(20, 18) * s), color)
 			_box(canvas, Rect2(center + Vector2(-3, -12) * s, Vector2(6, 8) * s), Color("f2d16b"))
 			canvas.draw_rect(Rect2(center + Vector2(-6, 0) * s, Vector2(4, 10) * s), Color(1, 1, 1, 0.6))
+		"crown":
+			var c := PackedVector2Array([
+				center + Vector2(-16, 10) * s, center + Vector2(-16, -10) * s, center + Vector2(-8, 0) * s,
+				center + Vector2(0, -14) * s, center + Vector2(8, 0) * s, center + Vector2(16, -10) * s,
+				center + Vector2(16, 10) * s])
+			canvas.draw_colored_polygon(c, color)
+			c.append(c[0])
+			canvas.draw_polyline(c, OUTLINE, 3 * s)
+			canvas.draw_circle(center + Vector2(0, 4) * s, 3.5 * s, Color("e84a3c"))
+			canvas.draw_circle(center + Vector2(-9, 5) * s, 2.5 * s, Color("3a8dde"))
+			canvas.draw_circle(center + Vector2(9, 5) * s, 2.5 * s, Color("3fae5a"))
+		"egg":
+			canvas.draw_circle(center + Vector2(0, 3) * s, 12 * s, OUTLINE)
+			canvas.draw_circle(center + Vector2(0, -5) * s, 9 * s, OUTLINE)
+			canvas.draw_circle(center + Vector2(0, 3) * s, 10 * s, color)
+			canvas.draw_circle(center + Vector2(0, -5) * s, 7 * s, color)
+			canvas.draw_line(center + Vector2(-10, 0) * s, center + Vector2(10, 0) * s, Color("ffcf3f"), 3 * s)
+			canvas.draw_circle(center + Vector2(0, 7) * s, 2.5 * s, Color("e84a3c"))
+		"stamp":
+			_box(canvas, Rect2(center + Vector2(-12, -14) * s, Vector2(24, 28) * s), Color.WHITE)
+			canvas.draw_rect(Rect2(center + Vector2(-8, -10) * s, Vector2(16, 16) * s), color)
+			canvas.draw_circle(center + Vector2(0, -2) * s, 4 * s, Color("ffcf3f"))
+		"violin":
+			canvas.draw_line(center + Vector2(0, -4) * s, center + Vector2(0, -24) * s, OUTLINE, 6 * s)
+			for cy in [6.0, -6.0]:
+				canvas.draw_circle(center + Vector2(0, cy) * s, 9 * s, OUTLINE)
+				canvas.draw_circle(center + Vector2(0, cy) * s, 7 * s, color)
+			canvas.draw_line(center + Vector2(0, -10) * s, center + Vector2(0, 12) * s, Color("2f2f40"), 2 * s)
+		"record":
+			canvas.draw_circle(center, 14 * s, OUTLINE)
+			canvas.draw_circle(center, 12 * s, color)
+			canvas.draw_arc(center, 8 * s, 0.0, TAU, 20, color.darkened(0.25), 1.5 * s)
+			canvas.draw_circle(center, 4 * s, Color("e84a3c"))
 		_:
 			_box(canvas, Rect2(center + Vector2(-14, -12) * s, Vector2(28, 24) * s), color)
 			canvas.draw_rect(Rect2(center + Vector2(-14, -4) * s, Vector2(28, 4) * s), Color("f2d16b"))

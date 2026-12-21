@@ -414,6 +414,167 @@
     "mustache": true,
     "bald": true
    }
+  },
+  "alfonso": {
+   "name": "Don Alfonso",
+   "walk_speed": 95,
+   "chase_speed": 230,
+   "vision_range": 330,
+   "vision_angle": 100,
+   "detection_rate": 1.0,
+   "suspicion_decay": 0.3,
+   "hearing": 1.0,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#1d1d2b",
+    "pants": "#4a4a5e",
+    "skin": "#f2c49b",
+    "hair": "#c9ccd6",
+    "mustache": true,
+    "bald": false
+   }
+  },
+  "valentina": {
+   "name": "Valentina",
+   "walk_speed": 105,
+   "chase_speed": 235,
+   "vision_range": 330,
+   "vision_angle": 110,
+   "detection_rate": 1.05,
+   "suspicion_decay": 0.3,
+   "hearing": 0.7,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#d65db1",
+    "pants": "#2c3e50",
+    "skin": "#e8b48a",
+    "hair": "#f2d16b",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "ernesto": {
+   "name": "Mayordomo Ernesto",
+   "walk_speed": 110,
+   "chase_speed": 245,
+   "vision_range": 360,
+   "vision_angle": 110,
+   "detection_rate": 1.15,
+   "suspicion_decay": 0.3,
+   "hearing": 1.25,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 0.9,
+   "search_time": 10.0,
+   "checks_hiding_spots": true,
+   "look": {
+    "shirt": "#f4f7fa",
+    "pants": "#1d1d2b",
+    "skin": "#f0c8a8",
+    "hair": "#8c8c9a",
+    "mustache": false,
+    "bald": true
+   }
+  },
+  "gaston": {
+   "name": "Chef Gastón",
+   "walk_speed": 100,
+   "chase_speed": 235,
+   "vision_range": 310,
+   "vision_angle": 100,
+   "detection_rate": 0.95,
+   "suspicion_decay": 0.3,
+   "hearing": 0.9,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#f4f7fa",
+    "pants": "#2f2f40",
+    "skin": "#d9a37a",
+    "hair": "#1d1d2b",
+    "mustache": true,
+    "bald": false
+   }
+  },
+  "gorila": {
+   "name": "Gorila (guardaespaldas)",
+   "walk_speed": 135,
+   "chase_speed": 295,
+   "vision_range": 370,
+   "vision_angle": 105,
+   "detection_rate": 1.2,
+   "suspicion_decay": 0.3,
+   "hearing": 1.1,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 0.9,
+   "search_time": 9.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#2f2f40",
+    "pants": "#1d1d2b",
+    "skin": "#c68c5c",
+    "hair": "#1d1d2b",
+    "mustache": false,
+    "bald": true
+   }
+  },
+  "condesa": {
+   "name": "Condesa Victoria",
+   "walk_speed": 85,
+   "chase_speed": 215,
+   "vision_range": 320,
+   "vision_angle": 105,
+   "detection_rate": 1.0,
+   "suspicion_decay": 0.3,
+   "hearing": 1.25,
+   "sleep_hearing": 0.85,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": true,
+   "look": {
+    "shirt": "#6b3fa0",
+    "pants": "#2c3e50",
+    "skin": "#f0c8a8",
+    "hair": "#e8e8e8",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "profesor": {
+   "name": "Profesor Bernardo",
+   "walk_speed": 90,
+   "chase_speed": 220,
+   "vision_range": 300,
+   "vision_angle": 100,
+   "detection_rate": 0.95,
+   "suspicion_decay": 0.3,
+   "hearing": 1.0,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#f4f7fa",
+    "pants": "#5e3b1a",
+    "skin": "#f2c49b",
+    "hair": "#e8e8e8",
+    "mustache": true,
+    "bald": false
+   }
   }
  },
  "dogs": {

@@ -19,6 +19,11 @@
 		"sculpture": {"name": "Escultura", "slots": 3, "value": 1800, "steal_time": 3.0, "icon": "sculpture", "color": "#e6e1d3"},
 		"gold_bar": {"name": "Lingote de oro", "slots": 1, "value": 1200, "steal_time": 2.0, "icon": "gold_bar", "color": "#ffcf3f"},
 		"vase": {"name": "Jarrón", "slots": 2, "value": 1000, "steal_time": 2.2, "icon": "vase", "color": "#3a8dde"},
-		"perfume": {"name": "Perfume", "slots": 1, "value": 450, "steal_time": 1.0, "icon": "perfume", "color": "#c94f7c"}
+		"perfume": {"name": "Perfume", "slots": 1, "value": 450, "steal_time": 1.0, "icon": "perfume", "color": "#c94f7c"},
+		"crown": {"name": "Corona", "slots": 2, "value": 2800, "steal_time": 3.0, "icon": "crown", "color": "#ffcf3f"},
+		"jeweled_egg": {"name": "Huevo enjoyado", "slots": 1, "value": 2500, "steal_time": 2.5, "icon": "egg", "color": "#c94f7c"},
+		"rare_stamp": {"name": "Estampilla rara", "slots": 1, "value": 1600, "steal_time": 1.5, "icon": "stamp", "color": "#3a8dde"},
+		"violin": {"name": "Violín antiguo", "slots": 2, "value": 2200, "steal_time": 2.5, "icon": "violin", "color": "#a86f3c"},
+		"gold_record": {"name": "Disco de oro", "slots": 2, "value": 1800, "steal_time": 2.0, "icon": "record", "color": "#f2d16b"}
 	}
 }

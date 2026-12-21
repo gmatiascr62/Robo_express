@@ -90,6 +90,12 @@ func _run(id: String, seed_value: int, tilt: float, wait: float = 0.0) -> String
 		var tile := (m.player.global_position / Layers.TILE).floor()
 		label += "@%d,%d%s%s" % [tile.x, tile.y, " robado" if m.player.inventory.has_item(main_id) else "",
 			" inmovilizado" if m.tracker.pinned else ""]
+		var near: HouseOwner = null
+		for o in m.threats.owners:
+			if near == null or o.global_position.distance_to(m.player.global_position) < near.global_position.distance_to(m.player.global_position):
+				near = o
+		if near != null:
+			label += " por " + String(near.profile.get("name", "?"))
 	if not m.threats.cameras.is_empty():
 		label += " cámara≤%d%%" % roundi(max_detection * 100.0)
 	if m.threats.dogs.any(func(d: Dog) -> bool: return d.kind == "sleeper"):

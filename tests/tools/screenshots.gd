@@ -21,6 +21,10 @@ func _ready() -> void:
 		await _mission_starts(OS.get_environment("SHOT_MISSIONS").split(","), 60)
 		get_tree().quit()
 		return
+	if OS.get_environment("SHOT_ONLY") == "exclusivo":
+		await _exclusivo_shots()
+		get_tree().quit()
+		return
 	if OS.get_environment("SHOT_ONLY") == "residencial":
 		await _residencial_shots()
 		get_tree().quit()
@@ -232,6 +236,29 @@ func _residencial_shots() -> void:
 	hoods._scroll.scroll_vertical = 10000
 	await _wait(0.3)
 	await _shot("76_residencial_scrolled")
+	hoods.queue_free()
+	await get_tree().process_frame
+
+
+func _exclusivo_shots() -> void:
+	GameState.data = SaveSchema.default_data()
+	GameState.data["money"] = 24500
+	var ids := []
+	for i in range(1, 30):
+		ids.append("m%02d" % i)
+	GameState.data["unlocked_missions"] = ids
+	for id: String in ids.slice(0, 28):
+		GameState.data["mission_stars"][id] = [true, true, id < "m20"]
+	var hoods: Control = load("res://scenes/ui/neighborhoods.tscn").instantiate()
+	add_child(hoods)
+	await _wait(0.5)
+	await _shot("95_exclusivo")
+	hoods._scroll.scroll_vertical = 100000
+	await _wait(0.3)
+	await _shot("96_exclusivo_bottom")
+	hoods.open_briefing("m29")
+	await _wait(0.2)
+	await _shot("97_briefing_m29")
 	hoods.queue_free()
 	await get_tree().process_frame
 

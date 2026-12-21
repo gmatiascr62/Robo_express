@@ -17,3 +17,4 @@ export_credentials.cfg
 
 # AdMob plugin binaries (downloaded by CI)
 /addons/admob/
+__pycache__/

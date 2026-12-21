@@ -71,7 +71,7 @@
 | Requisito | Estado |
 |---|---|
 | Menú principal: JUGAR, BARRIOS, TIENDA, AJUSTES, dinero, estrellas y próxima misión | ✅ |
-| Barrios con desbloqueo por estrellas (Tranquilo 0, Residencial 18, Exclusivo 50) | ✅ Residencial y Exclusivo todavía sin misiones (Fase 5) |
+| Barrios con desbloqueo por estrellas (Tranquilo 0, Residencial 18, Exclusivo 50) | ✅ (misiones de Residencial y Exclusivo agregadas en la Fase 5) |
 | Ficha de misión (descripción, tiempo, objetivos y estrellas ganadas) | ✅ |
 | Estrellas y premios únicos por estrella nueva | ✅ (ya estaba la lógica; ahora se ve en barrios y resultados) |
 | Tienda: Mochila, Zapatillas y Guantes con los precios del documento, niveles totales | ✅ |
@@ -167,8 +167,8 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 
 | Requisito | Estado |
 |---|---|
-| 50 misiones | 🟡 25 de 50: Barrio Tranquilo (10) y Barrio Residencial (15) completos. Falta Exclusivo (25) |
-| Ajustar dificultad y economía | 🟡 misiones 6–10 probadas con el bot; falta balance jugando |
+| 50 misiones | ✅ 50 de 50: Barrio Tranquilo (10), Barrio Residencial (15) y Barrio Exclusivo (25) |
+| Ajustar dificultad y economía | 🟡 misiones 6–50 probadas con el bot; falta balance jugando |
 | Gráficos y sonidos finales | ❌ siguen los provisorios (dibujados y sintetizados por código), salvo icono, portada y fondo del menú |
 | Optimizar rendimiento | ❌ sin medir en un teléfono de gama media |
 | Exportación Android y AAB | ✅ preset "Android Release" (Gradle, `targetSdk` 36, `minSdk` 24, arm64 + armv7) |
@@ -221,9 +221,55 @@ Tano, Chela, Vigilador, Dra. Paz y El Intendente. BARRIOS ahora se desplaza cuan
 para una persona deberían ser más fáciles. Las más duras para el bot: 21 (El deportista) y 24 (Alarma
 doble), donde solo escapa a veces. Se corrigió la 18: el perro perseguidor tapaba el único camino.
 
+### Barrio Exclusivo (misiones 26–50)
+
+Se desbloquea con 50 estrellas, paga $1.000 por estrella nueva y el anuncio bonificado da $800. Las
+mansiones son más grandes (habitaciones de 6 filas, hasta 63 baldosas de ancho) y se generan con
+`tools/design/exclusivo.py`, que usa el mismo kit que el Residencial (`mission_kit.py`).
+
+| # | Título | Tiempo | Principal | Secundarios | Dueños, perros y extras |
+|---|---|---|---|---|---|
+| 1 | Bienvenido al Exclusivo | 150 s | Corona | $5.000 · que no te descubran | Don Alfonso; Duque (ladrador); 2 cámaras |
+| 2 | La diva | 150 s | Disco de oro | $5.000 · que no te descubran | Valentina, Chef Gastón |
+| 3 | El mayordomo | 160 s | Huevo enjoyado | escondite sin ser visto · $5.500 | Don Alfonso, Mayordomo Ernesto |
+| 4 | Cocina de autor | 150 s | Violín antiguo | que el perro no ladre · $5.000 | Chef Gastón; Pimienta (ladrador) |
+| 5 | El guardaespaldas | 160 s | Corona | que no te descubran · $5.500 | Valentina, Gorila (guardaespaldas) |
+| 6 | La condesa | 150 s | Estampilla rara | sin alarma · que el perro no ladre | Condesa Victoria; Bizcocho (dormilón); 2 cámaras |
+| 7 | Noche de gala | 170 s | Diamante | $6.000 · que no te descubran | Don Alfonso, Valentina, Condesa Victoria, Chef Gastón; 2 evento(s) |
+| 8 | Museo privado | 170 s | Huevo enjoyado | sin alarma · escondite sin ser visto | Mayordomo Ernesto; 4 cámaras |
+| 9 | Perros de raza | 160 s | Violín antiguo | que el perro no te alcance · $5.500 | Condesa Victoria; Duquesa (perseguidor), Barón (perseguidor), Coco (ladrador) |
+| 10 | El inventor | 150 s | Lingote de oro | sin alarma · $5.000 | Profesor Bernardo; 3 cámaras; 2 evento(s) |
+| 11 | Corte total | 160 s | Corona | que no te descubran · $6.000 | Don Alfonso, Valentina; 2 cámaras; 3 evento(s) |
+| 12 | Fiesta en la mansión | 170 s | Huevo enjoyado | $6.500 · que el perro no te alcance | Valentina, Chef Gastón, Don Alfonso; Tornado II (perseguidor); 2 evento(s) |
+| 13 | Sala de trofeos | 150 s | Disco de oro | sin alarma · $5.500 | Gorila (guardaespaldas); 2 cámaras |
+| 14 | Doble vigilancia | 170 s | Diamante | que no te descubran · $6.000 | Mayordomo Ernesto, Gorila (guardaespaldas) |
+| 15 | La herencia | 150 s | Corona | que el perro no ladre · que no te descubran | Condesa Victoria; Nube (dormilón), Algodón (dormilón) |
+| 16 | Concierto privado | 160 s | Violín antiguo | sin alarma · $5.500 | Valentina, Chef Gastón; 3 cámaras; 1 evento(s) |
+| 17 | El estudio del magnate | 170 s | Estampilla rara | sin alarma · que no te descubran | Don Alfonso, Mayordomo Ernesto; Rufo (ladrador); 3 cámaras |
+| 18 | Tres perros, tres cámaras | 170 s | Huevo enjoyado | sin alarma · que el perro no te alcance | Profesor Bernardo; Tuerca (dormilón), Tornillo (ladrador), Turbo (perseguidor); 3 cámaras |
+| 19 | La bóveda | 170 s | Corona | sin alarma · $6.500 | Don Alfonso, Valentina; Sombra (perseguidor); 4 cámaras |
+| 20 | Cena con el chef | 170 s | Diamante | que el perro no ladre · $6.500 | Chef Gastón, Don Alfonso, Condesa Victoria; Canela (ladrador); 2 evento(s) |
+| 21 | Todos alerta | 170 s | Violín antiguo | que el perro no te alcance · $5.500 | Mayordomo Ernesto, Gorila (guardaespaldas); Rayo II (perseguidor), Centella (perseguidor) |
+| 22 | La colección completa | 180 s | Escultura | sin alarma · escondite sin ser visto | Condesa Victoria, Mayordomo Ernesto; 4 cámaras |
+| 23 | Tormenta | 170 s | Huevo enjoyado | que no te descubran · que el perro no ladre | Don Alfonso, Valentina, Chef Gastón; Moro (dormilón), Trueno II (ladrador); 3 evento(s) |
+| 24 | El ensayo general | 180 s | Corona | sin alarma · $7.000 | Valentina, Don Alfonso, Gorila (guardaespaldas); Fiera (perseguidor); 3 cámaras |
+| 25 | El último golpe | 180 s | Corona | $8.000 · que no te descubran | Don Alfonso, Mayordomo Ernesto, Gorila (guardaespaldas); Fantasma (dormilón), Trueno III (ladrador), Rey (perseguidor); 4 cámaras; 2 evento(s) |
+
+Objetos nuevos: corona, huevo enjoyado, estampilla rara, violín antiguo y disco de oro. Dueños nuevos:
+Don Alfonso, Valentina (casi no oye mientras canta), Mayordomo Ernesto (oye muy bien y revisa
+escondites), Chef Gastón, Gorila (guardaespaldas rápido), Condesa Victoria (sueño liviano, revisa
+escondites) y Profesor Bernardo.
+
+**Sonda de dificultad (Exclusivo):** en las 25 misiones el bot ingenuo escapa en
+alguna de sus 24 corridas (directo en silencio, caminando, o esperando 12 s o 24 s al inicio). Las más
+duras para el bot son la 5 (El guardaespaldas), 11 (Corte total) y 12 (Fiesta en la mansión), donde
+escapa 1 vez de 24; la más fácil es la 15 (La herencia), 22 de 24. Se corrigieron la 1, 17, 19, 20, 23
+y 24, donde el bot nunca escapaba (un dueño arrancaba al lado del objetivo, un perro perseguidor tapaba el
+pasillo o una cámara miraba directo al objeto). El bot ahora informa qué dueño lo atrapó.
+
 ### Verificado (Fase 5)
 
-- 3296 comprobaciones automáticas pasan (con las 25 misiones). Las pruebas de misiones ahora recorren **todas** las del
+- 5669 comprobaciones automáticas pasan (con las 50 misiones; antes 3296 con 25). Las pruebas de misiones ahora recorren **todas** las del
   índice: puntos alcanzables, inicio seguro, un bot con amenazas congeladas termina cada una en
   menos de la mitad del tiempo y el botín secundario entra en la mochila inicial.
 - Sonda de dificultad (bot que va directo, sin esconderse):
@@ -236,7 +282,7 @@ doble), donde solo escapa a veces. Se corrigió la 18: el perro perseguidor tapa
 
 ### No verificado (Fase 5)
 
-- Jugar las misiones 6–25 en un teléfono (dificultad real, legibilidad).
+- Jugar las misiones 6–50 en un teléfono (dificultad real, legibilidad).
 - Desplazar la lista de BARRIOS con el dedo (probado solo en PC).
 - El AAB instalado desde Google Play (requiere tu cuenta y la clave de subida).
 - `targetSdk` 36 con la plantilla de Godot 4.4.1 en un teléfono con Android 15/16 (barras del sistema).
@@ -254,11 +300,11 @@ doble), donde solo escapa a veces. Se corrigió la 18: el perro perseguidor tapa
 ## Pendiente
 
 - **Fase 4 (resto):** compra "quitar anuncios" con Play Billing; revisión legal de la política.
-- **Fase 5 (resto):** misiones 26–50 (Barrio Exclusivo), arte y audio finales, medir rendimiento en un teléfono, balance jugando.
+- **Fase 5 (resto):** arte y audio finales, medir rendimiento en un teléfono, balance jugando.
 - **Para publicar (lo hace el dueño de la cuenta):** clave de subida y secrets, cuenta de Play Console, IDs reales de AdMob, política publicada en una URL (ver `docs/PUBLICACION.md`).
 
 ## Limitaciones conocidas
 
 - Arte y sonido provisorios generados por código.
-- 25 misiones de campaña (más la casa de pruebas en depuración); después de la 25 "CONTINUAR" vuelve al menú.
+- 50 misiones de campaña (más la casa de pruebas en depuración); después de la 50 "CONTINUAR" vuelve al menú.
 - El zoom de la cámara es fijo por casa (todavía no se adapta por habitación).

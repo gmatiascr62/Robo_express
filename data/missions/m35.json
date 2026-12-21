@@ -1,0 +1,485 @@
+{
+	"id": "m35",
+	"neighborhood": "exclusivo",
+	"number": 10,
+	"title": "El inventor",
+	"description": "El profesor Bernardo inventa cosas que fallan: la luz se corta seguido. Cuando se corta, las cámaras se apagan. Robá el lingote del laboratorio.",
+	"time_limit": 150,
+	"hints": [
+		"Cuando se corta la luz, las cámaras se apagan y el profesor ve menos.",
+		"El laboratorio (estudio) tiene dos cámaras.",
+		"¡Tenés el lingote! Salí antes de que vuelva la luz."
+	],
+	"layout": [
+		"#####################################",
+		"#~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#####..###########..##########..#####",
+		"#...................................#",
+		"#...................................#",
+		"#####..#######..###..#######..#######",
+		"#..........#,,,,,,#..#~~~~~~~~~~~~~~#",
+		"#..........#,,,,,,#..#~~~~~~~~~~~~~~#",
+		"#..........#,,,,,,#..#~~~~~~~~~~~~~~#",
+		"#..........#,,,,,,#..#~~~~~~~~~~~~~~#",
+		"#..........#,,,,,,#..#~~~~~~~~~~~~~~#",
+		"###################EE################",
+		"#####################################"
+	],
+	"player_start": [
+		20.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "table",
+			"rect": [
+				5,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				10,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				17,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				17,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				13,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				24,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				22,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "bed",
+			"rect": [
+				26,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				28,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				34,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				30,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				5,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				12,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				16,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				27,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				34,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				22,
+				15,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				18,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				30,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				14,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					28.5,
+					14.6
+				],
+				[
+					35.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					31.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					6.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "gold_record",
+			"spots": [
+				[
+					13.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					28.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "guitar",
+			"spots": [
+				[
+					2.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "piggy_bank",
+			"spots": [
+				[
+					13.5,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "profesor",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						28.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						2.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						18.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						6.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				22.4,
+				11.4
+			],
+			"facing": 18,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				35.6,
+				14.6
+			],
+			"facing": -171,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				11.6,
+				2.4
+			],
+			"facing": 163,
+			"sweep": 50,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			8.6
+		],
+		[
+			33.5,
+			8.6
+		]
+	],
+	"events": {
+		"count": [
+			2,
+			2
+		],
+		"pool": [
+			"power_cut",
+			"power_cut",
+			"alarm_clock"
+		],
+		"points": {
+			"phone": [
+				18.5,
+				3.5
+			],
+			"visitor": [
+				19.5,
+				9.6
+			],
+			"alarm_clock": [
+				30.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "gold_bar"
+		},
+		"secondary": [
+			{
+				"type": "no_alarm"
+			},
+			{
+				"type": "loot_value",
+				"value": 5000
+			}
+		]
+	}
+}

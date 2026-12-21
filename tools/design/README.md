@@ -5,8 +5,11 @@
 - `house_kit.py`: kit de casas por habitaciones (fila de arriba, pasillo, fila de abajo con la
   entrada). Ubica paredes, puertas y muebles sin tapar puertas y comprueba con un recorrido que todo
   sea alcanzable y haya al menos dos escondites.
+- `mission_kit.py`: arma una misión completa a partir de una casa del kit (objetos, rutinas,
+  perros, cámaras, eventos y objetivos) y comprueba que el botín pedido entre en la mochila inicial.
 - `residencial.py <carpeta>`: genera `m11.json`…`m25.json` (Barrio Residencial) con el kit. Si
   alguna comprobación falla no escribe nada.
+- `exclusivo.py <carpeta>`: genera `m26.json`…`m50.json` (Barrio Exclusivo, mansiones más grandes).
 - `preview_mission.py data/missions m06 m07`: dibuja la casa en texto con muebles (`H` = escondite),
   objetos (`*`), puntos de dueños (`O`), perros (`d`), cámaras (`C`) y puertas (`+`), y avisa si un
   mueble tapa una puerta o un punto cae dentro de una pared o mueble.

@@ -1,0 +1,489 @@
+{
+	"id": "m31",
+	"neighborhood": "exclusivo",
+	"number": 6,
+	"title": "La condesa",
+	"description": "La condesa Victoria colecciona estampillas. Tiene el oído fino, cámaras en el estudio y a Bizcocho, un perro dormilón, frente a su puerta.",
+	"time_limit": 150,
+	"hints": [
+		"Bizcocho duerme en el pasillo: pasá despacio.",
+		"La cámara del estudio cubre el escritorio: esperá a que gire.",
+		"¡Tenés la estampilla! Despacito hasta la salida."
+	],
+	"layout": [
+		"#####################################",
+		"#~~~~~~~~~~#............#~~~~~~~~~~~#",
+		"#~~~~~~~~~~.............#~~~~~~~~~~~#",
+		"#~~~~~~~~~~.............#~~~~~~~~~~~#",
+		"#~~~~~~~~~~#............#~~~~~~~~~~~#",
+		"#~~~~~~~~~~#............#~~~~~~~~~~~#",
+		"#~~~~~~~~~~#............#~~~~~~~~~~~#",
+		"#####..##########..##########..######",
+		"#...................................#",
+		"#...................................#",
+		"####..#####..##..##########..########",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~#",
+		"###########EE########################",
+		"#####################################"
+	],
+	"player_start": [
+		12.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "table",
+			"rect": [
+				4,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				16,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				16,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				23,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				21,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "bed",
+			"rect": [
+				25,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				27,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				34,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				29,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				1,
+				15,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				9,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				18,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				14,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				26,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				20,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				34,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				20,
+				15,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				17,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				29,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				15,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				27,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				11,
+				2,
+				1,
+				2
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					5.5,
+					2.4
+				],
+				[
+					10.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					30.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					27.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "violin",
+			"spots": [
+				[
+					12.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					27.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					15.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					4.0,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "condesa",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						17.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						27.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						4.0,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						26.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "dormilon",
+			"name": "Bizcocho",
+			"routine": [
+				{
+					"at": [
+						6.5,
+						9.6
+					],
+					"facing": "right",
+					"duration": [
+						1,
+						1
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				10.6,
+				2.4
+			],
+			"facing": 161,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				35.6,
+				14.6
+			],
+			"facing": -172,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			8.6
+		],
+		[
+			33.5,
+			8.6
+		]
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "rare_stamp"
+		},
+		"secondary": [
+			{
+				"type": "no_alarm"
+			},
+			{
+				"type": "dog_silent"
+			}
+		]
+	}
+}

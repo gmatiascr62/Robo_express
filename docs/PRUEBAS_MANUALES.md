@@ -144,3 +144,17 @@ Para ver el registro: `adb logcat -s godot | grep AdManager`.
 - [ ] Ninguna casa tiene una puerta tapada ni un objeto inalcanzable.
 - [ ] Anotar las misiones que resulten imposibles o demasiado fáciles.
 
+## Barrio Exclusivo (misiones 26–50)
+
+- [ ] Con menos de 50 estrellas el Exclusivo dice cuántas faltan; con 50 se abre la misión 26.
+- [ ] Premio por estrella nueva: $1.000; anuncio bonificado: $800.
+- [ ] Las mansiones (hasta 63 baldosas de ancho) se recorren bien con la cámara y el joystick.
+- [ ] M27: Valentina casi no oye mientras canta; Gastón sí.
+- [ ] M28 y M39: Ernesto, el mayordomo, revisa escondites y oye muy bien.
+- [ ] M30: Gorila, el guardaespaldas, corre más rápido que vos.
+- [ ] M31 y M40: la condesa se despierta con poco ruido.
+- [ ] M46: dos perros perseguidores; hay que usar puertas y escondites.
+- [ ] M50: final con 3 dueños, 3 perros, 4 cámaras y eventos.
+- [ ] Después de la misión 50, CONTINUAR vuelve al menú.
+- [ ] Iconos nuevos: corona, huevo enjoyado, estampilla, violín y disco de oro se distinguen.
+

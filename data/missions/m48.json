@@ -1,0 +1,603 @@
+{
+	"id": "m48",
+	"neighborhood": "exclusivo",
+	"number": 23,
+	"title": "Tormenta",
+	"description": "Una tormenta terrible: cortes de luz, teléfonos y despertadores. Alfonso, Valentina y Gastón están nerviosos, y Trueno II ladra a cada relámpago.",
+	"time_limit": 170,
+	"hints": [
+		"Tres eventos seguros: cortes de luz, teléfono y despertador.",
+		"Moro duerme en el pasillo; Trueno II ladra desde el comedor.",
+		"¡Tenés el huevo! Salí bajo la lluvia."
+	],
+	"layout": [
+		"################################################",
+		"#~~~~~~~~~~#.............#...........#~~~~~~~~~#",
+		"#~~~~~~~~~~#.............#...........#~~~~~~~~~#",
+		"#~~~~~~~~~~#.............#...........#~~~~~~~~~#",
+		"#~~~~~~~~~~#.............#...........#~~~~~~~~~#",
+		"#~~~~~~~~~~#.............#...........#~~~~~~~~~#",
+		"#~~~~~~~~~~#.............#...........#~~~~~~~~~#",
+		"#####..##########..###########..#########..#####",
+		"#..............................................#",
+		"#..............................................#",
+		"####..#######..###..##..############..##########",
+		"#,,,,,,,,,#,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~~~~#",
+		"##################EE############################",
+		"################################################"
+	],
+	"player_start": [
+		19.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				17,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				16,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				24,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				22,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				34,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				29,
+				3,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				26,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				38,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				40,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				45,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				41,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				1,
+				15,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				9,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				11,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				15,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				25,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				21,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				35,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				45,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				27,
+				15,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				17,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				30,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				41,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				13,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				22,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				36,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					40.5,
+					2.4
+				],
+				[
+					42.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					6.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					36.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "violin",
+			"spots": [
+				[
+					12.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					35.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "piggy_bank",
+			"spots": [
+				[
+					12.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					22.0,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "alfonso",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						18.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						26,
+						32
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						36.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						2.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				}
+			]
+		},
+		{
+			"id": "valentina",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						31.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						30,
+						36
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						42.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				}
+			]
+		},
+		{
+			"id": "gaston",
+			"routine": [
+				{
+					"action": "snack",
+					"at": [
+						4.0,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						12.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "dormilon",
+			"name": "Moro",
+			"routine": [
+				{
+					"at": [
+						6.5,
+						8.6
+					],
+					"facing": "right",
+					"duration": [
+						1,
+						1
+					]
+				}
+			]
+		},
+		{
+			"type": "ladrador",
+			"name": "Trueno II",
+			"routine": [
+				{
+					"at": [
+						27.5,
+						4.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						35.5,
+						4.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			3,
+			3
+		],
+		"pool": [
+			"power_cut",
+			"phone",
+			"alarm_clock",
+			"power_cut"
+		],
+		"points": {
+			"phone": [
+				18.5,
+				3.5
+			],
+			"visitor": [
+				18.5,
+				9.6
+			],
+			"alarm_clock": [
+				5.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "jeweled_egg"
+		},
+		"secondary": [
+			{
+				"type": "not_discovered"
+			},
+			{
+				"type": "dog_silent"
+			}
+		]
+	}
+}

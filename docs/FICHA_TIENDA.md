@@ -42,8 +42,8 @@ Materiales en `store/` (la carpeta no entra en el juego). Revisar los textos ant
 > 📵 Juego sin conexión. Gratis, con anuncios opcionales que dan premios extra.
 > Los anuncios de pantalla completa son pocos y solo aparecen entre misiones.
 
-Ajustar la cantidad de misiones mencionada si se publica antes de completar los 3 barrios
-(hoy hay 25 misiones: Barrio Tranquilo y Barrio Residencial).
+El juego tiene 50 misiones en 3 barrios (Tranquilo 10, Residencial 15, Exclusivo 25); si se
+quiere, la descripción puede decir "50 misiones".
 
 ## Gráficos
 
