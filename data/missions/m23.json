@@ -1,0 +1,492 @@
+{
+	"id": "m23",
+	"neighborhood": "residencial",
+	"number": 13,
+	"title": "La veterinaria",
+	"description": "La doctora Paz cuida tres perros en su casa: uno duerme, otro ladra y otro corre. El lingote de oro está en su consultorio.",
+	"time_limit": 150,
+	"hints": [
+		"Tres perros distintos: identificá cuál es cuál antes de moverte.",
+		"El que duerme está en el pasillo; el que ladra, en el garaje; el que corre, en el living.",
+		"¡Tenés el lingote! Volvé sin despertar a nadie."
+	],
+	"layout": [
+		"#################################",
+		"#............#~~~~~~~~#~~~~~~~~~#",
+		"#............#~~~~~~~~#~~~~~~~~~#",
+		"#............#~~~~~~~~#~~~~~~~~~#",
+		"#............#~~~~~~~~#~~~~~~~~~#",
+		"#............#~~~~~~~~#~~~~~~~~~#",
+		"######..#########..#######..#####",
+		"#...............................#",
+		"#...............................#",
+		"#####..######..####..######..####",
+		"#...........#..#,,,,,,,,#;;;;;;;#",
+		"#...........#..#,,,,,,,,#;;;;;;;#",
+		"#...........#..#,,,,,,,,#;;;;;;;#",
+		"#...........#..#,,,,,,,,#;;;;;;;#",
+		"#############EE##################",
+		"#################################"
+	],
+	"player_start": [
+		14.0,
+		11.0
+	],
+	"furniture": [
+		{
+			"type": "tv_stand",
+			"rect": [
+				5,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				2,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				10,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				16,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				20,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				14,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				23,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				25,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				30,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				26,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				10,
+				13,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				6,
+				12,
+				1,
+				2
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				16,
+				13,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				23,
+				12,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				17,
+				11,
+				2,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				31,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				25,
+				13,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				6,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				17,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				19,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				27,
+				9,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					17.5,
+					2.4
+				],
+				[
+					21.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					1.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jewelry_box",
+			"spots": [
+				[
+					25.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "tv",
+			"spots": [
+				[
+					6.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "guitar",
+			"spots": [
+				[
+					2.5,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					26.0,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					18.5,
+					12.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "dra_paz",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						17.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						10,
+						14
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						18.5,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						6.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						24.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "dormilon",
+			"name": "Lola",
+			"routine": [
+				{
+					"at": [
+						17.5,
+						7.6
+					],
+					"facing": "left",
+					"duration": [
+						1,
+						1
+					]
+				}
+			]
+		},
+		{
+			"type": "ladrador",
+			"name": "Toto",
+			"routine": [
+				{
+					"at": [
+						2.5,
+						12.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						10.5,
+						11.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		},
+		{
+			"type": "perseguidor",
+			"name": "Rex",
+			"routine": [
+				{
+					"at": [
+						2.5,
+						3.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						11.5,
+						4.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "gold_bar"
+		},
+		"secondary": [
+			{
+				"type": "dog_silent"
+			},
+			{
+				"type": "not_pinned"
+			}
+		]
+	}
+}

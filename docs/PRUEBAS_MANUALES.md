@@ -131,3 +131,16 @@ Para ver el registro: `adb logcat -s godot | grep AdManager`.
 - [ ] Ajustes → CRÉDITOS muestra las licencias y se puede desplazar.
 - [ ] Ninguna misión es imposible ni demasiado fácil (anotar tiempos y estrellas).
 
+## Barrio Residencial (misiones 11–25)
+
+- [ ] Con menos de 18 estrellas el Residencial dice cuántas faltan; con 18 se abre la misión 11.
+- [ ] La lista de misiones se desplaza con el dedo y abre centrada en la próxima misión.
+- [ ] Premio por estrella nueva: $500; anuncio bonificado: $500.
+- [ ] M13: tres jugadores en la mesa del comedor se levantan de a uno.
+- [ ] M16: los cortes de luz oscurecen la casa y los dueños ven menos.
+- [ ] M17: la abuela se despierta con poco ruido.
+- [ ] M22: el vigilador recorre toda la casa y revisa escondites.
+- [ ] M23: tres perros distintos (dormilón, ladrador, perseguidor) se distinguen a simple vista.
+- [ ] Ninguna casa tiene una puerta tapada ni un objeto inalcanzable.
+- [ ] Anotar las misiones que resulten imposibles o demasiado fáciles.
+

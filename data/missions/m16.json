@@ -1,0 +1,522 @@
+{
+	"id": "m16",
+	"neighborhood": "residencial",
+	"number": 6,
+	"title": "Apagón",
+	"description": "Esta noche se corta la luz dos veces en la casa de Javier y Nico. A oscuras ven menos... y vos también tenés que apurarte.",
+	"time_limit": 130,
+	"hints": [
+		"Cuando se corta la luz los dueños ven mucho menos: aprovechá.",
+		"Nico tiene auriculares; Javier no: cuidado con hacer ruido cerca de él.",
+		"¡Tenés el cuadro! Salí antes de que vuelva la luz."
+	],
+	"layout": [
+		"#####################################",
+		"#~~~~~~~~#;;;;#............#~~~~~~~~#",
+		"#~~~~~~~~#;;;;#............#~~~~~~~~#",
+		"#~~~~~~~~#;;;;#............#~~~~~~~~#",
+		"#~~~~~~~~#;;;;#............#~~~~~~~~#",
+		"#~~~~~~~~#;;;;#............#~~~~~~~~#",
+		"####..#####..#######..#########..####",
+		"#...................................#",
+		"#...................................#",
+		"####..#########..#####..#####..######",
+		"#,,,,,,,,,#..........#..#~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#~~~~~~~~~~~#",
+		"######################EE#############",
+		"#####################################"
+	],
+	"player_start": [
+		23.0,
+		11.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				7,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				4,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				13,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				10,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				19,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				16,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				15,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				26,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				24,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "bed",
+			"rect": [
+				28,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				30,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				34,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				31,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				1,
+				13,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				9,
+				12,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				6,
+				11,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				18,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				11,
+				11,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				29,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				34,
+				13,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				25,
+				13,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				4,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				11,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				20,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				31,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				15,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				29,
+				9,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "painting",
+			"spots": [
+				[
+					30.5,
+					12.6
+				],
+				[
+					19.5,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					30.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jewelry_box",
+			"spots": [
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					15.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					11.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					4.0,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "console",
+			"spots": [
+				[
+					20.5,
+					2.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "javier",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						30.5,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						4.0,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						2.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						20.5,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		},
+		{
+			"id": "nico",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						20.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						13.0,
+						10.6
+					],
+					"facing": "down",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						32.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			2,
+			2
+		],
+		"pool": [
+			"power_cut",
+			"phone",
+			"alarm_clock"
+		],
+		"points": {
+			"phone": [
+				20.5,
+				3.5
+			],
+			"visitor": [
+				22.5,
+				8.6
+			],
+			"alarm_clock": [
+				4.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "painting"
+		},
+		"secondary": [
+			{
+				"type": "not_discovered"
+			},
+			{
+				"type": "loot_value",
+				"value": 3000
+			}
+		]
+	}
+}

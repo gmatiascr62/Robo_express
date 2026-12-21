@@ -1,0 +1,570 @@
+{
+	"id": "m24",
+	"neighborhood": "residencial",
+	"number": 14,
+	"title": "Alarma doble",
+	"description": "Tano y Chela instalaron tres cámaras y tienen a Huracán suelto en la galería. El cuadro vale una fortuna.",
+	"time_limit": 150,
+	"hints": [
+		"Tres cámaras y un perro que persigue: si suena la alarma vienen los dos.",
+		"Esperá a que la cámara de la galería gire antes de robar.",
+		"¡Tenés el cuadro! Salí sin que Huracán te frene."
+	],
+	"layout": [
+		"###################################",
+		"#~~~~~~~~~#~~~~~~~~~~~#...........#",
+		"#~~~~~~~~~#~~~~~~~~~~~............#",
+		"#~~~~~~~~~#~~~~~~~~~~~............#",
+		"#~~~~~~~~~#~~~~~~~~~~~#...........#",
+		"#~~~~~~~~~#~~~~~~~~~~~#...........#",
+		"####..#########..##########..######",
+		"#.................................#",
+		"#.................................#",
+		"#####..######..##..#######..#######",
+		"#..........#;;;;#..#,,,,,,,,,,,,,,#",
+		"#..........#;;;;#..#,,,,,,,,,,,,,,#",
+		"#..........#;;;;#..#,,,,,,,,,,,,,,#",
+		"#..........#;;;;#..#,,,,,,,,,,,,,,#",
+		"#################EE################",
+		"###################################"
+	],
+	"player_start": [
+		18.0,
+		11.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				8,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				4,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				15,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				11,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				20,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				27,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				29,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				23,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				33,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				31,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				8,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				11,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				15,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				12,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				20,
+				13,
+				11,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				33,
+				12,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				24,
+				11,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				4,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				15,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				27,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				13,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				22,
+				2,
+				1,
+				2
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "painting",
+			"spots": [
+				[
+					16.5,
+					2.4
+				],
+				[
+					12.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "sculpture",
+			"spots": [
+				[
+					21.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					9.5,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "tv",
+			"spots": [
+				[
+					28.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					13.0,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					25.5,
+					12.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "tano",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						28.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						25.5,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						3.0,
+						10.6
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				}
+			]
+		},
+		{
+			"id": "chela",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						2.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						16.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						9.5,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						8.5,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "perseguidor",
+			"name": "Huracán",
+			"routine": [
+				{
+					"at": [
+						12.5,
+						4.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						19.5,
+						4.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				12.4,
+				1.4
+			],
+			"facing": 27,
+			"sweep": 70,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				9.6,
+				2.4
+			],
+			"facing": 165,
+			"sweep": 50,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				33.5,
+				7.5
+			],
+			"facing": 180,
+			"sweep": 30,
+			"speed": 25,
+			"range": 420,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			7.6
+		],
+		[
+			31.5,
+			7.6
+		]
+	],
+	"events": {
+		"count": [
+			1,
+			1
+		],
+		"pool": [
+			"phone",
+			"visitor",
+			"alarm_clock",
+			"power_cut",
+			"owner_relocate"
+		],
+		"points": {
+			"phone": [
+				28.5,
+				3.5
+			],
+			"visitor": [
+				17.5,
+				8.6
+			],
+			"alarm_clock": [
+				5.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "painting"
+		},
+		"secondary": [
+			{
+				"type": "no_alarm"
+			},
+			{
+				"type": "loot_value",
+				"value": 4000
+			}
+		]
+	}
+}

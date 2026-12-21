@@ -15,6 +15,10 @@
 		"guitar": {"name": "Guitarra", "slots": 3, "value": 800, "steal_time": 2.5, "icon": "guitar", "color": "#e8913c"},
 		"camera": {"name": "Cámara de fotos", "slots": 1, "value": 600, "steal_time": 1.5, "icon": "camera", "color": "#3a3a46"},
 		"piggy_bank": {"name": "Alcancía", "slots": 1, "value": 350, "steal_time": 1.2, "icon": "piggy", "color": "#ff8fb8"},
-		"trophy": {"name": "Trofeo", "slots": 2, "value": 700, "steal_time": 2.0, "icon": "trophy", "color": "#ffcf3f"}
+		"trophy": {"name": "Trofeo", "slots": 2, "value": 700, "steal_time": 2.0, "icon": "trophy", "color": "#ffcf3f"},
+		"sculpture": {"name": "Escultura", "slots": 3, "value": 1800, "steal_time": 3.0, "icon": "sculpture", "color": "#e6e1d3"},
+		"gold_bar": {"name": "Lingote de oro", "slots": 1, "value": 1200, "steal_time": 2.0, "icon": "gold_bar", "color": "#ffcf3f"},
+		"vase": {"name": "Jarrón", "slots": 2, "value": 1000, "steal_time": 2.2, "icon": "vase", "color": "#3a8dde"},
+		"perfume": {"name": "Perfume", "slots": 1, "value": 450, "steal_time": 1.0, "icon": "perfume", "color": "#c94f7c"}
 	}
 }

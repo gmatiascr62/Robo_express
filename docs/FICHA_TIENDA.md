@@ -43,7 +43,7 @@ Materiales en `store/` (la carpeta no entra en el juego). Revisar los textos ant
 > Los anuncios de pantalla completa son pocos y solo aparecen entre misiones.
 
 Ajustar la cantidad de misiones mencionada si se publica antes de completar los 3 barrios
-(hoy hay 10 misiones en el Barrio Tranquilo).
+(hoy hay 25 misiones: Barrio Tranquilo y Barrio Residencial).
 
 ## Gráficos
 

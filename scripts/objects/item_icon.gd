@@ -76,6 +76,33 @@ static func draw(canvas: CanvasItem, icon: String, color: Color, center: Vector2
 			canvas.draw_polyline(PackedVector2Array([
 				center + Vector2(-12, -14) * s, center + Vector2(12, -14) * s,
 				center + Vector2(7, 2) * s, center + Vector2(-7, 2) * s, center + Vector2(-12, -14) * s]), OUTLINE, 3 * s)
+		"sculpture":
+			_box(canvas, Rect2(center + Vector2(-12, 10) * s, Vector2(24, 7) * s), Color("9aa3ad"))
+			canvas.draw_circle(center + Vector2(0, -12) * s, 8 * s, OUTLINE)
+			canvas.draw_circle(center + Vector2(0, -12) * s, 6 * s, color)
+			canvas.draw_colored_polygon(PackedVector2Array([
+				center + Vector2(-9, 10) * s, center + Vector2(-5, -5) * s,
+				center + Vector2(5, -5) * s, center + Vector2(9, 10) * s]), color)
+			canvas.draw_polyline(PackedVector2Array([
+				center + Vector2(-9, 10) * s, center + Vector2(-5, -5) * s,
+				center + Vector2(5, -5) * s, center + Vector2(9, 10) * s]), OUTLINE, 3 * s)
+		"gold_bar":
+			var bar := PackedVector2Array([
+				center + Vector2(-16, 8) * s, center + Vector2(-10, -8) * s,
+				center + Vector2(10, -8) * s, center + Vector2(16, 8) * s])
+			canvas.draw_colored_polygon(bar, color)
+			bar.append(bar[0])
+			canvas.draw_polyline(bar, OUTLINE, 3 * s)
+			canvas.draw_line(center + Vector2(-7, -3) * s, center + Vector2(4, -3) * s, Color.WHITE, 2 * s)
+		"vase":
+			canvas.draw_circle(center + Vector2(0, 4) * s, 12 * s, OUTLINE)
+			canvas.draw_circle(center + Vector2(0, 4) * s, 10 * s, color)
+			_box(canvas, Rect2(center + Vector2(-5, -16) * s, Vector2(10, 12) * s), color)
+			canvas.draw_line(center + Vector2(-9, 4) * s, center + Vector2(9, 4) * s, Color("f2d16b"), 3 * s)
+		"perfume":
+			_box(canvas, Rect2(center + Vector2(-10, -4) * s, Vector2(20, 18) * s), color)
+			_box(canvas, Rect2(center + Vector2(-3, -12) * s, Vector2(6, 8) * s), Color("f2d16b"))
+			canvas.draw_rect(Rect2(center + Vector2(-6, 0) * s, Vector2(4, 10) * s), Color(1, 1, 1, 0.6))
 		_:
 			_box(canvas, Rect2(center + Vector2(-14, -12) * s, Vector2(28, 24) * s), color)
 			canvas.draw_rect(Rect2(center + Vector2(-14, -4) * s, Vector2(28, 4) * s), Color("f2d16b"))

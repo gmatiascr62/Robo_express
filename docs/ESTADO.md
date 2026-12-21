@@ -167,7 +167,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 
 | Requisito | Estado |
 |---|---|
-| 50 misiones | 🟡 10 de 50: Barrio Tranquilo completo (1–10). Faltan Residencial (15) y Exclusivo (25) |
+| 50 misiones | 🟡 25 de 50: Barrio Tranquilo (10) y Barrio Residencial (15) completos. Falta Exclusivo (25) |
 | Ajustar dificultad y economía | 🟡 misiones 6–10 probadas con el bot; falta balance jugando |
 | Gráficos y sonidos finales | ❌ siguen los provisorios (dibujados y sintetizados por código), salvo icono, portada y fondo del menú |
 | Optimizar rendimiento | ❌ sin medir en un teléfono de gama media |
@@ -189,9 +189,41 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 Objetos nuevos: cuadro, guitarra, cámara de fotos, alcancía y trofeo. Dueños nuevos: Nico,
 Javier, Lucía, Don Tito, Beatriz y Don Ramiro.
 
+### Barrio Residencial (misiones 11–25)
+
+Se desbloquea con 18 estrellas y paga $500 por estrella nueva. Las casas se arman con un kit de
+habitaciones (`tools/design/house_kit.py` + `tools/design/residencial.py`): paredes, puertas y muebles
+se ubican solos sin tapar puertas, y el script comprueba que todo sea alcanzable antes de escribir el JSON.
+
+| # | Título | Tiempo | Principal | Secundarios | Dueños, perros y extras |
+|---|---|---|---|---|---|
+| 1 | Bienvenido al Residencial | 130 s | Lingote de oro | $2.500 · que no te descubran | Chela; Copito (ladrador) |
+| 2 | La mudanza | 130 s | Escultura | $3.000 · escondite sin ser visto | Lucía, Javier; 1 evento(s) |
+| 3 | Noche de póker | 140 s | Diamante | $3.200 · que no te descubran | Tano, Chela, Mauro |
+| 4 | Dos perros, un problema | 130 s | Jarrón | que el perro no ladre · $2.800 | Carlos; Siesta (dormilón), Bocha (ladrador) |
+| 5 | Sonría, lo estamos filmando | 140 s | Joya especial | sin alarma · $3.500 | Señora Elena; 4 cámaras |
+| 6 | Apagón | 130 s | Cuadro | que no te descubran · $3.000 | Javier, Nico; 2 evento(s) |
+| 7 | La abuela insomne | 130 s | Joyero | que el perro no ladre · que no te descubran | Abuela Nilda; Pelusa (dormilón) |
+| 8 | Guardianes | 140 s | Lingote de oro | que el perro no te alcance · $3.500 | Beatriz; Trueno (perseguidor), Chispa (ladrador) |
+| 9 | El coleccionista | 150 s | Escultura | sin alarma · escondite sin ser visto | Carlos; 2 cámaras |
+| 10 | Fiesta sorpresa | 150 s | Consola | $3.500 · que no te descubran | Lucía, Tano, Chela; 2 evento(s) |
+| 11 | El deportista | 140 s | Trofeo | que el perro no te alcance · $3.000 | Mauro; Rayo (perseguidor) |
+| 12 | El vigilador | 150 s | Diamante | sin alarma · que no te descubran | Vigilador; 2 cámaras |
+| 13 | La veterinaria | 150 s | Lingote de oro | que el perro no ladre · que el perro no te alcance | Dra. Paz; Lola (dormilón), Toto (ladrador), Rex (perseguidor) |
+| 14 | Alarma doble | 150 s | Cuadro | sin alarma · $4.000 | Tano, Chela; Huracán (perseguidor); 3 cámaras, 1 evento(s) |
+| 15 | La casa del intendente | 180 s | Escultura | $4.500 · que no te descubran | El Intendente, Vigilador; Bruno (ladrador), Tango (perseguidor); 3 cámaras, 2 evento(s) |
+
+Objetos nuevos: escultura, lingote de oro, jarrón y perfume. Dueños nuevos: Abuela Nilda, Mauro,
+Tano, Chela, Vigilador, Dra. Paz y El Intendente. BARRIOS ahora se desplaza cuando hay más de dos filas.
+
+**Sonda de dificultad (Residencial):** cada misión tiene al menos una forma en que el bot ingenuo escapa
+(directo, caminando o esperando al inicio) y otras en que lo atrapan; el bot nunca se esconde, así que
+para una persona deberían ser más fáciles. Las más duras para el bot: 21 (El deportista) y 24 (Alarma
+doble), donde solo escapa a veces. Se corrigió la 18: el perro perseguidor tapaba el único camino.
+
 ### Verificado (Fase 5)
 
-- 1922 comprobaciones automáticas pasan. Las pruebas de misiones ahora recorren **todas** las del
+- 3296 comprobaciones automáticas pasan (con las 25 misiones). Las pruebas de misiones ahora recorren **todas** las del
   índice: puntos alcanzables, inicio seguro, un bot con amenazas congeladas termina cada una en
   menos de la mitad del tiempo y el botín secundario entra en la mochila inicial.
 - Sonda de dificultad (bot que va directo, sin esconderse):
@@ -204,7 +236,8 @@ Javier, Lucía, Don Tito, Beatriz y Don Ramiro.
 
 ### No verificado (Fase 5)
 
-- Jugar las misiones 6–10 en un teléfono (dificultad real, legibilidad).
+- Jugar las misiones 6–25 en un teléfono (dificultad real, legibilidad).
+- Desplazar la lista de BARRIOS con el dedo (probado solo en PC).
 - El AAB instalado desde Google Play (requiere tu cuenta y la clave de subida).
 - `targetSdk` 36 con la plantilla de Godot 4.4.1 en un teléfono con Android 15/16 (barras del sistema).
 
@@ -221,11 +254,11 @@ Javier, Lucía, Don Tito, Beatriz y Don Ramiro.
 ## Pendiente
 
 - **Fase 4 (resto):** compra "quitar anuncios" con Play Billing; revisión legal de la política.
-- **Fase 5 (resto):** misiones 11–50 (Barrio Residencial y Exclusivo), arte y audio finales, medir rendimiento en un teléfono, balance jugando.
+- **Fase 5 (resto):** misiones 26–50 (Barrio Exclusivo), arte y audio finales, medir rendimiento en un teléfono, balance jugando.
 - **Para publicar (lo hace el dueño de la cuenta):** clave de subida y secrets, cuenta de Play Console, IDs reales de AdMob, política publicada en una URL (ver `docs/PUBLICACION.md`).
 
 ## Limitaciones conocidas
 
 - Arte y sonido provisorios generados por código.
-- Diez misiones de campaña (más la casa de pruebas en depuración); después de la 10 "CONTINUAR" vuelve al menú.
+- 25 misiones de campaña (más la casa de pruebas en depuración); después de la 25 "CONTINUAR" vuelve al menú.
 - El zoom de la cámara es fijo por casa (todavía no se adapta por habitación).

@@ -253,6 +253,167 @@
     "mustache": true,
     "bald": false
    }
+  },
+  "nilda": {
+   "name": "Abuela Nilda",
+   "walk_speed": 70,
+   "chase_speed": 190,
+   "vision_range": 280,
+   "vision_angle": 95,
+   "detection_rate": 0.85,
+   "suspicion_decay": 0.3,
+   "hearing": 1.3,
+   "sleep_hearing": 0.95,
+   "catch_distance": 38,
+   "suspicious_time": 1.4,
+   "search_time": 8.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#b0306a",
+    "pants": "#4a4a5e",
+    "skin": "#f0c8a8",
+    "hair": "#e8e8e8",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "mauro": {
+   "name": "Mauro",
+   "walk_speed": 140,
+   "chase_speed": 290,
+   "vision_range": 330,
+   "vision_angle": 100,
+   "detection_rate": 1.0,
+   "suspicion_decay": 0.3,
+   "hearing": 1.0,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#3fae5a",
+    "pants": "#1d1d2b",
+    "skin": "#c68c5c",
+    "hair": "#1d1d2b",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "tano": {
+   "name": "Tano",
+   "walk_speed": 95,
+   "chase_speed": 225,
+   "vision_range": 300,
+   "vision_angle": 100,
+   "detection_rate": 0.9,
+   "suspicion_decay": 0.3,
+   "hearing": 0.9,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#e84a3c",
+    "pants": "#2f2f40",
+    "skin": "#e0a77f",
+    "hair": "#5e3b1a",
+    "mustache": true,
+    "bald": true
+   }
+  },
+  "chela": {
+   "name": "Chela",
+   "walk_speed": 105,
+   "chase_speed": 235,
+   "vision_range": 330,
+   "vision_angle": 110,
+   "detection_rate": 1.05,
+   "suspicion_decay": 0.3,
+   "hearing": 1.2,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#f2994a",
+    "pants": "#3f5e8c",
+    "skin": "#f2c49b",
+    "hair": "#d65db1",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "vigilador": {
+   "name": "Vigilador",
+   "walk_speed": 115,
+   "chase_speed": 270,
+   "vision_range": 380,
+   "vision_angle": 105,
+   "detection_rate": 1.15,
+   "suspicion_decay": 0.3,
+   "hearing": 1.1,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 0.9,
+   "search_time": 10.0,
+   "checks_hiding_spots": true,
+   "look": {
+    "shirt": "#2c3e50",
+    "pants": "#1d1d2b",
+    "skin": "#d9a37a",
+    "hair": "#2f2f40",
+    "mustache": true,
+    "bald": false
+   }
+  },
+  "dra_paz": {
+   "name": "Dra. Paz",
+   "walk_speed": 110,
+   "chase_speed": 245,
+   "vision_range": 320,
+   "vision_angle": 105,
+   "detection_rate": 1.0,
+   "suspicion_decay": 0.3,
+   "hearing": 1.1,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#f4f7fa",
+    "pants": "#3a8dde",
+    "skin": "#e8b48a",
+    "hair": "#8c4a2f",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "intendente": {
+   "name": "El Intendente",
+   "walk_speed": 100,
+   "chase_speed": 240,
+   "vision_range": 340,
+   "vision_angle": 105,
+   "detection_rate": 1.05,
+   "suspicion_decay": 0.3,
+   "hearing": 1.1,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 9.0,
+   "checks_hiding_spots": true,
+   "look": {
+    "shirt": "#5e3b1a",
+    "pants": "#1d1d2b",
+    "skin": "#f2c49b",
+    "hair": "#c9ccd6",
+    "mustache": true,
+    "bald": true
+   }
   }
  },
  "dogs": {

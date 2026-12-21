@@ -1,0 +1,495 @@
+{
+	"id": "m15",
+	"neighborhood": "residencial",
+	"number": 5,
+	"title": "Sonría, lo estamos filmando",
+	"description": "Elena se mudó al Residencial y llenó la casa de cámaras. La joya especial está en la galería, bajo la mirada de dos de ellas.",
+	"time_limit": 140,
+	"hints": [
+		"Las cámaras se ponen amarillas antes de dar la alarma: salí del cono a tiempo.",
+		"Si suena la alarma, Elena va a mirar: escondete.",
+		"¡Tenés la joya! Cuidado con la cámara del pasillo."
+	],
+	"layout": [
+		"################################",
+		"#~~~~~~~~~~#..........#~~~~~~~~#",
+		"#~~~~~~~~~~#..........#~~~~~~~~#",
+		"#~~~~~~~~~~#..........#~~~~~~~~#",
+		"#~~~~~~~~~~#..........#~~~~~~~~#",
+		"#~~~~~~~~~~#..........#~~~~~~~~#",
+		"#####..#########..########..####",
+		"#..............................#",
+		"#..............................#",
+		"####..####..##..#######..#######",
+		"#,,,,,,,,#..#;;;;#~~~~~~~~~~~~~#",
+		"#,,,,,,,,#..#;;;;#~~~~~~~~~~~~~#",
+		"#,,,,,,,,#..#;;;;#~~~~~~~~~~~~~#",
+		"#,,,,,,,,#..#;;;;#~~~~~~~~~~~~~#",
+		"##########EE####################",
+		"################################"
+	],
+	"player_start": [
+		11.0,
+		11.0
+	],
+	"furniture": [
+		{
+			"type": "dresser",
+			"rect": [
+				4,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				15,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				12,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				21,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				19,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "bed",
+			"rect": [
+				23,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				25,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				29,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				26,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				1,
+				13,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				8,
+				12,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				2,
+				11,
+				2,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				16,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				13,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				23,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				29,
+				13,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				18,
+				13,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				14,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				23,
+				9,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "special_jewel",
+			"spots": [
+				[
+					5.5,
+					2.4
+				],
+				[
+					2.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "sculpture",
+			"spots": [
+				[
+					2.5,
+					4.5
+				]
+			]
+		},
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					25.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "tv",
+			"spots": [
+				[
+					16.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "camera",
+			"spots": [
+				[
+					24.5,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					14.0,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					3.5,
+					12.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "elena",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						16.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						10,
+						14
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						5.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						3.5,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						24.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						14.5,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				2.4,
+				1.4
+			],
+			"facing": 30,
+			"sweep": 70,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				10.6,
+				5.6
+			],
+			"facing": -155,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				30.5,
+				7.5
+			],
+			"facing": 180,
+			"sweep": 30,
+			"speed": 25,
+			"range": 420,
+			"fov": 45
+		},
+		{
+			"at": [
+				30.6,
+				12.6
+			],
+			"facing": -174,
+			"sweep": 50,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			7.6
+		],
+		[
+			28.5,
+			7.6
+		]
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "special_jewel"
+		},
+		"secondary": [
+			{
+				"type": "no_alarm"
+			},
+			{
+				"type": "loot_value",
+				"value": 3500
+			}
+		]
+	}
+}

@@ -4,6 +4,7 @@ extends ScreenBase
 var selected := "tranquilo"
 var _tabs: HBoxContainer
 var _grid: GridContainer
+var _scroll: ScrollContainer
 var _footer: Label
 var _modal: Control
 
@@ -20,9 +21,16 @@ func _build(box: VBoxContainer) -> void:
 	_tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	_tabs.add_theme_constant_override("separation", 16)
 	box.add_child(_tabs)
+	# Scrolls when a neighborhood has more than two rows of missions.
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.scroll_deadzone = 12
+	box.add_child(_scroll)
 	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(center)
+	_scroll.add_child(center)
 	_grid = GridContainer.new()
 	_grid.columns = 5
 	_grid.add_theme_constant_override("h_separation", 16)
@@ -46,8 +54,15 @@ func _refresh() -> void:
 	if not GameState.is_neighborhood_unlocked(selected):
 		_footer.text = "Conseguí %d estrellas en total para desbloquear %s." % [int(hood["unlock_stars"]), hood["name"]]
 		return
+	var next_card: Control = null
 	for m: Dictionary in missions:
-		_grid.add_child(_mission_card(m))
+		var card := _mission_card(m)
+		_grid.add_child(card)
+		if m["id"] == GameState.next_mission_id():
+			next_card = card
+	_scroll.scroll_vertical = 0
+	if next_card:
+		_scroll_to.call_deferred(next_card)
 	var planned := int(hood.get("mission_count", missions.size()))
 	if missions.size() < planned:
 		_footer.text = "%s: %d de %d misiones disponibles. ¡Pronto llegan más!" % [hood["name"], missions.size(), planned]
@@ -74,6 +89,12 @@ func _hood_tab(hood: Dictionary) -> Button:
 	b.add_theme_stylebox_override("normal", UiTheme.box(color))
 	b.add_theme_stylebox_override("hover", UiTheme.box(color.lightened(0.15)))
 	return b
+
+
+func _scroll_to(card: Control) -> void:
+	await get_tree().process_frame
+	if is_instance_valid(card):
+		_scroll.ensure_control_visible(card)
 
 
 func _mission_card(m: Dictionary) -> Button:
