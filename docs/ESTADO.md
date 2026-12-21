@@ -130,7 +130,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 | Consentimiento UMP (incluye rechazo) y cambio desde Ajustes | ✅ código; 🟡 no probado en dispositivo |
 | Política de privacidad, seguridad de datos, público objetivo, lista de datos del SDK | 🟡 borradores en `docs/` (requieren revisión legal) |
 | Solo anuncios de prueba; modo sin SDK en PC; desactivar por configuración; registro de eventos | ✅ |
-| Verificación en dispositivo real | ❌ pendiente (la hace el usuario con `robo_express-admob-apk`) |
+| Verificación en dispositivo real | ✅ el usuario informó que los anuncios funcionan en su teléfono |
 
 ### Verificado (Fase 4)
 
@@ -145,7 +145,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 
 ### No verificado (Fase 4)
 
-- Carga y muestra de anuncios de prueba reales de Google, y el formulario UMP, en un teléfono.
+- Formulario UMP en una región que lo exige (Europa): no se probó en un teléfono.
 - Comportamiento sin conexión con el SDK real (debería ocultar el botón y seguir).
 
 ## Decisiones de diseño (Fase 4)
@@ -165,7 +165,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 
 ## Pendiente
 
-- **Fase 4 (resto):** probar en dispositivo; compra "quitar anuncios" con Play Billing; revisión legal de la política.
+- **Fase 4 (resto):** compra "quitar anuncios" con Play Billing; revisión legal de la política.
 - **Fase 5:** misiones 6–50 (Barrio Tranquilo 6–10, Residencial y Exclusivo), arte y audio finales, exportación Android/AAB, firma, CI de compilación, documentación para Google Play, IDs reales de AdMob como secrets, enlace a la política de privacidad y créditos en el juego.
 
 ## Limitaciones conocidas
