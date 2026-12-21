@@ -21,6 +21,12 @@ func _build(box: VBoxContainer) -> void:
 	_row = HBoxContainer.new()
 	_row.add_theme_constant_override("separation", 24)
 	center.add_child(_row)
+	var hood: String = GameData.get_mission(GameState.next_mission_id()).get("neighborhood", "tranquilo")
+	var offer := RewardedOffer.new("shop", AdManager.reward_for(hood), func(_amount: int) -> void:
+		Sfx.play("win")
+		_refresh())
+	offer.add_theme_constant_override("separation", 2)
+	box.add_child(offer)
 	var note := UiTheme.label("Las mejoras son permanentes y solo se compran con el dinero del juego.", 20, Color.WHITE, true)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(note)

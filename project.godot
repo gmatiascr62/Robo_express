@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Robo Express"
 config/description="Juego de sigilo y humor: robá, escondete y escapá."
-config/version="0.3.0"
+config/version="0.4.0"
 run/main_scene="res://scenes/ui/splash_screen.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.4", "GL Compatibility")
@@ -26,6 +26,7 @@ SaveManager="*res://autoload/save_manager.gd"
 GameState="*res://autoload/game_state.gd"
 Sfx="*res://autoload/sfx.gd"
 Music="*res://autoload/music.gd"
+AdManager="*res://autoload/ad_manager.gd"
 
 [display]
 
@@ -34,6 +35,10 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/robo_admob/plugin.cfg")
 
 [input_devices]
 

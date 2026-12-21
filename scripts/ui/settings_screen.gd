@@ -20,11 +20,18 @@ func _build(box: VBoxContainer) -> void:
 	panel.add_child(v)
 	v.add_child(_volume_row("Música", "music", GameState.music_volume()))
 	v.add_child(_volume_row("Efectos", "sfx", GameState.sfx_volume()))
+	if AdManager.can_change_consent():
+		var consent := UiTheme.button("PRIVACIDAD DE ANUNCIOS", AdManager.change_consent, 400)
+		consent.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		v.add_child(consent)
 	var reset := UiTheme.button("BORRAR PROGRESO", _ask_reset, 340)
 	reset.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.RED.lightened(0.25)))
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(reset)
-	var version := UiTheme.label("Robo Express v%s" % ProjectSettings.get_setting("application/config/version", "?"), 18, UiTheme.INK.lightened(0.35))
+	var version_text := "Robo Express v%s" % ProjectSettings.get_setting("application/config/version", "?")
+	if OS.is_debug_build():
+		version_text += "  ·  anuncios: %s" % AdManager.provider.provider_name()
+	var version := UiTheme.label(version_text, 18, UiTheme.INK.lightened(0.35))
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(version)
 

@@ -3,7 +3,7 @@ extends RefCounted
 ## Versioned save format. Bump CURRENT_VERSION and add a step in migrate()
 ## whenever the structure changes, so old saves keep working.
 
-const CURRENT_VERSION := 1
+const CURRENT_VERSION := 2
 
 
 static func default_data() -> Dictionary:
@@ -17,7 +17,14 @@ static func default_data() -> Dictionary:
 		"settings": {"music_volume": 0.8, "sfx_volume": 0.8},
 		"tutorial": {"completed": false},
 		# Kept now so Phase 4 (ads) can enforce limits without a migration.
-		"ads": {"rewarded_day": "", "rewarded_count": 0, "last_interstitial_unix": 0, "remove_ads_owned": false},
+		"ads": {
+			"rewarded_day": "",
+			"rewarded_count": 0,
+			"last_interstitial_unix": 0,
+			"missions_since_interstitial": 0,
+			# Only ever set by a verified Play Billing purchase (not implemented yet).
+			"remove_ads_owned": false,
+		},
 		"stats": {"missions_finished": 0, "missions_escaped": 0},
 		# Guards against applying the same mission result twice.
 		"last_run_id": "",
@@ -28,8 +35,11 @@ static func default_data() -> Dictionary:
 static func migrate(raw: Dictionary) -> Dictionary:
 	var version := int(raw.get("version", 0))
 	var data := raw.duplicate(true)
+	# v2 (Phase 4): ads.missions_since_interstitial. Missing keys are filled with
+	# defaults by _merge_into below; starting at 0 means an existing player sees no
+	# interstitial until three more missions are finished.
 	# Future migrations go here, e.g.:
-	# if version < 2:
+	# if version < 3:
 	#     data["new_field"] = ...
 	if version > CURRENT_VERSION:
 		push_warning("Partida guardada con una versión más nueva (%d)." % version)

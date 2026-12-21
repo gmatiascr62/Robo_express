@@ -38,6 +38,7 @@ var _last_warn_second := -1
 var _hint_index := 0
 var _run_id := ""
 var _start_position := Vector2.ZERO
+var _leaving := false
 
 
 func _ready() -> void:
@@ -192,10 +193,10 @@ func _connect_hud() -> void:
 	hud.drop_requested.connect(drop_item)
 	hud.pause_requested.connect(pause)
 	hud.resume_requested.connect(resume)
-	hud.restart_requested.connect(restart)
+	hud.restart_requested.connect(func() -> void: _after_results(restart))
 	hud.menu_requested.connect(go_to_menu)
-	hud.continue_requested.connect(_continue)
-	hud.shop_requested.connect(func() -> void: go_to(SHOP_SCENE))
+	hud.continue_requested.connect(func() -> void: _after_results(_continue))
+	hud.shop_requested.connect(func() -> void: _after_results(go_to.bind(SHOP_SCENE)))
 
 
 # --- Loop --------------------------------------------------------------------
@@ -432,13 +433,28 @@ func finish(reason: String) -> void:
 		Sfx.play("lose")
 	if escaped and last_outcome["main_done"] and not GameState.data["tutorial"]["completed"]:
 		GameState.data["tutorial"]["completed"] = true
+	if not mission_id.begins_with("dev_"):
+		AdManager.on_mission_finished()
 	last_report = GameState.apply_mission_result(mission, last_outcome)
 	finished.emit(last_outcome)
 	var status := tracker.status(inv)
 	await get_tree().create_timer(0.9).timeout
 	get_tree().paused = true
 	var next := GameData.next_mission_id(mission_id)
-	hud.show_results(last_outcome, last_report, status, next != "" and GameState.is_mission_playable(next))
+	hud.show_results(last_outcome, last_report, status, next != "" and GameState.is_mission_playable(next),
+		AdManager.reward_for(mission.get("neighborhood", "")))
+
+
+## Leaving the results screen is the only moment an interstitial may appear
+## (AdManager decides; with no ad loaded it continues immediately).
+func _after_results(then: Callable) -> void:
+	if _leaving:
+		return
+	_leaving = true
+	if phase == Phase.FINISHED:
+		AdManager.maybe_show_interstitial(then)
+	else:
+		then.call()
 
 
 func restart() -> void:

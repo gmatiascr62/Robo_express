@@ -377,7 +377,7 @@ func _close_confirm() -> void:
 
 
 ## outcome from MissionController, report from Progression.apply_result.
-func show_results(outcome: Dictionary, report: Dictionary, status: Array, has_next: bool) -> void:
+func show_results(outcome: Dictionary, report: Dictionary, status: Array, has_next: bool, ad_reward: int = 0) -> void:
 	close_modal()
 	_close_confirm()
 	set_gameplay_controls_visible(false)
@@ -415,7 +415,9 @@ func show_results(outcome: Dictionary, report: Dictionary, status: Array, has_ne
 		box.add_child(UiTheme.label(("[OK] " if ok else "[X] ") + s["text"], 20, UiTheme.GREEN.darkened(0.2) if ok else Color(0.45, 0.4, 0.4)))
 	if report["unlocked"] != "":
 		box.add_child(UiTheme.label("¡Nueva misión desbloqueada!", 24, UiTheme.GREEN.darkened(0.2)))
-	# Phase 4: optional rewarded-ad offer goes here (AdManager), never automatic.
+	if ad_reward > 0:
+		box.add_child(RewardedOffer.new("results", ad_reward, func(amount: int) -> void:
+			show_toast("¡Ganaste %s!" % Format.money(amount), UiTheme.GREEN.lightened(0.3))))
 
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER

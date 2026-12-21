@@ -14,3 +14,6 @@ export_credentials.cfg
 *.keystore
 *.jks
 .env
+
+# AdMob plugin binaries (downloaded by CI)
+/addons/admob/
