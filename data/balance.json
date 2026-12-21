@@ -1,0 +1,27 @@
+{
+	"_doc": "Valores de balance ajustables. Velocidades en píxeles/segundo, resistencia en % por segundo.",
+	"player": {
+		"walk_speed": 170,
+		"sneak_speed": 90,
+		"run_speed": 280,
+		"sneak_threshold": 0.6,
+		"steal_range": 58,
+		"noise": {"idle": 0, "sneak": 30, "walk": 110, "run": 260, "steal_pop": 90}
+	},
+	"stamina": {
+		"max": 100,
+		"run_drain": 20,
+		"walk_regen": 12,
+		"idle_regen": 18,
+		"hidden_regen": 25,
+		"restart_threshold": 15
+	},
+	"upgrades": {
+		"backpack": {"levels": [10, 15, 20, 25, 30], "prices": [500, 1200, 2500, 4500]},
+		"shoes": {"levels": [0.0, 0.1, 0.2, 0.3, 0.4], "prices": [600, 1400, 2800, 5000]},
+		"gloves": {"levels": [0.0, 0.15, 0.3, 0.4, 0.5], "prices": [400, 1000, 2200, 4000]}
+	},
+	"mission": {
+		"warning_time": 10
+	}
+}

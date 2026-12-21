@@ -1,0 +1,6 @@
+{
+	"_doc": "Orden de misiones. Cada archivo define una misión completa.",
+	"missions": [
+		"res://data/missions/m01.json"
+	]
+}

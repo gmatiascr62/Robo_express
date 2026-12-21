@@ -1,0 +1,7 @@
+{
+	"neighborhoods": [
+		{"id": "tranquilo", "name": "Barrio Tranquilo", "unlock_stars": 0, "star_reward": 200, "ad_reward": 250, "mission_count": 10},
+		{"id": "residencial", "name": "Barrio Residencial", "unlock_stars": 18, "star_reward": 500, "ad_reward": 500, "mission_count": 15},
+		{"id": "exclusivo", "name": "Barrio Exclusivo", "unlock_stars": 50, "star_reward": 1000, "ad_reward": 800, "mission_count": 25}
+	]
+}

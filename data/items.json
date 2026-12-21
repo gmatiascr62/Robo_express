@@ -1,0 +1,15 @@
+{
+	"_doc": "Objetos robables. slots = espacios de mochila, value = precio de venta, steal_time = segundos base para robarlo.",
+	"items": {
+		"watch": {"name": "Reloj", "slots": 1, "value": 150, "steal_time": 1.0, "icon": "watch", "color": "#c9ccd6"},
+		"phone": {"name": "Teléfono", "slots": 1, "value": 300, "steal_time": 1.2, "icon": "phone", "color": "#3a8dde"},
+		"notebook": {"name": "Notebook", "slots": 2, "value": 650, "steal_time": 2.0, "icon": "notebook", "color": "#8a8aa0"},
+		"tv": {"name": "Televisor", "slots": 4, "value": 1100, "steal_time": 3.5, "icon": "tv", "color": "#2f2f40"},
+		"jewelry_box": {"name": "Joyero", "slots": 2, "value": 900, "steal_time": 2.0, "icon": "box", "color": "#b0306a"},
+		"diamond": {"name": "Diamante", "slots": 1, "value": 2000, "steal_time": 2.5, "icon": "diamond", "color": "#7fe6ff"},
+		"gold_watch": {"name": "Reloj de oro", "slots": 1, "value": 250, "steal_time": 1.5, "icon": "watch", "color": "#ffc425"},
+		"necklace": {"name": "Collar", "slots": 1, "value": 400, "steal_time": 1.5, "icon": "necklace", "color": "#f4f0ff"},
+		"console": {"name": "Consola", "slots": 2, "value": 500, "steal_time": 2.0, "icon": "console", "color": "#4b4b63"},
+		"special_jewel": {"name": "Joya especial", "slots": 1, "value": 1500, "steal_time": 3.0, "icon": "diamond", "color": "#ff5fa2"}
+	}
+}

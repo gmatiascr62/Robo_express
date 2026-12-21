@@ -1,0 +1,53 @@
+{
+	"_doc": "Parámetros de propietarios. Velocidades en px/s, vision_angle en grados, detection_rate = sospecha por segundo a media distancia.",
+	"owners": {
+		"don_roberto": {
+			"name": "Don Roberto",
+			"walk_speed": 85,
+			"chase_speed": 215,
+			"vision_range": 300,
+			"vision_angle": 95,
+			"detection_rate": 0.8,
+			"suspicion_decay": 0.3,
+			"hearing": 1.0,
+			"sleep_hearing": 0.45,
+			"catch_distance": 36,
+			"suspicious_time": 1.6,
+			"search_time": 6.0,
+			"checks_hiding_spots": false,
+			"look": {"shirt": "#7fb069", "pants": "#6b4f3a", "skin": "#f2c49b", "hair": "#e8e8e8", "mustache": true, "bald": true}
+		},
+		"marta": {
+			"name": "Marta",
+			"walk_speed": 110,
+			"chase_speed": 230,
+			"vision_range": 340,
+			"vision_angle": 110,
+			"detection_rate": 1.1,
+			"suspicion_decay": 0.2,
+			"hearing": 1.2,
+			"sleep_hearing": 0.7,
+			"catch_distance": 36,
+			"suspicious_time": 1.1,
+			"search_time": 9.0,
+			"checks_hiding_spots": true,
+			"look": {"shirt": "#d65db1", "pants": "#3f5e8c", "skin": "#e8b48a", "hair": "#8c4a2f", "mustache": false, "bald": false}
+		},
+		"carlos": {
+			"name": "Carlos",
+			"walk_speed": 130,
+			"chase_speed": 265,
+			"vision_range": 320,
+			"vision_angle": 100,
+			"detection_rate": 1.0,
+			"suspicion_decay": 0.3,
+			"hearing": 1.0,
+			"sleep_hearing": 0.6,
+			"catch_distance": 38,
+			"suspicious_time": 1.0,
+			"search_time": 7.0,
+			"checks_hiding_spots": false,
+			"look": {"shirt": "#e84a3c", "pants": "#2c3e50", "skin": "#c68c5c", "hair": "#1d1d2b", "mustache": false, "bald": false}
+		}
+	}
+}

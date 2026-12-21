@@ -1,0 +1,53 @@
+; Engine configuration file.
+; Robo Express — Godot 4.4 project.
+
+config_version=5
+
+[application]
+
+config/name="Robo Express"
+config/description="Juego de sigilo y humor: robá, escondete y escapá."
+config/version="0.1.0"
+run/main_scene="res://scenes/ui/main_menu.tscn"
+config/quit_on_go_back=false
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+InputSetup="*res://autoload/input_setup.gd"
+GameData="*res://autoload/game_data.gd"
+SaveManager="*res://autoload/save_manager.gd"
+GameState="*res://autoload/game_state.gd"
+Sfx="*res://autoload/sfx.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+2d_physics/layer_1="walls"
+2d_physics/layer_2="furniture"
+2d_physics/layer_3="player"
+2d_physics/layer_4="npcs"
+2d_physics/layer_5="interactables"
+2d_physics/layer_6="vision_blockers"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

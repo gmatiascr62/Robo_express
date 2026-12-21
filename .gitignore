@@ -1,0 +1,16 @@
+# Godot
+.godot/
+/android/
+*.translation
+export.cfg
+export_credentials.cfg
+
+# Builds
+/build/
+*.apk
+*.aab
+
+# Secrets — never commit
+*.keystore
+*.jks
+.env
