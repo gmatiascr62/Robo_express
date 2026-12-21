@@ -165,3 +165,5 @@ Para ver el registro: `adb logcat -s godot | grep AdManager`.
 - [ ] El objetivo principal es dorado con estrella; el botín común, celeste.
 - [ ] Muebles, pisos y paredes se ven nítidos en el teléfono y no confunden dónde se puede pasar.
 - [ ] El rendimiento no baja con muchas misiones grandes (Exclusivo).
+- [ ] Cada dueño se reconoce por su peinado, sombrero o ropa; las caras cambian al sospechar y perseguir.
+- [ ] Los tres perros se distinguen por la raza (basset, terrier, dóberman) a simple vista.

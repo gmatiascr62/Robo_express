@@ -3,7 +3,8 @@
 En la Fase 1 todo el arte y el sonido son **provisorios y generados por código**
 (no hay archivos de terceros, así que no hay problemas de licencia):
 
-- Personajes: `scripts/player/character_visual.gd` (dibujo vectorial con `_draw`).
+- Personajes: `scripts/player/character_visual.gd` (dibujo vectorial con `_draw`; peinados y accesorios
+  de cada dueño en `look` de `data/characters.json`).
 - Pisos y paredes: `scripts/houses/tileset_factory.gd` (atlas generado en memoria).
 - Muebles: `scripts/objects/furniture.gd`. Objetos: `scripts/objects/item_icon.gd`; el brillo del
   botín (dorado = principal, celeste = común) está en `scripts/objects/stealable.gd`.

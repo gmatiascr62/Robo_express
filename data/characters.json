@@ -21,7 +21,8 @@
     "skin": "#f2c49b",
     "hair": "#e8e8e8",
     "mustache": true,
-    "bald": true
+    "bald": true,
+    "tie": "#e84a3c"
    }
   },
   "marta": {
@@ -44,7 +45,9 @@
     "skin": "#e8b48a",
     "hair": "#8c4a2f",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "long",
+    "earrings": true
    }
   },
   "carlos": {
@@ -67,7 +70,8 @@
     "skin": "#c68c5c",
     "hair": "#1d1d2b",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "spiky"
    }
   },
   "rosa": {
@@ -90,7 +94,9 @@
     "skin": "#f0c8a8",
     "hair": "#d8d8e0",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "bun",
+    "glasses": true
    }
   },
   "elena": {
@@ -113,7 +119,9 @@
     "skin": "#e0a77f",
     "hair": "#f2d16b",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "long",
+    "earrings": true
    }
   },
   "nico": {
@@ -136,7 +144,10 @@
     "skin": "#f2c49b",
     "hair": "#f2d16b",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "spiky",
+    "hat": "cap",
+    "hat_color": "#e84a3c"
    }
   },
   "javier": {
@@ -159,7 +170,8 @@
     "skin": "#c68c5c",
     "hair": "#2f2f40",
     "mustache": true,
-    "bald": false
+    "bald": false,
+    "hair_style": "short"
    }
   },
   "lucia": {
@@ -182,7 +194,8 @@
     "skin": "#e8b48a",
     "hair": "#b0306a",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "curly"
    }
   },
   "don_tito": {
@@ -205,7 +218,8 @@
     "skin": "#f0c8a8",
     "hair": "#e8e8e8",
     "mustache": true,
-    "bald": true
+    "bald": true,
+    "glasses": true
    }
   },
   "beatriz": {
@@ -228,7 +242,9 @@
     "skin": "#e0a77f",
     "hair": "#8c8c9a",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "bun",
+    "glasses": true
    }
   },
   "ramiro": {
@@ -251,7 +267,9 @@
     "skin": "#d9a37a",
     "hair": "#c9ccd6",
     "mustache": true,
-    "bald": false
+    "bald": false,
+    "tie": "#ffcf3f",
+    "coat": "#3a3a52"
    }
   },
   "nilda": {
@@ -274,7 +292,9 @@
     "skin": "#f0c8a8",
     "hair": "#e8e8e8",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "bun",
+    "glasses": true
    }
   },
   "mauro": {
@@ -297,7 +317,9 @@
     "skin": "#c68c5c",
     "hair": "#1d1d2b",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hat": "cap",
+    "hat_color": "#3fae5a"
    }
   },
   "tano": {
@@ -343,7 +365,9 @@
     "skin": "#f2c49b",
     "hair": "#d65db1",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "curly",
+    "earrings": true
    }
   },
   "vigilador": {
@@ -366,7 +390,10 @@
     "skin": "#d9a37a",
     "hair": "#2f2f40",
     "mustache": true,
-    "bald": false
+    "bald": false,
+    "hat": "cap",
+    "hat_color": "#2c3e50",
+    "tie": "#1d1d2b"
    }
   },
   "dra_paz": {
@@ -384,12 +411,15 @@
    "search_time": 7.0,
    "checks_hiding_spots": false,
    "look": {
-    "shirt": "#f4f7fa",
+    "shirt": "#3a8dde",
     "pants": "#3a8dde",
     "skin": "#e8b48a",
     "hair": "#8c4a2f",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "long",
+    "glasses": true,
+    "coat": "#f4f7fa"
    }
   },
   "intendente": {
@@ -407,12 +437,14 @@
    "search_time": 9.0,
    "checks_hiding_spots": true,
    "look": {
-    "shirt": "#5e3b1a",
+    "shirt": "#f4f7fa",
     "pants": "#1d1d2b",
     "skin": "#f2c49b",
     "hair": "#c9ccd6",
     "mustache": true,
-    "bald": true
+    "bald": true,
+    "tie": "#3a8dde",
+    "coat": "#5e3b1a"
    }
   },
   "alfonso": {
@@ -430,12 +462,14 @@
    "search_time": 7.0,
    "checks_hiding_spots": false,
    "look": {
-    "shirt": "#1d1d2b",
+    "shirt": "#f4f7fa",
     "pants": "#4a4a5e",
     "skin": "#f2c49b",
     "hair": "#c9ccd6",
     "mustache": true,
-    "bald": false
+    "bald": false,
+    "coat": "#1d1d2b",
+    "tie": "#b0306a"
    }
   },
   "valentina": {
@@ -458,7 +492,9 @@
     "skin": "#e8b48a",
     "hair": "#f2d16b",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "long",
+    "earrings": true
    }
   },
   "ernesto": {
@@ -481,7 +517,9 @@
     "skin": "#f0c8a8",
     "hair": "#8c8c9a",
     "mustache": false,
-    "bald": true
+    "bald": true,
+    "coat": "#1d1d2b",
+    "bow_tie": "#1d1d2b"
    }
   },
   "gaston": {
@@ -504,7 +542,9 @@
     "skin": "#d9a37a",
     "hair": "#1d1d2b",
     "mustache": true,
-    "bald": false
+    "bald": false,
+    "hat": "chef",
+    "apron": "#f4f7fa"
    }
   },
   "gorila": {
@@ -522,12 +562,15 @@
    "search_time": 9.0,
    "checks_hiding_spots": false,
    "look": {
-    "shirt": "#2f2f40",
+    "shirt": "#f4f7fa",
     "pants": "#1d1d2b",
     "skin": "#c68c5c",
     "hair": "#1d1d2b",
     "mustache": false,
-    "bald": true
+    "bald": true,
+    "sunglasses": true,
+    "tie": "#1d1d2b",
+    "coat": "#2f2f40"
    }
   },
   "condesa": {
@@ -550,7 +593,10 @@
     "skin": "#f0c8a8",
     "hair": "#e8e8e8",
     "mustache": false,
-    "bald": false
+    "bald": false,
+    "hair_style": "bun",
+    "hat": "tiara",
+    "earrings": true
    }
   },
   "profesor": {
@@ -568,12 +614,15 @@
    "search_time": 7.0,
    "checks_hiding_spots": false,
    "look": {
-    "shirt": "#f4f7fa",
+    "shirt": "#5aa9e6",
     "pants": "#5e3b1a",
     "skin": "#f2c49b",
     "hair": "#e8e8e8",
     "mustache": true,
-    "bald": false
+    "bald": false,
+    "hair_style": "spiky",
+    "glasses": true,
+    "coat": "#f4f7fa"
    }
   }
  },
@@ -590,11 +639,12 @@
    "sleep_hearing": 0.6,
    "bark_radius": 900,
    "look": {
-    "body": "#d9a066",
-    "spot": "#8a5a2b",
+    "body": "#c98a4b",
+    "spot": "#7a4d26",
     "collar": "#3a8dde",
     "spots": false,
-    "big": false
+    "big": false,
+    "breed": "basset"
    }
   },
   "ladrador": {
@@ -613,7 +663,8 @@
     "spot": "#8a5a2b",
     "collar": "#e84a3c",
     "spots": true,
-    "big": false
+    "big": false,
+    "breed": "terrier"
    }
   },
   "perseguidor": {
@@ -631,11 +682,12 @@
    "cooldown": 3.5,
    "bark_radius": 1000,
    "look": {
-    "body": "#6b6b7a",
-    "spot": "#3a3a46",
+    "body": "#3a3a46",
+    "spot": "#c98a4b",
     "collar": "#ffcf3f",
-    "spots": true,
-    "big": true
+    "spots": false,
+    "big": true,
+    "breed": "doberman"
    }
   }
  }

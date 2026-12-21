@@ -169,7 +169,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 |---|---|
 | 50 misiones | ✅ 50 de 50: Barrio Tranquilo (10), Barrio Residencial (15) y Barrio Exclusivo (25) |
 | Ajustar dificultad y economía | 🟡 misiones 6–50 probadas con el bot; falta balance jugando |
-| Gráficos y sonidos finales | 🟡 pasada de arte por código: muebles, pisos, paredes con sombra y botín que brilla; personajes y sonidos siguen los provisorios |
+| Gráficos y sonidos finales | 🟡 pasada de arte por código: muebles, pisos, paredes con sombra, botín que brilla, personajes y perros; sonidos siguen los provisorios |
 | Optimizar rendimiento | ❌ sin medir en un teléfono de gama media |
 | Exportación Android y AAB | ✅ preset "Android Release" (Gradle, `targetSdk` 36, `minSdk` 24, arm64 + armv7) |
 | GitHub Actions | ✅ pruebas + APK simulado + APK con AdMob + AAB firmado (secrets) |
@@ -281,6 +281,15 @@ contornos negros marcados y colores vivos.
 - **Pisos y paredes:** tablas de madera con vetas y tonos alternados, cerámica con brillo, alfombra
   con motivo, azulejos con brillo, felpudo de salida rayado, paredes con ladrillos. Las paredes
   proyectan sombra sobre el piso y tienen contorno negro donde tocan el piso (`scripts/houses/wall_shade.gd`).
+- **Personajes:** cabeza más grande y expresiva (cejas y boca según el ánimo: tranquilo, sospecha
+  cuando mira, enojo cuando persigue, susto, festejo), brazos completos, ropa sombreada, zapatos.
+  Cada dueño tiene su silueta: peinados (corto, largo, rodete, rulos, parado, pelado), sombreros
+  (gorro de chef, gorra, tiara), anteojos, anteojos negros, aros, saco, delantal, corbata y moño.
+  El ladrón tiene gorro con pompón, antifaz y mochila.
+- **Perros:** una raza por tipo, para reconocerlos de lejos: **basset** el dormilón (largo, orejas
+  caídas, párpados pesados), **terrier** el ladrador (chico, orejas paradas, barba) y **dóberman** el
+  perseguidor (grande, orejas en punta, collar con pinches). Ladran con la boca abierta y sacan la
+  lengua al correr. Hoja de personajes: `SHOT_ONLY=characters` en `tests/tools/screenshots.tscn`.
 
 ### Verificado (Fase 5)
 

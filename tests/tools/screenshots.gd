@@ -21,6 +21,10 @@ func _ready() -> void:
 		await _mission_starts(OS.get_environment("SHOT_MISSIONS").split(","), 60)
 		get_tree().quit()
 		return
+	if OS.get_environment("SHOT_ONLY") == "characters":
+		await _character_sheet()
+		get_tree().quit()
+		return
 	if OS.get_environment("SHOT_ONLY") == "exclusivo":
 		await _exclusivo_shots()
 		get_tree().quit()
@@ -238,6 +242,59 @@ func _residencial_shots() -> void:
 	await _shot("76_residencial_scrolled")
 	hoods.queue_free()
 	await get_tree().process_frame
+
+
+## Sheet of every owner, the thief in each animation and the three dog types.
+func _character_sheet() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color("d9a066")
+	bg.size = Vector2(1280, 720)
+	add_child(bg)
+	var root := Node2D.new()
+	add_child(root)
+	var owners: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/characters.json"))["owners"]
+	var dogs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/characters.json"))["dogs"]
+	var i := 0
+	for id: String in owners:
+		var v := CharacterVisual.new()
+		v.is_thief = false
+		v.set_look(owners[id].get("look", {}))
+		v.position = Vector2(50 + (i % 13) * 96, 80 + (i / 13) * 110)
+		v.scale = Vector2(1.5, 1.5)
+		v.facing = [CharacterVisual.Facing.DOWN, CharacterVisual.Facing.RIGHT][i % 2]
+		v.anim = [&"idle", &"walk", &"look", &"run"][i % 4]
+		root.add_child(v)
+		i += 1
+	var anims := [&"idle", &"walk", &"sneak", &"run", &"steal", &"caught", &"celebrate", &"scared", &"tired"]
+	for k in anims.size():
+		var v := CharacterVisual.new()
+		v.position = Vector2(50 + k * 96, 330)
+		v.scale = Vector2(1.5, 1.5)
+		v.facing = [CharacterVisual.Facing.DOWN, CharacterVisual.Facing.RIGHT, CharacterVisual.Facing.LEFT, CharacterVisual.Facing.UP][k % 4]
+		v.anim = anims[k]
+		root.add_child(v)
+	var sleeper := CharacterVisual.new()
+	sleeper.is_thief = false
+	sleeper.set_look(owners["don_roberto"]["look"])
+	sleeper.position = Vector2(50 + 9 * 96 + 30, 330)
+	sleeper.scale = Vector2(1.5, 1.5)
+	sleeper.anim = &"sleep"
+	root.add_child(sleeper)
+	var dog_anims := [&"idle", &"walk", &"run", &"bark", &"sit", &"sleep"]
+	var row := 0
+	for kind: String in dogs:
+		for k in dog_anims.size():
+			var d := DogVisual.new()
+			d.set_coat(dogs[kind].get("look", {}))
+			d.position = Vector2(70 + k * 130 + (0 if row < 2 else 0), 450 + row * 95)
+			d.scale = Vector2(1.6, 1.6)
+			d.anim = dog_anims[k]
+			d.facing_left = k == 2
+			d.facing_up = k == 4 and row == 1
+			root.add_child(d)
+		row += 1
+	await _wait(0.6)
+	await _shot("98_characters")
 
 
 func _exclusivo_shots() -> void:

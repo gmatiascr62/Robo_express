@@ -82,3 +82,18 @@ func test_phase2_content_is_consistent() -> void:
 			var v := Vector2(float(points["visitor"][0]), float(points["visitor"][1]))
 			for e: Vector2 in _exit_cells(layout):
 				r.check(v.distance_to(e) >= 2.0, "%s visitor event does not block the exit" % id)
+
+
+func test_characters_look_distinct() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/characters.json"))
+	var seen := {}
+	for id: String in data["owners"]:
+		var key := JSON.stringify(data["owners"][id].get("look", {}), "", true)
+		r.check(not seen.has(key), "%s does not look like %s" % [id, seen.get(key, "")])
+		seen[key] = id
+	var breeds := {}
+	for kind: String in data["dogs"]:
+		var breed: String = data["dogs"][kind].get("look", {}).get("breed", "")
+		r.check(DogVisual.BREEDS.has(breed), "%s has a known breed" % kind)
+		r.check(not breeds.has(breed), "%s breed is unique" % kind)
+		breeds[breed] = kind
