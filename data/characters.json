@@ -1,136 +1,182 @@
 {
-	"_doc": "Parámetros de propietarios. Velocidades en px/s, vision_angle en grados, detection_rate = sospecha por segundo a media distancia. Perros: kind = sleeper | barker | chaser; bark_radius = alcance del ladrido para alertar a los dueños.",
-	"owners": {
-		"don_roberto": {
-			"name": "Don Roberto",
-			"walk_speed": 85,
-			"chase_speed": 215,
-			"vision_range": 300,
-			"vision_angle": 95,
-			"detection_rate": 0.8,
-			"suspicion_decay": 0.3,
-			"hearing": 1.0,
-			"sleep_hearing": 0.45,
-			"catch_distance": 36,
-			"suspicious_time": 1.6,
-			"search_time": 6.0,
-			"checks_hiding_spots": false,
-			"look": {
-				"shirt": "#7fb069",
-				"pants": "#6b4f3a",
-				"skin": "#f2c49b",
-				"hair": "#e8e8e8",
-				"mustache": true,
-				"bald": true
-			}
-		},
-		"marta": {
-			"name": "Marta",
-			"walk_speed": 110,
-			"chase_speed": 230,
-			"vision_range": 340,
-			"vision_angle": 110,
-			"detection_rate": 1.1,
-			"suspicion_decay": 0.2,
-			"hearing": 1.2,
-			"sleep_hearing": 0.7,
-			"catch_distance": 36,
-			"suspicious_time": 1.1,
-			"search_time": 9.0,
-			"checks_hiding_spots": true,
-			"look": {
-				"shirt": "#d65db1",
-				"pants": "#3f5e8c",
-				"skin": "#e8b48a",
-				"hair": "#8c4a2f",
-				"mustache": false,
-				"bald": false
-			}
-		},
-		"carlos": {
-			"name": "Carlos",
-			"walk_speed": 130,
-			"chase_speed": 265,
-			"vision_range": 320,
-			"vision_angle": 100,
-			"detection_rate": 1.0,
-			"suspicion_decay": 0.3,
-			"hearing": 1.0,
-			"sleep_hearing": 0.6,
-			"catch_distance": 38,
-			"suspicious_time": 1.0,
-			"search_time": 7.0,
-			"checks_hiding_spots": false,
-			"look": {
-				"shirt": "#e84a3c",
-				"pants": "#2c3e50",
-				"skin": "#c68c5c",
-				"hair": "#1d1d2b",
-				"mustache": false,
-				"bald": false
-			}
-		}
-	},
-	"dogs": {
-		"dormilon": {
-			"name": "Dormilón",
-			"kind": "sleeper",
-			"walk_speed": 90,
-			"chase_speed": 0,
-			"vision_range": 220,
-			"vision_angle": 120,
-			"detection_rate": 1.6,
-			"hearing": 1.0,
-			"sleep_hearing": 0.6,
-			"bark_radius": 900,
-			"look": {
-				"body": "#d9a066",
-				"spot": "#8a5a2b",
-				"collar": "#3a8dde",
-				"spots": false,
-				"big": false
-			}
-		},
-		"ladrador": {
-			"name": "Ladrador",
-			"kind": "barker",
-			"walk_speed": 100,
-			"chase_speed": 0,
-			"vision_range": 260,
-			"vision_angle": 120,
-			"detection_rate": 1.4,
-			"hearing": 1.2,
-			"sleep_hearing": 0.6,
-			"bark_radius": 1000,
-			"look": {
-				"body": "#f4f1e8",
-				"spot": "#8a5a2b",
-				"collar": "#e84a3c",
-				"spots": true,
-				"big": false
-			}
-		},
-		"perseguidor": {
-			"name": "Perseguidor",
-			"kind": "chaser",
-			"walk_speed": 110,
-			"chase_speed": 245,
-			"vision_range": 260,
-			"vision_angle": 130,
-			"detection_rate": 1.4,
-			"hearing": 1.1,
-			"sleep_hearing": 0.6,
-			"catch_distance": 34,
-			"pin_time": 1.6,
-			"cooldown": 3.5,
-			"bark_radius": 1000,
-			"look": {
-				"body": "#6b6b7a",
-				"spot": "#3a3a46",
-				"collar": "#ffcf3f",
-				"spots": true,
-				"big": true
-			}
-		}
-	}
+ "_doc": "Parámetros de propietarios. Velocidades en px/s, vision_angle en grados, detection_rate = sospecha por segundo a media distancia. Perros: kind = sleeper | barker | chaser; bark_radius = alcance del ladrido para alertar a los dueños.",
+ "owners": {
+  "don_roberto": {
+   "name": "Don Roberto",
+   "walk_speed": 85,
+   "chase_speed": 215,
+   "vision_range": 300,
+   "vision_angle": 95,
+   "detection_rate": 0.8,
+   "suspicion_decay": 0.3,
+   "hearing": 1.0,
+   "sleep_hearing": 0.45,
+   "catch_distance": 36,
+   "suspicious_time": 1.6,
+   "search_time": 6.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#7fb069",
+    "pants": "#6b4f3a",
+    "skin": "#f2c49b",
+    "hair": "#e8e8e8",
+    "mustache": true,
+    "bald": true
+   }
+  },
+  "marta": {
+   "name": "Marta",
+   "walk_speed": 110,
+   "chase_speed": 230,
+   "vision_range": 340,
+   "vision_angle": 110,
+   "detection_rate": 1.1,
+   "suspicion_decay": 0.2,
+   "hearing": 1.2,
+   "sleep_hearing": 0.7,
+   "catch_distance": 36,
+   "suspicious_time": 1.1,
+   "search_time": 9.0,
+   "checks_hiding_spots": true,
+   "look": {
+    "shirt": "#d65db1",
+    "pants": "#3f5e8c",
+    "skin": "#e8b48a",
+    "hair": "#8c4a2f",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "carlos": {
+   "name": "Carlos",
+   "walk_speed": 130,
+   "chase_speed": 265,
+   "vision_range": 320,
+   "vision_angle": 100,
+   "detection_rate": 1.0,
+   "suspicion_decay": 0.3,
+   "hearing": 1.0,
+   "sleep_hearing": 0.6,
+   "catch_distance": 38,
+   "suspicious_time": 1.0,
+   "search_time": 7.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#e84a3c",
+    "pants": "#2c3e50",
+    "skin": "#c68c5c",
+    "hair": "#1d1d2b",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "rosa": {
+   "name": "Doña Rosa",
+   "walk_speed": 75,
+   "chase_speed": 200,
+   "vision_range": 280,
+   "vision_angle": 90,
+   "detection_rate": 0.75,
+   "suspicion_decay": 0.35,
+   "hearing": 0.8,
+   "sleep_hearing": 0.4,
+   "catch_distance": 36,
+   "suspicious_time": 1.8,
+   "search_time": 6.0,
+   "checks_hiding_spots": false,
+   "look": {
+    "shirt": "#9b6fc4",
+    "pants": "#4a4a5e",
+    "skin": "#f0c8a8",
+    "hair": "#d8d8e0",
+    "mustache": false,
+    "bald": false
+   }
+  },
+  "elena": {
+   "name": "Señora Elena",
+   "walk_speed": 105,
+   "chase_speed": 235,
+   "vision_range": 330,
+   "vision_angle": 105,
+   "detection_rate": 1.0,
+   "suspicion_decay": 0.25,
+   "hearing": 1.1,
+   "sleep_hearing": 0.6,
+   "catch_distance": 36,
+   "suspicious_time": 1.2,
+   "search_time": 8.0,
+   "checks_hiding_spots": true,
+   "look": {
+    "shirt": "#2bb3a3",
+    "pants": "#1d1d2b",
+    "skin": "#e0a77f",
+    "hair": "#f2d16b",
+    "mustache": false,
+    "bald": false
+   }
+  }
+ },
+ "dogs": {
+  "dormilon": {
+   "name": "Dormilón",
+   "kind": "sleeper",
+   "walk_speed": 90,
+   "chase_speed": 0,
+   "vision_range": 220,
+   "vision_angle": 120,
+   "detection_rate": 1.6,
+   "hearing": 1.0,
+   "sleep_hearing": 0.6,
+   "bark_radius": 900,
+   "look": {
+    "body": "#d9a066",
+    "spot": "#8a5a2b",
+    "collar": "#3a8dde",
+    "spots": false,
+    "big": false
+   }
+  },
+  "ladrador": {
+   "name": "Ladrador",
+   "kind": "barker",
+   "walk_speed": 100,
+   "chase_speed": 0,
+   "vision_range": 260,
+   "vision_angle": 120,
+   "detection_rate": 1.4,
+   "hearing": 1.2,
+   "sleep_hearing": 0.6,
+   "bark_radius": 1000,
+   "look": {
+    "body": "#f4f1e8",
+    "spot": "#8a5a2b",
+    "collar": "#e84a3c",
+    "spots": true,
+    "big": false
+   }
+  },
+  "perseguidor": {
+   "name": "Perseguidor",
+   "kind": "chaser",
+   "walk_speed": 110,
+   "chase_speed": 245,
+   "vision_range": 260,
+   "vision_angle": 130,
+   "detection_rate": 1.4,
+   "hearing": 1.1,
+   "sleep_hearing": 0.6,
+   "catch_distance": 34,
+   "pin_time": 1.6,
+   "cooldown": 3.5,
+   "bark_radius": 1000,
+   "look": {
+    "body": "#6b6b7a",
+    "spot": "#3a3a46",
+    "collar": "#ffcf3f",
+    "spots": true,
+    "big": true
+   }
+  }
+ }
 }

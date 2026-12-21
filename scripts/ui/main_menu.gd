@@ -1,5 +1,5 @@
 extends Control
-## Main menu (minimal in Phase 1; neighborhoods/shop/settings arrive in Phase 3).
+## Main menu: play the next mission, or open neighborhoods, shop and settings.
 
 const MISSION_SCENE := "res://scenes/mission/mission.tscn"
 const BACKGROUND := preload("res://assets/branding/splash.png")
@@ -64,11 +64,15 @@ func _ready() -> void:
 	more.alignment = BoxContainer.ALIGNMENT_CENTER
 	more.add_theme_constant_override("separation", 16)
 	box.add_child(more)
-	for label in ["BARRIOS", "TIENDA", "AJUSTES"]:
-		var b := UiTheme.button(label, func() -> void: pass, 180)
-		b.disabled = true
-		b.tooltip_text = "Próximamente"
-		more.add_child(b)
+	var screens := {
+		"BARRIOS": "res://scenes/ui/neighborhoods.tscn",
+		"TIENDA": "res://scenes/ui/shop.tscn",
+		"AJUSTES": "res://scenes/ui/settings.tscn",
+	}
+	for label: String in screens:
+		var path: String = screens[label]
+		more.add_child(UiTheme.button(label, func() -> void:
+			get_tree().change_scene_to_file(path), 180))
 	if OS.is_debug_build():
 		# Development only (hidden in release builds): Phase 2 playground.
 		var dev := UiTheme.button("CASA DE PRUEBAS", func() -> void:
@@ -79,9 +83,6 @@ func _ready() -> void:
 		dev.add_theme_stylebox_override("normal", UiTheme.box(Color("8fc1e3")))
 		dev.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		box.add_child(dev)
-	var soon := UiTheme.label("Barrios, tienda y ajustes: próximamente", 18, Color.WHITE, true)
-	soon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(soon)
 
 
 func _notification(what: int) -> void:

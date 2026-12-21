@@ -1,0 +1,407 @@
+{
+	"id": "m02",
+	"neighborhood": "tranquilo",
+	"number": 2,
+	"title": "La casa de Marta",
+	"description": "Marta tiene un collar valioso en el dormitorio. Ella es muy atenta: usá los escondites (camas y roperos) cuando se acerque.",
+	"time_limit": 90,
+	"hints": [
+		"Junto a una cama o un ropero aparece OCULTAR: escondete cuando Marta se acerque.",
+		"Si Marta te ve entrar a un escondite, lo va a revisar. ¡Que no te vea!",
+		"¡Tenés el collar! Volvé a la puerta y tocá ESCAPAR."
+	],
+	"layout": [
+		"##########################",
+		"#~~~~~~~#.........#,,,,,,#",
+		"#~~~~~~~#.........#,,,,,,#",
+		"#~~~~~~~#.........#,,,,,,#",
+		"#~~~~~~~..........,,,,,,,#",
+		"#~~~~~~~#.........#,,,,,,#",
+		"#~~~~~~~#.........#,,,,,,#",
+		"####..#####...######..####",
+		"#........................#",
+		"#........................#",
+		"###.####..###..#####..####",
+		"#;;;;#~~~~~~#..#,,,,,,,,,#",
+		"#;;;;#~~~~~~#..#,,,,,,,,,#",
+		"#############EE###########",
+		"##########################"
+	],
+	"player_start": [
+		14.0,
+		10.5
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				1,
+				6,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				11,
+				1,
+				4,
+				1
+			]
+		},
+		{
+			"type": "coffee_table",
+			"rect": [
+				12,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				16,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				17,
+				6,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				20,
+				1,
+				4,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				24,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				21,
+				4,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				8,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				1,
+				11,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				3,
+				12,
+				2,
+				1
+			]
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				6,
+				11,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				10,
+				11,
+				2,
+				2
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				17,
+				11,
+				3,
+				1
+			]
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				23,
+				12,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				8,
+				4,
+				1,
+				1
+			]
+		},
+		{
+			"rect": [
+				18,
+				4,
+				1,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				20,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				3,
+				10,
+				1,
+				1
+			]
+		},
+		{
+			"rect": [
+				8,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				20,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "necklace",
+			"spots": [
+				[
+					5.9,
+					2.3
+				],
+				[
+					3.5,
+					2.3
+				],
+				[
+					6.5,
+					5.5
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					13.0,
+					4.6
+				],
+				[
+					10.0,
+					5.5
+				]
+			]
+		},
+		{
+			"id": "watch",
+			"spots": [
+				[
+					2.2,
+					12.4
+				],
+				[
+					7.5,
+					12.4
+				]
+			]
+		},
+		{
+			"id": "notebook",
+			"spots": [
+				[
+					18.5,
+					12.4
+				],
+				[
+					22.0,
+					5.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "marta",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						14.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						9
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						21.5,
+						3.0
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						7.0,
+						8.6
+					],
+					"facing": "left",
+					"duration": [
+						2,
+						3
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						4.5,
+						4.0
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						16.0,
+						9.0
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "necklace"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 800
+			},
+			{
+				"type": "hide_undetected"
+			}
+		]
+	}
+}

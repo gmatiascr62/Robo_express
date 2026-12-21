@@ -13,6 +13,7 @@ signal resume_requested
 signal restart_requested
 signal menu_requested
 signal continue_requested
+signal shop_requested
 
 var player: Player
 ## Tests disable this to drive the player directly.
@@ -420,8 +421,12 @@ func show_results(outcome: Dictionary, report: Dictionary, status: Array, has_ne
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 20)
 	box.add_child(row)
-	row.add_child(UiTheme.button("REPETIR", func() -> void: restart_requested.emit(), 220))
-	row.add_child(UiTheme.button("CONTINUAR" if has_next else "MENÚ", func() -> void: continue_requested.emit(), 220))
+	row.add_child(UiTheme.button("REPETIR", func() -> void: restart_requested.emit(), 190))
+	row.add_child(UiTheme.button("TIENDA", func() -> void: shop_requested.emit(), 190))
+	var cont := UiTheme.button("SIGUIENTE" if has_next else "MENÚ", func() -> void: continue_requested.emit(), 190)
+	if has_next:
+		cont.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GREEN.lightened(0.2)))
+	row.add_child(cont)
 
 
 ## Small control that draws an item icon inside the backpack list.

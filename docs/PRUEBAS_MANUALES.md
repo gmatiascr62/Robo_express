@@ -1,4 +1,4 @@
-# Pruebas manuales — Fases 1 y 2
+# Pruebas manuales — Fases 1 a 3
 
 Marcar cada punto en PC y en un dispositivo Android antes de cerrar la fase.
 
@@ -61,3 +61,30 @@ Marcar cada punto en PC y en un dispositivo Android antes de cerrar la fase.
 - [ ] Corte de luz: la casa se oscurece, las cámaras se apagan y los dueños ven menos.
 - [ ] Teléfono / timbre / despertador distraen al dueño ("...").
 - [ ] Nunca hay más de 2 eventos ni uno en los primeros 10 s.
+
+## Fase 3
+
+### Menú y barrios
+- [ ] El menú muestra dinero, estrellas y la próxima misión; JUGAR la abre.
+- [ ] BARRIOS: Tranquilo abierto; Residencial y Exclusivo muestran cuántas estrellas faltan.
+- [ ] Las misiones bloqueadas no se pueden abrir; la ficha muestra descripción, tiempo y objetivos.
+- [ ] El botón atrás de Android vuelve al menú (o cierra la ficha).
+
+### Tienda
+- [ ] Comprar descuenta el precio y sube el nivel; sin plata el botón está apagado.
+- [ ] Mochila 15/20/25/30 espacios se ve en el HUD de la misión (0/15…).
+- [ ] Zapatillas: se nota más rápido; Guantes: el anillo de robo se llena más rápido.
+- [ ] Al nivel 4 dice MÁXIMO.
+
+### Ajustes
+- [ ] Mover el volumen de música cambia la música en la próxima misión; en 0 % no suena.
+- [ ] El volumen de efectos suena una muestra al soltar.
+- [ ] Cerrar y abrir la app conserva los volúmenes.
+- [ ] BORRAR PROGRESO pide confirmación y deja dinero, estrellas y mejoras en cero.
+
+### Misiones 2–5
+- [ ] M2: Marta va al dormitorio; escondiéndose sin que te vea se cumple el secundario.
+- [ ] M3: pasar junto a Firulais caminando en silencio no lo despierta; caminando normal sí.
+- [ ] M4: esperar a que la cámara gire para robar la consola sin alarma.
+- [ ] M5: Tornado persigue en la sala de trofeos; el ropero de la sala sirve para esperar.
+- [ ] Resultados: SIGUIENTE abre la misión siguiente; TIENDA abre la tienda.

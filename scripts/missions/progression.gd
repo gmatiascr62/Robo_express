@@ -9,6 +9,39 @@ static func upgrade_value(balance: Dictionary, kind: String, level: int) -> floa
 	return float(levels[clampi(level, 0, levels.size() - 1)])
 
 
+## Number of purchasable levels for an upgrade (level 0 is the free starting one).
+static func upgrade_max_level(balance: Dictionary, kind: String) -> int:
+	return (balance.get("upgrades", {}).get(kind, {}).get("prices", []) as Array).size()
+
+
+## Price to go from `level` to `level + 1`, or -1 when already at the top.
+static func upgrade_price(balance: Dictionary, kind: String, level: int) -> int:
+	var prices: Array = balance.get("upgrades", {}).get(kind, {}).get("prices", [])
+	if level < 0 or level >= prices.size():
+		return -1
+	return int(prices[level])
+
+
+## Buys the next level of an upgrade if affordable. Mutates `save` only on success.
+## Returns {ok, reason ("", "unknown", "max", "money"), price, level}.
+static func buy_upgrade(save: Dictionary, balance: Dictionary, kind: String) -> Dictionary:
+	if not balance.get("upgrades", {}).has(kind):
+		return {"ok": false, "reason": "unknown", "price": -1, "level": 0}
+	var level := int(save["upgrades"].get(kind, 0))
+	var price := upgrade_price(balance, kind, level)
+	if price < 0:
+		return {"ok": false, "reason": "max", "price": -1, "level": level}
+	if int(save["money"]) < price:
+		return {"ok": false, "reason": "money", "price": price, "level": level}
+	save["money"] = int(save["money"]) - price
+	save["upgrades"][kind] = level + 1
+	return {"ok": true, "reason": "", "price": price, "level": level + 1}
+
+
+static func is_neighborhood_unlocked(save: Dictionary, neighborhood: Dictionary) -> bool:
+	return total_stars(save) >= int(neighborhood.get("unlock_stars", 0))
+
+
 static func get_stars(save: Dictionary, mission_id: String) -> Array:
 	return (save["mission_stars"].get(mission_id, [false, false, false]) as Array).duplicate()
 

@@ -16,6 +16,10 @@ func _ready() -> void:
 	SaveManager.save_path = "user://shots_save.json"
 	SaveManager.delete_all()
 	GameState.data = SaveSchema.default_data()
+	if OS.get_environment("SHOT_ONLY") == "phase3":
+		await _phase3_shots()
+		get_tree().quit()
+		return
 
 	var menu: Control = load("res://scenes/ui/main_menu.tscn").instantiate()
 	add_child(menu)
@@ -76,6 +80,7 @@ func _ready() -> void:
 	m.queue_free()
 	await get_tree().process_frame
 	await _phase2_shots()
+	await _phase3_shots()
 	get_tree().quit()
 
 
@@ -127,6 +132,43 @@ func _phase2_shots() -> void:
 	await _shot("14_power_cut")
 	get_tree().paused = false
 	m.queue_free()
+
+
+func _phase3_shots() -> void:
+	GameState.data = SaveSchema.default_data()
+	GameState.data["money"] = 2350
+	GameState.data["mission_stars"]["m01"] = [true, true, false]
+	GameState.data["mission_stars"]["m02"] = [true, false, false]
+	GameState.data["unlocked_missions"] = ["m01", "m02", "m03"]
+	GameState.data["upgrades"]["backpack"] = 1
+	for pair: Array in [["15_menu_progress", "res://scenes/ui/main_menu.tscn"],
+			["16_neighborhoods", "res://scenes/ui/neighborhoods.tscn"],
+			["18_shop", "res://scenes/ui/shop.tscn"],
+			["19_settings", "res://scenes/ui/settings.tscn"]]:
+		var screen: Control = load(pair[1]).instantiate()
+		add_child(screen)
+		await _wait(0.3)
+		await _shot(pair[0])
+		if pair[0] == "16_neighborhoods":
+			screen.open_briefing("m03")
+			await _wait(0.2)
+			await _shot("17_briefing")
+		screen.queue_free()
+		await get_tree().process_frame
+	var n := 20
+	for id: String in ["m02", "m03", "m04", "m05"]:
+		var m: MissionController = MISSION_SCENE.instantiate()
+		m.mission_id = id
+		m.seed_value = 5
+		add_child(m)
+		while m.phase != MissionController.Phase.PLAYING:
+			await get_tree().process_frame
+		await _wait(0.8)
+		await _shot("%d_%s_start" % [n, id])
+		n += 1
+		get_tree().paused = false
+		m.queue_free()
+		await get_tree().process_frame
 
 
 func _wait(seconds: float) -> void:

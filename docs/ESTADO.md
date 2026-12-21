@@ -66,14 +66,58 @@
 - A la **misión 1** se le agregaron puertas y dos escondites (cama y ropero), sin perros ni cámaras para que siga siendo introductoria.
 - La **casa de pruebas** solo aparece en el menú en builds de depuración y su resultado se aplica sobre una copia del guardado.
 
+## Fase 3 — Progresión: ✅ implementada
+
+| Requisito | Estado |
+|---|---|
+| Menú principal: JUGAR, BARRIOS, TIENDA, AJUSTES, dinero, estrellas y próxima misión | ✅ |
+| Barrios con desbloqueo por estrellas (Tranquilo 0, Residencial 18, Exclusivo 50) | ✅ Residencial y Exclusivo todavía sin misiones (Fase 5) |
+| Ficha de misión (descripción, tiempo, objetivos y estrellas ganadas) | ✅ |
+| Estrellas y premios únicos por estrella nueva | ✅ (ya estaba la lógica; ahora se ve en barrios y resultados) |
+| Tienda: Mochila, Zapatillas y Guantes con los precios del documento, niveles totales | ✅ |
+| Ajustes: volumen de música y de efectos (se guardan), borrar progreso con confirmación | ✅ |
+| Resultados: REPETIR, TIENDA y SIGUIENTE/MENÚ | ✅ |
+| Misiones 1 a 5 del Barrio Tranquilo | ✅ |
+
+### Misiones
+
+| # | Título | Tiempo | Principal | Secundarios | Introduce |
+|---|---|---|---|---|---|
+| 1 | La siesta de Don Roberto | 60 s | Reloj de oro | $500 · que no te descubran | Movimiento, robo, escape |
+| 2 | La casa de Marta | 90 s | Collar | $800 · usar un escondite sin ser visto | Escondites |
+| 3 | Cuidado con Firulais | 90 s | Notebook | $1.000 · que el perro no ladre | Perro dormilón |
+| 4 | Sonríe a la cámara | 120 s | Consola | $1.200 · no activar la alarma | Cámaras y alarma |
+| 5 | El gran golpe | 150 s | Joya especial | $2.000 · que el perro no te alcance | Casa grande, perro perseguidor, 1 evento aleatorio |
+
+Cada misión muestra consejos propios hasta que se cumple su objetivo principal por primera vez.
+
+### Verificado (Fase 3)
+
+- 1371 comprobaciones automáticas pasan. Nuevas: compra de mejoras (precios, tope, sin plata), desbloqueo de barrios, orden y desbloqueo de misiones, mejoras aplicadas dentro de la misión, compra desde la pantalla de tienda, volúmenes guardados, pantalla de barrios.
+- Misiones 2–5 en la escena real: todos los objetos, puntos de rutina y de perros son alcanzables; el inicio no está pegado a la salida; un bot (con amenazas congeladas) roba el objetivo y escapa usando menos de la mitad del tiempo; el botín secundario entra en la mochila inicial y el objetivo principal solo no alcanza.
+- Sonda de dificultad (`tests/tools/campaign_bot.tscn`): un bot que va directo al objetivo sin esquivar nada. Caminando en silencio completa las misiones 1–5; caminando normal lo atrapan en la 3 (despierta a Firulais) y a veces en la 4 y 5. Las segundas y terceras estrellas exigen usar la mecánica de cada misión.
+- Capturas revisadas: menú con progreso, barrios, ficha de misión, tienda, ajustes e inicio de las misiones 2–5.
+
+### No verificado (Fase 3)
+
+- Balance real jugando: precios, botín por misión y dificultad de cada casa son iniciales.
+- Sliders de volumen y desplazamiento en pantallas chicas de celular.
+
+## Decisiones de diseño (Fase 3)
+
+- **Misión 5, segundo secundario:** el documento dice "completar la misión sin ser capturado", pero para escapar ya hay que no ser capturado (sería redundante). Se reemplazó por **"que el perro no te alcance"** (que el perro perseguidor no te inmovilice), que mide lo mismo que la misión introduce.
+- Dos dueños nuevos: **Doña Rosa** (misión 3, lenta y algo sorda) y **Señora Elena** (misión 5, revisa escondites).
+- **Borrar progreso** conserva los volúmenes de audio.
+- JUGAR del menú principal entra directo a la próxima misión; la ficha con objetivos está en BARRIOS.
+- Al cambiar de misión el mapa de navegación del mundo se reutiliza: ahora la misión espera a que la casa nueva esté sincronizada (antes podía arrancar con la casa anterior; lo detectaron las pruebas nuevas).
+
 ## Pendiente
 
-- **Fase 3:** menú completo, barrios, tienda y mejoras (la lógica de niveles ya existe en `Progression`), misiones 2–5.
 - **Fase 4:** `AdManager` desacoplado, AdMob (solo anuncios de prueba), UMP, límites de intersticiales (el guardado ya reserva los campos).
-- **Fase 5:** 50 misiones, arte y audio finales, exportación Android/AAB, firma, CI de compilación, documentación para Google Play.
+- **Fase 5:** misiones 6–50 (Barrio Tranquilo 6–10, Residencial y Exclusivo), arte y audio finales, exportación Android/AAB, firma, CI de compilación, documentación para Google Play.
 
 ## Limitaciones conocidas
 
 - Arte y sonido provisorios generados por código.
-- Una sola misión de campaña jugable (más la casa de pruebas en depuración); "CONTINUAR" vuelve al menú.
+- Cinco misiones de campaña (más la casa de pruebas en depuración); "CONTINUAR" vuelve al menú.
 - El zoom de la cámara es fijo por casa (todavía no se adapta por habitación).

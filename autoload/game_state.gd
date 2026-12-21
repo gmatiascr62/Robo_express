@@ -75,6 +75,46 @@ func sfx_volume() -> float:
 	return float(data["settings"]["sfx_volume"])
 
 
+func music_volume() -> float:
+	return float(data["settings"]["music_volume"])
+
+
+## Changes a volume ("music" or "sfx", 0..1) and applies it right away.
+## Pass persist=false while a slider is being dragged and save at the end.
+func set_volume(kind: String, value: float, persist: bool = true) -> void:
+	data["settings"][kind + "_volume"] = clampf(value, 0.0, 1.0)
+	if kind == "music":
+		Music.apply_volume()
+	else:
+		Sfx.apply_volume()
+	if persist:
+		save()
+
+
+func upgrade_price(kind: String) -> int:
+	return Progression.upgrade_price(GameData.balance, kind, upgrade_level(kind))
+
+
+func upgrade_max_level(kind: String) -> int:
+	return Progression.upgrade_max_level(GameData.balance, kind)
+
+
+func buy_upgrade(kind: String) -> Dictionary:
+	var result := Progression.buy_upgrade(data, GameData.balance, kind)
+	if result["ok"]:
+		save()
+	return result
+
+
+func is_neighborhood_unlocked(id: String) -> bool:
+	return Progression.is_neighborhood_unlocked(data, GameData.get_neighborhood(id))
+
+
+func missions_in(neighborhood_id: String) -> Array:
+	return GameData.missions.filter(func(m: Dictionary) -> bool:
+		return m.get("neighborhood", "") == neighborhood_id)
+
+
 func apply_mission_result(mission: Dictionary, outcome: Dictionary) -> Dictionary:
 	var hood := GameData.get_neighborhood(mission.get("neighborhood", ""))
 	if String(mission["id"]).begins_with("dev_"):

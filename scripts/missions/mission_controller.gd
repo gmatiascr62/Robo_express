@@ -11,6 +11,7 @@ enum Phase { LOADING, PLAYING, INVENTORY, PAUSED, FINISHED }
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const STEALABLE_SCENE := preload("res://scenes/objects/stealable.tscn")
 const MENU_SCENE := "res://scenes/ui/main_menu.tscn"
+const SHOP_SCENE := "res://scenes/ui/shop.tscn"
 
 ## Set before adding to the tree to force a mission/seed (tests).
 var mission_id := ""
@@ -57,6 +58,10 @@ func _ready() -> void:
 	time_left = float(mission.get("time_limit", 60))
 	tracker = ObjectiveTracker.new(mission.get("objectives", {}))
 
+	# The navigation map belongs to the viewport's World2D and outlives this scene,
+	# so remember its iteration to know when *this* house has been synced.
+	var world_map := get_world_2d().navigation_map
+	var map_iteration := NavigationServer2D.map_get_iteration_id(world_map)
 	house = HouseBuilder.build(mission, self)
 	HouseBuilder.bake_navigation(house["region"], house["bounds"])
 
@@ -102,7 +107,8 @@ func _ready() -> void:
 	set_physics_process(false)
 	var map := (house["region"] as NavigationRegion2D).get_navigation_map()
 	var guard := 0
-	while NavigationServer2D.map_get_iteration_id(map) == 0 and guard < 120:
+	var exit_point: Vector2 = (house["exit_rect"] as Rect2).get_center()
+	while guard < 120 and not _navigation_ready(map, map_iteration, exit_point):
 		await get_tree().physics_frame
 		guard += 1
 	await get_tree().physics_frame
@@ -110,6 +116,16 @@ func _ready() -> void:
 	set_physics_process(true)
 	phase = Phase.PLAYING
 	Music.set_state("stealth")
+
+
+## True once the map holds this house: synced after it was built and able to
+## route from the start to the exit.
+func _navigation_ready(map: RID, old_iteration: int, exit_point: Vector2) -> bool:
+	var it := NavigationServer2D.map_get_iteration_id(map)
+	if it == 0 or it == old_iteration:
+		return false
+	var path := NavigationServer2D.map_get_path(map, _start_position, exit_point, true)
+	return path.size() > 0 and path[-1].distance_to(exit_point) < 64.0
 
 
 # --- Spawning ----------------------------------------------------------------
@@ -150,6 +166,7 @@ func _spawn_player() -> void:
 		Sfx.play("full")
 		hud.show_toast(msg, UiTheme.RED))
 	player.pinned.connect(func() -> void:
+		tracker.pinned = true
 		hud.show_toast("¡El perro te agarró!", UiTheme.RED))
 
 	var cam := Camera2D.new()
@@ -178,6 +195,7 @@ func _connect_hud() -> void:
 	hud.restart_requested.connect(restart)
 	hud.menu_requested.connect(go_to_menu)
 	hud.continue_requested.connect(_continue)
+	hud.shop_requested.connect(func() -> void: go_to(SHOP_SCENE))
 
 
 # --- Loop --------------------------------------------------------------------
@@ -375,7 +393,8 @@ func _show_hint(index: int) -> void:
 	if index < _hint_index:
 		return
 	_hint_index = index
-	if GameState.data["tutorial"]["completed"] or index >= hints.size():
+	# Hints teach each mission's new mechanic until its main objective is done once.
+	if GameState.mission_stars(mission_id)[0] or index >= hints.size():
 		hud.show_hint("")
 		return
 	hud.show_hint(hints[index])
@@ -418,7 +437,8 @@ func finish(reason: String) -> void:
 	var status := tracker.status(inv)
 	await get_tree().create_timer(0.9).timeout
 	get_tree().paused = true
-	hud.show_results(last_outcome, last_report, status, GameData.next_mission_id(mission_id) != "" and GameState.is_mission_playable(GameData.next_mission_id(mission_id)))
+	var next := GameData.next_mission_id(mission_id)
+	hud.show_results(last_outcome, last_report, status, next != "" and GameState.is_mission_playable(next))
 
 
 func restart() -> void:
@@ -428,14 +448,18 @@ func restart() -> void:
 
 
 func go_to_menu() -> void:
+	go_to(MENU_SCENE)
+
+
+func go_to(scene: String) -> void:
 	Music.stop(0.3)
 	get_tree().paused = false
-	get_tree().change_scene_to_file(MENU_SCENE)
+	get_tree().change_scene_to_file(scene)
 
 
 func _continue() -> void:
 	var next := GameData.next_mission_id(mission_id)
-	if last_outcome.get("main_done", false) and next != "" and GameState.is_mission_playable(next):
+	if next != "" and GameState.is_mission_playable(next):
 		GameState.current_mission_id = next
 		restart()
 	else:

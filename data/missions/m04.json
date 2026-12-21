@@ -1,0 +1,425 @@
+{
+	"id": "m04",
+	"neighborhood": "tranquilo",
+	"number": 4,
+	"title": "Sonríe a la cámara",
+	"description": "Carlos cuida su consola nueva con cámaras de seguridad. Si una cámara te detecta del todo, suena la alarma y Carlos viene corriendo.",
+	"time_limit": 120,
+	"hints": [
+		"Las cámaras se ponen amarillas mientras te detectan: salí del cono antes de que se pongan rojas.",
+		"Si suena la alarma, Carlos va a ver qué pasó. Escondete o alejate.",
+		"¡Tenés la consola! Volvé a la puerta y tocá ESCAPAR."
+	],
+	"layout": [
+		"##############################",
+		"#~~~~~~~~#..........#,,,,,,,,#",
+		"#~~~~~~~~#..........#,,,,,,,,#",
+		"#~~~~~~~~............,,,,,,,,#",
+		"#~~~~~~~~............,,,,,,,,#",
+		"#~~~~~~~~#..........#,,,,,,,,#",
+		"#~~~~~~~~#..........#,,,,,,,,#",
+		"####..#######....#######..####",
+		"#............................#",
+		"#............................#",
+		"####..########..########..####",
+		"#............#..#~~~~~~~~~~~~#",
+		"#............#..#~~~~~~~~~~~~#",
+		"#............#..#~~~~~~~~~~~~#",
+		"##############EE##############",
+		"##############################"
+	],
+	"player_start": [
+		15.0,
+		11.5
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				7,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				5,
+				2,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				12,
+				1,
+				4,
+				1
+			]
+		},
+		{
+			"type": "coffee_table",
+			"rect": [
+				13,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				17,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				10,
+				6,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				22,
+				1,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				28,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				24,
+				4,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				11,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				11,
+				11,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				8,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				18,
+				11,
+				3,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				26,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				17,
+				13,
+				2,
+				1
+			],
+			"hide": true
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				9,
+				3,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				20,
+				3,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				4,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				24,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				24,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "console",
+			"spots": [
+				[
+					25.5,
+					12.6
+				],
+				[
+					21.5,
+					12.8
+				]
+			]
+		},
+		{
+			"id": "tv",
+			"spots": [
+				[
+					17.5,
+					2.3
+				]
+			]
+		},
+		{
+			"id": "notebook",
+			"spots": [
+				[
+					2.0,
+					4.5
+				],
+				[
+					5.0,
+					5.5
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					26.5,
+					4.6
+				]
+			]
+		},
+		{
+			"id": "watch",
+			"spots": [
+				[
+					2.0,
+					12.4
+				],
+				[
+					9.0,
+					12.0
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "carlos",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						14.0,
+						2.4
+					],
+					"facing": "down",
+					"duration": [
+						8,
+						12
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						6.0,
+						12.0
+					],
+					"facing": "left",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						25.0,
+						3.0
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						20.0,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				10.4,
+				1.4
+			],
+			"facing": 45,
+			"sweep": 80,
+			"speed": 30,
+			"range": 360,
+			"fov": 55
+		},
+		{
+			"at": [
+				1.5,
+				8.0
+			],
+			"facing": 0,
+			"sweep": 50,
+			"speed": 25,
+			"range": 420,
+			"fov": 45
+		},
+		{
+			"at": [
+				28.5,
+				11.3
+			],
+			"facing": 180,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			3.0,
+			8.0
+		],
+		[
+			27.0,
+			8.0
+		]
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "console"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 1200
+			},
+			{
+				"type": "no_alarm"
+			}
+		]
+	}
+}

@@ -3,7 +3,7 @@
 Juego 2D top-down de sigilo y humor para Android, hecho en **Godot 4.4** con GDScript.
 Controlás a un ladrón de dibujos animados que entra en casas, roba objetos, evita a los dueños y escapa antes de que se acabe el tiempo.
 
-> Estado: **Fase 2 (escondites, puertas, perros, cámaras, alarmas, música dinámica y eventos)**. Ver [`docs/ESTADO.md`](docs/ESTADO.md).
+> Estado: **Fase 3 (barrios, estrellas, tienda, mejoras y misiones 1–5)**. Ver [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ## Abrir el proyecto
 
@@ -25,6 +25,10 @@ La primera vez Godot importa el proyecto y crea la carpeta `.godot/` (está en `
 | Pausa | Botón **II** | Esc o P |
 
 En PC el mouse simula el toque, así que también podés probar el joystick y los botones táctiles.
+
+## APK de prueba
+
+Cada push compila un APK de depuración en GitHub Actions (workflow **Android APK**). Se descarga desde la pestaña **Actions** → la ejecución más reciente → **Artifacts** → `robo_express-apk`. Está firmado con una clave de depuración generada en cada compilación: para actualizarlo hay que desinstalar la versión anterior. No sirve para Google Play.
 
 ## Pruebas automáticas
 
@@ -48,6 +52,12 @@ Prueba de resistencia (un bot juega varias partidas con distintas semillas y rep
 
 ```bash
 godot --headless --path . --fixed-fps 60 res://tests/tools/soak.tscn
+```
+
+Sonda de dificultad (un bot va directo al objetivo en cada misión y cuenta cómo terminó):
+
+```bash
+godot --headless --path . --fixed-fps 60 res://tests/tools/campaign_bot.tscn
 ```
 
 La música (`assets/audio/music_*.ogg`) se genera con `python3 tools/generate_music.py` (necesita numpy y ffmpeg con libvorbis).

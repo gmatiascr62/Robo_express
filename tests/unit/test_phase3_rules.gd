@@ -1,0 +1,92 @@
+extends RefCounted
+## Phase 3: shop, upgrades, neighborhoods and the mission ladder.
+
+var r
+
+
+func test_buy_upgrade_charges_and_levels_up() -> void:
+	var save := SaveSchema.default_data()
+	var bal := GameData.balance
+	save["money"] = 450
+	var res := Progression.buy_upgrade(save, bal, "backpack")
+	r.check(not res["ok"], "cannot buy without enough money")
+	r.eq(res["reason"], "money", "reason: money")
+	r.eq(save["money"], 450, "money untouched on failure")
+	r.eq(save["upgrades"]["backpack"], 0, "level untouched on failure")
+	save["money"] = 2000
+	res = Progression.buy_upgrade(save, bal, "backpack")
+	r.check(res["ok"], "buy backpack level 1")
+	r.eq(save["money"], 1500, "charged $500")
+	r.eq(Progression.upgrade_value(bal, "backpack", save["upgrades"]["backpack"]), 15.0, "15 slots")
+	res = Progression.buy_upgrade(save, bal, "backpack")
+	r.eq(save["money"], 300, "charged $1.200 for level 2")
+	r.eq(Progression.upgrade_value(bal, "backpack", save["upgrades"]["backpack"]), 20.0, "20 slots")
+
+
+func test_upgrade_prices_match_spec_and_cap() -> void:
+	var bal := GameData.balance
+	var spec := {
+		"backpack": [500, 1200, 2500, 4500],
+		"shoes": [600, 1400, 2800, 5000],
+		"gloves": [400, 1000, 2200, 4000],
+	}
+	for kind: String in spec:
+		r.eq(Progression.upgrade_max_level(bal, kind), 4, "%s has four levels" % kind)
+		for lvl in 4:
+			r.eq(Progression.upgrade_price(bal, kind, lvl), spec[kind][lvl], "%s price level %d" % [kind, lvl + 1])
+		r.eq(Progression.upgrade_price(bal, kind, 4), -1, "%s no price past max" % kind)
+	var save := SaveSchema.default_data()
+	save["money"] = 999999
+	for i in 4:
+		Progression.buy_upgrade(save, bal, "gloves")
+	var res := Progression.buy_upgrade(save, bal, "gloves")
+	r.check(not res["ok"], "cannot buy past level 4")
+	r.eq(res["reason"], "max", "reason: max")
+	r.eq(save["money"], 999999 - 7600, "only four purchases charged")
+	r.eq(Progression.upgrade_value(bal, "gloves", 4), 0.5, "gloves +50% at max (total, not stacked)")
+	r.check(not Progression.buy_upgrade(save, bal, "jetpack")["ok"], "unknown upgrade rejected")
+
+
+func test_neighborhood_unlock_by_stars() -> void:
+	var save := SaveSchema.default_data()
+	var res := GameData.get_neighborhood("residencial")
+	r.check(Progression.is_neighborhood_unlocked(save, GameData.get_neighborhood("tranquilo")), "tranquilo open from start")
+	r.check(not Progression.is_neighborhood_unlocked(save, res), "residencial locked at 0 stars")
+	for i in 6:
+		save["mission_stars"]["x%d" % i] = [true, true, true]
+	r.eq(Progression.total_stars(save), 18, "18 stars")
+	r.check(Progression.is_neighborhood_unlocked(save, res), "residencial opens at 18 stars")
+	r.check(not Progression.is_neighborhood_unlocked(save, GameData.get_neighborhood("exclusivo")), "exclusivo still locked")
+
+
+func test_mission_ladder() -> void:
+	var saved := GameState.data
+	GameState.data = SaveSchema.default_data()
+	var ids := GameData.missions.map(func(m: Dictionary) -> String: return m["id"])
+	r.eq(ids, ["m01", "m02", "m03", "m04", "m05"], "missions 1-5 in order")
+	r.check(GameState.is_mission_playable("m01"), "m01 playable at start")
+	r.check(not GameState.is_mission_playable("m02"), "m02 locked at start")
+	r.eq(GameState.next_mission_id(), "m01", "next is m01")
+	# Escaping without the main objective does not unlock the next one.
+	var m1 := GameData.get_mission("m01")
+	var hood := GameData.get_neighborhood("tranquilo")
+	Progression.apply_result(GameState.data, m1, hood, {"run_id": "a", "escaped": true, "main_done": false, "secondary": [true, true], "loot_value": 100}, "m02")
+	r.check(not GameState.is_mission_playable("m02"), "m02 still locked without main objective")
+	Progression.apply_result(GameState.data, m1, hood, {"run_id": "b", "escaped": true, "main_done": true, "secondary": [false, false], "loot_value": 100}, "m02")
+	r.check(GameState.is_mission_playable("m02"), "m02 unlocked after main objective")
+	r.eq(GameState.next_mission_id(), "m02", "next is m02")
+	var numbers := []
+	for m: Dictionary in GameData.missions:
+		numbers.append(int(m["number"]))
+		r.eq(m["neighborhood"], "tranquilo", "%s in Barrio Tranquilo" % m["id"])
+	r.eq(numbers, [1, 2, 3, 4, 5], "mission numbers")
+	GameState.data = saved
+
+
+func test_not_pinned_objective() -> void:
+	var t := ObjectiveTracker.new({"main": {}, "secondary": [{"type": "not_pinned"}, {"type": "loot_value", "value": 10}]})
+	var inv := Inventory.new(10)
+	r.check(t.secondary_results(inv)[0], "not pinned yet")
+	t.pinned = true
+	r.check(not t.secondary_results(inv)[0], "pinned fails it")
+	r.check(t.is_failed(t.secondary[0]), "reported as failed")

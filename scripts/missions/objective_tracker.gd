@@ -2,7 +2,7 @@ class_name ObjectiveTracker
 extends RefCounted
 ## Evaluates a mission's main and secondary objectives.
 ## Supported types: steal_item, loot_value, not_discovered, not_caught.
-## Phase 2 adds: no_alarm, hide_undetected, dog_silent (flags already tracked).
+## Phase 2 adds: no_alarm, hide_undetected, dog_silent; Phase 3: not_pinned.
 
 var main: Dictionary
 var secondary: Array
@@ -12,6 +12,7 @@ var caught := false
 var alarm_triggered := false
 var dog_barked := false
 var hid_undetected := false
+var pinned := false
 
 
 func _init(objectives: Dictionary) -> void:
@@ -35,6 +36,8 @@ func describe(obj: Dictionary) -> String:
 			return "Usar un escondite sin ser visto"
 		"dog_silent":
 			return "Que el perro no ladre"
+		"not_pinned":
+			return "Que el perro no te alcance"
 	return str(obj)
 
 
@@ -54,6 +57,8 @@ func is_done(obj: Dictionary, inventory: Inventory) -> bool:
 			return hid_undetected
 		"dog_silent":
 			return not dog_barked
+		"not_pinned":
+			return not pinned
 	return false
 
 
@@ -68,6 +73,8 @@ func is_failed(obj: Dictionary) -> bool:
 			return alarm_triggered
 		"dog_silent":
 			return dog_barked
+		"not_pinned":
+			return pinned
 	return false
 
 

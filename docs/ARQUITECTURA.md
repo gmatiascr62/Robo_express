@@ -62,6 +62,16 @@ RUTINA ──(lo ve: sospecha ≥ 0.25 / oye ruido)──► SOSPECHA ──► 
 
 Estados nuevos del dueño: INSPECCIÓN (revisa un escondite) y DISTRACCIÓN (atiende un evento, muestra "...").
 
+## Progresión y pantallas (Fase 3)
+
+- `Progression` (puro, probado unitariamente): estrellas, premios únicos, desbloqueo de la misión siguiente, compra de mejoras (`buy_upgrade`, `upgrade_price`) y desbloqueo de barrios por estrellas.
+- `GameState` envuelve el guardado: `buy_upgrade`, `set_volume`, `is_neighborhood_unlocked`, `missions_in`.
+- Pantallas en `scenes/ui/` con base común `ScreenBase` (`scripts/ui/screen_base.gd`: fondo, VOLVER, dinero y estrellas, avisos, botón atrás de Android):
+  - `neighborhoods.tscn` — pestañas de barrios, tarjetas de misión y ficha con objetivos.
+  - `shop.tscn` — tres mejoras con nivel, efecto actual/siguiente y precio.
+  - `settings.tscn` — volúmenes (se aplican al mover y se guardan al soltar) y borrar progreso.
+- Las misiones se ordenan en `data/missions/index.json`; cada una indica su barrio y número.
+
 ## Arte y sonido provisorios
 
 Todo se dibuja por código (`_draw`) y los sonidos se sintetizan al iniciar: no hay recursos de terceros. Reemplazarlos en la Fase 5 no cambia la lógica (ver `assets/README.md`).

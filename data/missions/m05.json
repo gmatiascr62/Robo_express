@@ -1,0 +1,533 @@
+{
+	"id": "m05",
+	"neighborhood": "tranquilo",
+	"number": 5,
+	"title": "El gran golpe",
+	"description": "La señora Elena guarda una joya especial en su sala de trofeos, custodiada por Tornado, un perro que persigue a los intrusos. Casa grande y cualquier cosa puede pasar.",
+	"time_limit": 150,
+	"hints": [
+		"Tornado patrulla la sala de trofeos: si te ve, te persigue y te frena.",
+		"Usá el ropero de la sala para esconderte y esperá a que Tornado se aleje.",
+		"¡Tenés la joya! Ahora salí sin que te alcancen."
+	],
+	"layout": [
+		"##################################",
+		"#~~~~~~~~~#............#,,,,,,,,,#",
+		"#~~~~~~~~~#............#,,,,,,,,,#",
+		"#~~~~~~~~~..............,,,,,,,,,#",
+		"#~~~~~~~~~..............,,,,,,,,,#",
+		"#~~~~~~~~~#............#,,,,,,,,,#",
+		"#~~~~~~~~~#............#,,,,,,,,,#",
+		"####..#########....#########..####",
+		"#................................#",
+		"#................................#",
+		"####..##########..##########..####",
+		"#........#;;;;;#..#~~~~~~~~~~~~~~#",
+		"#........#;;;;;#..#~~~~~~~~~~~~~~#",
+		"#.........;;;;;#..#~~~~~~~~~~~~~~#",
+		"#........#;;;;;#..#~~~~~~~~~~~~~~#",
+		"#........#;;;;;#..#~~~~~~~~~~~~~~#",
+		"################EE################",
+		"##################################"
+	],
+	"player_start": [
+		17.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				7,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				1,
+				6,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				9,
+				6,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				14,
+				1,
+				4,
+				1
+			]
+		},
+		{
+			"type": "coffee_table",
+			"rect": [
+				15,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				20,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				25,
+				1,
+				7,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				32,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				27,
+				4,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				11,
+				3,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				6,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				8,
+				11,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				1,
+				14,
+				1,
+				2
+			],
+			"hide": true
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				10,
+				11,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				13,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				21,
+				11,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				26,
+				11,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				24,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				19,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				31,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				32,
+				11,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				10,
+				3,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				23,
+				3,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				4,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				9,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "special_jewel",
+			"spots": [
+				[
+					30.5,
+					12.4
+				],
+				[
+					25.5,
+					14.4
+				]
+			]
+		},
+		{
+			"id": "jewelry_box",
+			"spots": [
+				[
+					7.5,
+					2.3
+				],
+				[
+					5.0,
+					5.5
+				]
+			]
+		},
+		{
+			"id": "notebook",
+			"spots": [
+				[
+					2.5,
+					12.4
+				],
+				[
+					7.0,
+					14.4
+				]
+			]
+		},
+		{
+			"id": "tv",
+			"spots": [
+				[
+					21.0,
+					2.3
+				]
+			]
+		},
+		{
+			"id": "console",
+			"spots": [
+				[
+					12.5,
+					4.5
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					26.5,
+					5.4
+				]
+			]
+		},
+		{
+			"id": "watch",
+			"spots": [
+				[
+					12.0,
+					12.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "elena",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						5.0,
+						4.5
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						16.0,
+						2.4
+					],
+					"facing": "down",
+					"duration": [
+						10,
+						14
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						29.0,
+						3.0
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						5.0,
+						13.0
+					],
+					"facing": "left",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						24.0,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "perseguidor",
+			"name": "Tornado",
+			"routine": [
+				{
+					"at": [
+						20.5,
+						13.0
+					],
+					"facing": "right",
+					"duration": [
+						2,
+						4
+					]
+				},
+				{
+					"at": [
+						30.0,
+						14.0
+					],
+					"facing": "left",
+					"duration": [
+						2,
+						4
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			1,
+			1
+		],
+		"pool": [
+			"phone",
+			"power_cut",
+			"visitor",
+			"alarm_clock",
+			"owner_relocate"
+		],
+		"points": {
+			"phone": [
+				18.5,
+				5.5
+			],
+			"visitor": [
+				17.0,
+				8.6
+			],
+			"alarm_clock": [
+				4.5,
+				2.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "special_jewel"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 2000
+			},
+			{
+				"type": "not_pinned"
+			}
+		]
+	}
+}

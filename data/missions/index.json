@@ -1,6 +1,10 @@
 {
 	"_doc": "Orden de misiones. Cada archivo define una misión completa.",
 	"missions": [
-		"res://data/missions/m01.json"
+		"res://data/missions/m01.json",
+		"res://data/missions/m02.json",
+		"res://data/missions/m03.json",
+		"res://data/missions/m04.json",
+		"res://data/missions/m05.json"
 	]
 }
