@@ -119,3 +119,15 @@ Para ver el registro: `adb logcat -s godot | grep AdManager`.
 ### APK simulado (`robo_express-apk`)
 - [ ] El anuncio simulado dice "ANUNCIO DE PRUEBA (SIMULADO)" y paga al terminar la cuenta.
 
+## Fase 5 — Misiones 6 a 10
+
+- [ ] BARRIOS muestra 10 misiones en el Barrio Tranquilo y se desbloquean en orden.
+- [ ] M6: Pocho ladra si te ve y Nico viene; caminando cerca de Nico no te oye.
+- [ ] M7: con Lucía en el sillón no se puede robar la tele sin que te vea; esperar a que vaya a la cocina.
+- [ ] M8: robar el diamante sin alarma esperando que la cámara gire; Manchita no se despierta caminando despacio.
+- [ ] M9: Beatriz revisa los escondites; hay 2 eventos (teléfono, timbre, etc.).
+- [ ] M10: Rocky persigue en la sala de trofeos; Don Ramiro va a mirar su trofeo después de la tele.
+- [ ] Después de la misión 10, CONTINUAR vuelve al menú.
+- [ ] Ajustes → CRÉDITOS muestra las licencias y se puede desplazar.
+- [ ] Ninguna misión es imposible ni demasiado fácil (anotar tiempos y estrellas).
+

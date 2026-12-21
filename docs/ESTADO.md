@@ -163,13 +163,69 @@ Detalle técnico en `docs/ANUNCIOS.md`.
   mostrar el formulario de consentimiento.
 - Guardado v2: agrega `ads.missions_since_interstitial` (migración automática desde v1).
 
+## Fase 5 — Contenido y publicación: 🟡 en curso
+
+| Requisito | Estado |
+|---|---|
+| 50 misiones | 🟡 10 de 50: Barrio Tranquilo completo (1–10). Faltan Residencial (15) y Exclusivo (25) |
+| Ajustar dificultad y economía | 🟡 misiones 6–10 probadas con el bot; falta balance jugando |
+| Gráficos y sonidos finales | ❌ siguen los provisorios (dibujados y sintetizados por código), salvo icono, portada y fondo del menú |
+| Optimizar rendimiento | ❌ sin medir en un teléfono de gama media |
+| Exportación Android y AAB | ✅ preset "Android Release" (Gradle, `targetSdk` 36, `minSdk` 24, arm64 + armv7) |
+| GitHub Actions | ✅ pruebas + APK simulado + APK con AdMob + AAB firmado (secrets) |
+| Requisitos de Google Play | 🟡 guía en `docs/PUBLICACION.md`; créditos y licencias en el juego; botón de política de privacidad cuando haya URL |
+| Materiales de publicación | 🟡 `store/`: icono 512, gráfico 1024×500, 7 capturas; textos en `docs/FICHA_TIENDA.md` |
+
+### Misiones 6–10
+
+| # | Título | Tiempo | Principal | Secundarios | Introduce |
+|---|---|---|---|---|---|
+| 6 | El ladrido de Pocho | 100 s | Joyero | $1.300 · que el perro no ladre | Perro ladrador; dueño con auriculares |
+| 7 | Doble turno | 120 s | Televisor (4 espacios) | $1.800 · que no te descubran | Dos dueños a la vez |
+| 8 | Siesta vigilada | 120 s | Diamante | sin alarma · que el perro no ladre | Siesta + perro dormilón + cámaras |
+| 9 | La vecina chusma | 130 s | Cuadro (3 espacios) | $2.200 · usar un escondite sin ser visto | Dueña que revisa escondites + 2 eventos |
+| 10 | El vecino del año | 180 s | Trofeo | $3.500 · que no te descubran | Final: perro perseguidor, cámaras, alarma, evento |
+
+Objetos nuevos: cuadro, guitarra, cámara de fotos, alcancía y trofeo. Dueños nuevos: Nico,
+Javier, Lucía, Don Tito, Beatriz y Don Ramiro.
+
+### Verificado (Fase 5)
+
+- 1922 comprobaciones automáticas pasan. Las pruebas de misiones ahora recorren **todas** las del
+  índice: puntos alcanzables, inicio seguro, un bot con amenazas congeladas termina cada una en
+  menos de la mitad del tiempo y el botín secundario entra en la mochila inicial.
+- Sonda de dificultad (bot que va directo, sin esconderse):
+  - M6 y M8: el bot en silencio escapa casi siempre; en M8 la mitad de las veces despierta al perro.
+  - M7 y M9: el bot directo siempre cae; **esperando el momento** (8 s o 32 s) escapa. Exigen observar.
+  - M10: el bot directo escapa; si se demora, Don Ramiro va a ver su trofeo y lo atrapa.
+- CI: el AAB se compila, se verifica la firma, que no sea depurable y el manifiesto (paquete,
+  versión 5, `minSdk` 24, `targetSdk` 36, App ID de prueba).
+- Capturas revisadas: barrios con 10 misiones, ficha, inicio de las misiones 6–10, ajustes y créditos.
+
+### No verificado (Fase 5)
+
+- Jugar las misiones 6–10 en un teléfono (dificultad real, legibilidad).
+- El AAB instalado desde Google Play (requiere tu cuenta y la clave de subida).
+- `targetSdk` 36 con la plantilla de Godot 4.4.1 en un teléfono con Android 15/16 (barras del sistema).
+
+## Decisiones de diseño (Fase 5)
+
+- Las casas se describen con un script de diseño (`tools/design/missions_6_10.py`) y se guardan
+  como JSON fijos: la distribución no se genera al azar al jugar (como pide el documento).
+- Los IDs reales de AdMob **solo** entran en un AAB lanzado a mano con `ids_reales`; los AAB de cada
+  push usan los de prueba, para no generar impresiones propias por error.
+- Sin secrets de firma, el CI firma con una clave temporal y lo dice en el nombre del artifact.
+- `targetSdk`/`compileSdk` 36 se aplican al compilar el AAB (la plantilla trae 34; Play exige uno reciente).
+- Créditos con las licencias MIT de Godot y del plugin de AdMob dentro del juego (Ajustes → CRÉDITOS).
+
 ## Pendiente
 
 - **Fase 4 (resto):** compra "quitar anuncios" con Play Billing; revisión legal de la política.
-- **Fase 5:** misiones 6–50 (Barrio Tranquilo 6–10, Residencial y Exclusivo), arte y audio finales, exportación Android/AAB, firma, CI de compilación, documentación para Google Play, IDs reales de AdMob como secrets, enlace a la política de privacidad y créditos en el juego.
+- **Fase 5 (resto):** misiones 11–50 (Barrio Residencial y Exclusivo), arte y audio finales, medir rendimiento en un teléfono, balance jugando.
+- **Para publicar (lo hace el dueño de la cuenta):** clave de subida y secrets, cuenta de Play Console, IDs reales de AdMob, política publicada en una URL (ver `docs/PUBLICACION.md`).
 
 ## Limitaciones conocidas
 
 - Arte y sonido provisorios generados por código.
-- Cinco misiones de campaña (más la casa de pruebas en depuración); "CONTINUAR" vuelve al menú.
+- Diez misiones de campaña (más la casa de pruebas en depuración); después de la 10 "CONTINUAR" vuelve al menú.
 - El zoom de la cámara es fijo por casa (todavía no se adapta por habitación).

@@ -287,8 +287,10 @@ jobs:
         run: |
           set -e
           aab=build/robo_express.aab
-          jarsigner -verify "$aab" | tail -1
-          unzip -l "$aab" | grep -E "base/lib/arm64-v8a/|base/lib/armeabi-v7a/|base/assets/.*\.pck|BundleConfig" | head -10
+          jarsigner -verify "$aab" | grep "jar verified"
+          unzip -l "$aab" | grep -E "base/lib/arm64-v8a/|base/lib/armeabi-v7a/|BundleConfig" | head -10
+          unzip -l "$aab" | grep -q "data/missions/m10.json" || { echo "Faltan los JSON de data/ en el AAB"; exit 1; }
+          unzip -l "$aab" | grep -q "data/licenses/poing_godot_admob.txt" || { echo "Falta la licencia de Poing en el AAB"; exit 1; }
           curl -sSL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
           java -jar /tmp/bundletool.jar dump manifest --bundle "$aab" > /tmp/manifest.xml
           grep -oE 'package="[^"]+"|versionCode="[^"]+"|versionName="[^"]+"|minSdkVersion="[^"]+"|targetSdkVersion="[^"]+"|android:debuggable="[^"]+"' /tmp/manifest.xml | sort -u

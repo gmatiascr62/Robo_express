@@ -195,6 +195,15 @@ func _phase5_shots() -> void:
 	await _shot("41_briefing_m07")
 	hoods.queue_free()
 	await get_tree().process_frame
+	var settings: Control = load("res://scenes/ui/settings.tscn").instantiate()
+	add_child(settings)
+	await _wait(0.3)
+	await _shot("47_settings")
+	settings._show_credits()
+	await _wait(0.2)
+	await _shot("48_credits")
+	settings.queue_free()
+	await get_tree().process_frame
 	var n := 42
 	for id: String in ["m06", "m07", "m08", "m09", "m10"]:
 		var m: MissionController = MISSION_SCENE.instantiate()

@@ -90,8 +90,12 @@ Estados nuevos del dueño: INSPECCIÓN (revisa un escondite) y DISTRACCIÓN (ati
 
 Todo se dibuja por código (`_draw`) y los sonidos se sintetizan al iniciar: no hay recursos de terceros. Reemplazarlos en la Fase 5 no cambia la lógica (ver `assets/README.md`).
 
-## Exportación a Android (pendiente, Fase 5)
+## Exportación a Android
 
 - Renderizador `gl_compatibility` (máxima compatibilidad en gama media/baja).
 - Orientación horizontal con sensor; el botón "atrás" de Android pausa la misión.
-- Al crear el preset de exportación, agregar `data/*.json` en **Filtros para exportar archivos no-recurso** (los JSON no son recursos de Godot).
+- Los presets incluyen `data/*.json` y `data/licenses/*.txt` como archivos no-recurso.
+- Presets: **Android** (APK sin SDK de anuncios), **Android AdMob** (Gradle, APK con SDK de prueba),
+  **Android Release** (Gradle, AAB, `targetSdk` 36). Ver `docs/PUBLICACION.md`.
+- Misiones: un JSON por misión en `data/missions/`, ordenadas por `index.json`; el número es dentro
+  del barrio. Herramientas de diseño en `tools/design/`.

@@ -35,13 +35,14 @@ desde **Actions** → la ejecución más reciente → **Artifacts**:
 |---|---|
 | `robo_express-apk` | **Simulados** (cartel "SIMULADO"), sin SDK ni red. Liviano. |
 | `robo_express-admob-apk` | **SDK real de Google con anuncios de prueba** y consentimiento UMP. Pesado (~176 MB). |
+| `robo_express-aab-…` | Paquete de publicación para Google Play (ver `docs/PUBLICACION.md`). No se instala directamente. |
 
 Los dos usan el mismo nombre de paquete y se firman con una clave de depuración generada en cada
 compilación: para cambiar de uno a otro, o actualizar, hay que desinstalar la versión anterior.
 No sirven para Google Play.
 
 Anuncios, consentimiento y privacidad: ver `docs/ANUNCIOS.md`, `docs/POLITICA_PRIVACIDAD.md` y
-`docs/PLAY_SEGURIDAD_DATOS.md`. Para jugar en PC sin anuncios: `godot --path . -- --no-ads`.
+`docs/PLAY_SEGURIDAD_DATOS.md`. Publicación: `docs/PUBLICACION.md` y `docs/FICHA_TIENDA.md`. Para jugar en PC sin anuncios: `godot --path . -- --no-ads`.
 
 ## Pruebas automáticas
 

@@ -24,6 +24,14 @@ func _build(box: VBoxContainer) -> void:
 		var consent := UiTheme.button("PRIVACIDAD DE ANUNCIOS", AdManager.change_consent, 400)
 		consent.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		v.add_child(consent)
+	var links := HBoxContainer.new()
+	links.alignment = BoxContainer.ALIGNMENT_CENTER
+	links.add_theme_constant_override("separation", 20)
+	v.add_child(links)
+	var privacy_url := String(_app_info().get("privacy_url", ""))
+	if privacy_url != "":
+		links.add_child(UiTheme.button("POLÍTICA DE PRIVACIDAD", func() -> void: OS.shell_open(privacy_url), 380))
+	links.add_child(UiTheme.button("CRÉDITOS", _show_credits, 240))
 	var reset := UiTheme.button("BORRAR PROGRESO", _ask_reset, 340)
 	reset.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.RED.lightened(0.25)))
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -116,6 +124,43 @@ func _ask_reset() -> void:
 		show_toast("Progreso borrado"), 220)
 	yes.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.RED.lightened(0.25)))
 	row.add_child(yes)
+
+
+static func _app_info() -> Dictionary:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/app.json"))
+	return parsed if parsed is Dictionary else {}
+
+
+## Credits plus the license notices the MIT components require.
+static func credits_text() -> String:
+	var lines: Array = _app_info().get("credits", [])
+	var out := "\n".join(PackedStringArray(lines))
+	out += "\n\n── Godot Engine ──\n" + Engine.get_license_text()
+	var poing := FileAccess.get_file_as_string("res://data/licenses/poing_godot_admob.txt")
+	if poing != "":
+		out += "\n── godot-admob-android (Poing Studios) ──\n" + poing
+	out += "\nGoogle Mobile Ads SDK: sujeto a las condiciones de Google (developers.google.com/admob/terms)."
+	return out
+
+
+func _show_credits() -> void:
+	var parts := UiTheme.modal(self, Vector2(900, 0))
+	_modal = parts[0]
+	var box: VBoxContainer = parts[1]
+	var t := UiTheme.label("CRÉDITOS Y LICENCIAS", 32)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(t)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(840, 420)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var text := UiTheme.label(credits_text(), 18)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size.x = 800
+	scroll.add_child(text)
+	var close := UiTheme.button("CERRAR", _close_modal, 220)
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(close)
 
 
 func _close_modal() -> void:

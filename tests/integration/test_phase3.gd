@@ -213,3 +213,10 @@ func test_shop_screen_buys_and_settings_persist() -> void:
 	r.check(hoods._footer.text.contains("18"), "and says how many stars are needed")
 	hoods.queue_free()
 	await r.get_tree().process_frame
+
+
+func test_credits_include_required_licenses() -> void:
+	var text: String = load("res://scripts/ui/settings_screen.gd").credits_text()
+	r.check(text.contains("Godot Engine"), "credits name Godot")
+	r.check(text.contains("Permission is hereby granted"), "MIT notice included")
+	r.check(text.contains("Poing Studios"), "AdMob bridge credited with its license")

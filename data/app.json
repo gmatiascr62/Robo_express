@@ -1,0 +1,11 @@
+{
+	"_doc": "Datos de la app. privacy_url: dirección pública de la política de privacidad (vacía = el botón no aparece). credits: texto de créditos.",
+	"privacy_url": "",
+	"credits": [
+		"Robo Express",
+		"Diseño, programación, arte y sonido: equipo de Robo Express.",
+		"Hecho con Godot Engine (licencia MIT).",
+		"Anuncios: Google Mobile Ads SDK y User Messaging Platform (Google).",
+		"Puente Godot–AdMob: godot-admob-android de Poing Studios (licencia MIT)."
+	]
+}
