@@ -2,19 +2,29 @@ extends Control
 ## Main menu (minimal in Phase 1; neighborhoods/shop/settings arrive in Phase 3).
 
 const MISSION_SCENE := "res://scenes/mission/mission.tscn"
+const BACKGROUND := preload("res://assets/branding/splash.png")
 
 
 func _ready() -> void:
 	get_tree().paused = false
 	theme = UiTheme.get_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new()
-	bg.color = Color("5b8fd9")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	var base := ColorRect.new()
+	base.color = ProjectSettings.get_setting("application/boot_splash/bg_color", Color.BLACK)
+	base.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(base)
+	# Cover art: fills the screen (cropping on very wide/tall screens).
+	var art := TextureRect.new()
+	art.texture = BACKGROUND
+	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	add_child(art)
 
+	# The menu sits in the bright empty area on the right of the illustration.
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.anchor_left = 0.5
 	add_child(center)
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -55,11 +65,11 @@ func _ready() -> void:
 	more.add_theme_constant_override("separation", 16)
 	box.add_child(more)
 	for label in ["BARRIOS", "TIENDA", "AJUSTES"]:
-		var b := UiTheme.button(label, func() -> void: pass, 200)
+		var b := UiTheme.button(label, func() -> void: pass, 180)
 		b.disabled = true
 		b.tooltip_text = "Próximamente"
 		more.add_child(b)
-	var soon := UiTheme.label("Barrios, tienda y ajustes: próximamente", 18, Color(1, 1, 1, 0.8))
+	var soon := UiTheme.label("Barrios, tienda y ajustes: próximamente", 18, Color.WHITE, true)
 	soon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(soon)
 
