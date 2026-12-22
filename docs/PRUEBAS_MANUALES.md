@@ -225,3 +225,12 @@ Después se copian a `store/screenshots/` pasándolas a RGB (Play no acepta tran
 - [ ] Los dueños ven más lejos y te descubren más rápido: ¿se siente justo?
 Para medir de nuevo los tiempos: `res://tests/tools/measure_times.tscn` y después
 `python3 tools/design/set_time_limits.py <salida.jsonl> --write`.
+
+## Idioma (inglés)
+
+- [ ] Con el teléfono en español el juego sale en español; en inglés (u otro idioma) sale en inglés.
+- [ ] Ajustes → IDIOMA cambia entre AUTOMÁTICO, ESPAÑOL y ENGLISH y la pantalla se actualiza al momento.
+- [ ] En inglés: menú, barrios, briefing, tienda, HUD, tutorial, resultados y créditos sin textos en español.
+- [ ] En inglés los montos usan coma ($2,350); en español, punto ($2.350).
+- [ ] Ningún botón ni texto se sale de la pantalla en inglés.
+Capturas en inglés: agregar `SHOT_LANG=en` al comando de capturas (por defecto salen en español).

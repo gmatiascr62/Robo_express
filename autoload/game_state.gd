@@ -83,6 +83,17 @@ func show_fps() -> bool:
 	return bool(data["settings"].get("show_fps", false))
 
 
+func language_setting() -> String:
+	return String(data["settings"].get("language", "auto"))
+
+
+## "auto", "es" or "en".
+func set_language(value: String) -> void:
+	data["settings"]["language"] = value
+	Lang.apply()
+	save()
+
+
 func set_show_fps(value: bool) -> void:
 	data["settings"]["show_fps"] = value
 	FpsOverlay.apply()

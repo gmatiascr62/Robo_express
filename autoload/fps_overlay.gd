@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 		return
 	_since_update = 0.0
 	var stats := summarize(_frames)
-	label.text = "%d FPS  ·  mín %d  ·  %.1f ms" % [stats["fps"], stats["min_fps"], stats["ms"]]
+	label.text = Loc.t("%d FPS  ·  mín %d  ·  %.1f ms") % [stats["fps"], stats["min_fps"], stats["ms"]]
 	label.add_theme_color_override("font_color", color_for(stats["min_fps"]))
 
 

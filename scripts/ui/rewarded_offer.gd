@@ -25,7 +25,7 @@ func _init(p_placement: String, p_amount: int, p_on_granted: Callable = Callable
 
 
 func _ready() -> void:
-	_button = UiTheme.button("VER ANUNCIO: +%s" % Format.money(amount), _watch, 360)
+	_button = UiTheme.button(Loc.t("VER ANUNCIO: +%s") % Format.money(amount), _watch, 360)
 	_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_button.add_theme_stylebox_override("normal", UiTheme.box(Color("8fc1e3")))
 	_button.add_theme_stylebox_override("hover", UiTheme.box(Color("8fc1e3").lightened(0.15)))
@@ -45,7 +45,7 @@ func _refresh() -> void:
 	_button.visible = not _used
 	_button.disabled = _busy
 	if not _used:
-		_note.text = "Opcional · quedan %d hoy" % AdManager.rewarded_remaining_today()
+		_note.text = Loc.t("Opcional · quedan %d hoy") % AdManager.rewarded_remaining_today()
 
 
 func _watch() -> void:
@@ -57,10 +57,10 @@ func _watch() -> void:
 		_busy = false
 		if granted:
 			_used = true
-			_note.text = "¡Recompensa recibida: +%s!" % Format.money(got)
+			_note.text = Loc.t("¡Recompensa recibida: +%s!") % Format.money(got)
 			_note.add_theme_color_override("font_color", UiTheme.GREEN.lightened(0.4) if on_dark else UiTheme.GREEN.darkened(0.2))
 			if on_granted.is_valid():
 				on_granted.call(got)
 		elif is_inside_tree():
-			_note.text = "Sin recompensa (el anuncio no se completó)"
+			_note.text = Loc.t("Sin recompensa (el anuncio no se completó)")
 		_refresh())

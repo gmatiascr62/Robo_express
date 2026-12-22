@@ -17,6 +17,7 @@ const SUITES := [
 	"res://tests/integration/test_phase3.gd",
 	"res://tests/integration/test_ads.gd",
 	"res://tests/integration/test_tutorial.gd",
+	"res://tests/unit/test_i18n.gd",
 ]
 
 var passed := 0
@@ -30,6 +31,8 @@ func _ready() -> void:
 	SaveManager.save_path = "user://test_save.json"
 	SaveManager.delete_all()
 	GameState.data = SaveSchema.default_data()
+	# Tests check Spanish texts whatever the machine language is.
+	TranslationServer.set_locale("es")
 	var only := OS.get_environment("TEST_FILTER")
 	for path: String in SUITES:
 		var suite: Object = load(path).new()

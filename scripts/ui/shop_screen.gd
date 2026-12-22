@@ -44,10 +44,10 @@ func _refresh() -> void:
 static func value_text(kind: String, level: int) -> String:
 	var v := Progression.upgrade_value(GameData.balance, kind, level)
 	if kind == "backpack":
-		return "%d espacios" % int(v)
+		return Loc.t("%d espacios") % int(v)
 	if kind == "shoes":
-		return "+%d%% velocidad" % roundi(v * 100.0)
-	return "+%d%% velocidad de robo" % roundi(v * 100.0)
+		return Loc.t("+%d%% velocidad") % roundi(v * 100.0)
+	return Loc.t("+%d%% velocidad de robo") % roundi(v * 100.0)
 
 
 func _card(u: Dictionary) -> PanelContainer:
@@ -73,14 +73,14 @@ func _card(u: Dictionary) -> PanelContainer:
 	var pips := LevelPips.new(level, max_level)
 	pips.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(pips)
-	var now := UiTheme.label("Ahora: " + value_text(kind, level), 22)
+	var now := UiTheme.label(Loc.t("Ahora: ") + value_text(kind, level), 22)
 	now.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(now)
-	var next_text := "Nivel máximo" if price < 0 else "Siguiente: " + value_text(kind, level + 1)
+	var next_text := Loc.t("Nivel máximo") if price < 0 else Loc.t("Siguiente: ") + value_text(kind, level + 1)
 	var next := UiTheme.label(next_text, 22, UiTheme.GREEN.darkened(0.25))
 	next.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(next)
-	var buy := UiTheme.button("MÁXIMO" if price < 0 else "COMPRAR " + Format.money(price), func() -> void:
+	var buy := UiTheme.button(Loc.t("MÁXIMO") if price < 0 else Loc.t("COMPRAR ") + Format.money(price), func() -> void:
 		_buy(kind), 300)
 	buy.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	buy.disabled = price < 0 or GameState.money() < price

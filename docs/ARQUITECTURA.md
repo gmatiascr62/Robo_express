@@ -17,6 +17,16 @@
 | `GameState` | `autoload/game_state.gd` | Dinero, estrellas, desbloqueos, mejoras y ajustes; usa `Progression` |
 | `Sfx` | `autoload/sfx.gd` | Efectos de sonido provisorios sintetizados |
 | `Music` | `autoload/music.gd` | Tres capas de música sincronizadas (bus `Music`), fundido de 0,8 s entre estados |
+| `Lang` | `autoload/lang.gd` | Idioma: carga `data/i18n/en.json` y elige español o inglés según el teléfono o Ajustes |
+
+## Idiomas
+
+El texto original está en español (código y `data/`). `Loc.t("texto")` (`scripts/core/loc.gd`)
+devuelve el inglés de `data/i18n/en.json` cuando el idioma es inglés. Ajuste `language`:
+`auto` (por defecto: español si el teléfono está en español, si no inglés), `es` o `en`.
+Al agregar o cambiar un texto: envolverlo en `Loc.t(...)` (los de `data/` se traducen solos) y
+correr `python3 tools/i18n/extract.py`, que lista los textos sin traducir; el test
+`test_i18n.gd` falla si falta alguno o si no coinciden los `%d`/`%s`.
 
 ## Misión
 

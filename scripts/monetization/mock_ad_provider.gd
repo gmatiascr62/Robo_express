@@ -133,7 +133,7 @@ func _overlay(kind: String) -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	var what := "Recompensado: miralo completo para ganar la recompensa." if kind == "rewarded" else "Intersticial"
-	var info := UiTheme.label(what + "\nModo de desarrollo sin SDK: no es un anuncio real.", 24, Color.WHITE, true)
+	var info := UiTheme.label(Loc.t(what) + "\n" + Loc.t("Modo de desarrollo sin SDK: no es un anuncio real."), 24, Color.WHITE, true)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(info)
 	var counter := UiTheme.label("", 30, Color.WHITE, true)
@@ -159,7 +159,7 @@ func _overlay(kind: String) -> void:
 		state["left"] -= 0.1
 	if not is_instance_valid(layer):
 		return
-	counter.text = "¡Listo!"
+	counter.text = Loc.t("¡Listo!")
 	if kind == "rewarded":
 		state["done"] = true
 		log_event.emit("reward", "rewarded")

@@ -37,14 +37,14 @@ func _ready() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 
-	var stats := UiTheme.label("%s   ·   %d estrellas" % [Format.money(GameState.money()), GameState.total_stars()], 30, Color.WHITE, true)
+	var stats := UiTheme.label(Loc.t("%s   ·   %d estrellas") % [Format.money(GameState.money()), GameState.total_stars()], 30, Color.WHITE, true)
 	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(stats)
 
 	var next_id := GameState.next_mission_id()
 	var next := GameData.get_mission(next_id)
 	var stars := GameState.mission_stars(next_id) if next_id != "" else [false, false, false]
-	var info := UiTheme.label("Misión %d: %s" % [int(next.get("number", 1)), next.get("title", "-")], 26, Color.WHITE, true)
+	var info := UiTheme.label(Loc.t("Misión %d: %s") % [int(next.get("number", 1)), Loc.t(next.get("title", "-"))], 26, Color.WHITE, true)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(info)
 	var row := StarRow.new(18)
@@ -72,8 +72,13 @@ func _ready() -> void:
 	}
 	for label: String in screens:
 		var path: String = screens[label]
-		more.add_child(UiTheme.button(label, func() -> void:
-			get_tree().change_scene_to_file(path), 180))
+		var b := UiTheme.button(label, func() -> void:
+			get_tree().change_scene_to_file(path), 180)
+		if Loc.lang() == "en":
+			# "NEIGHBORHOODS" is much longer than "BARRIOS": keep the row on screen.
+			b.add_theme_font_size_override("font_size", 24)
+			b.custom_minimum_size.x = 150
+		more.add_child(b)
 	var tut := UiTheme.button("TUTORIAL", func() -> void:
 		GameState.current_mission_id = "tutorial"
 		get_tree().change_scene_to_file(MISSION_SCENE), 240)

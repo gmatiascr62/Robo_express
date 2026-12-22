@@ -243,7 +243,7 @@ func _check_auto_escape() -> void:
 	if tracker.main_done(player.inventory):
 		finish("escaped")
 	elif entered:
-		hud.show_toast("Te falta: %s. Tocá ESCAPAR para irte igual" % _main_item_name(), UiTheme.YELLOW)
+		hud.show_toast(Loc.t("Te falta: %s. Tocá ESCAPAR para irte igual") % Loc.t(_main_item_name()), UiTheme.YELLOW)
 
 
 func _main_item_name() -> String:
