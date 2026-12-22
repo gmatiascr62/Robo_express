@@ -175,3 +175,11 @@ Para ver el registro: `adb logcat -s godot | grep AdManager`.
 - [ ] Los tres perros ladran distinto (terrier agudo, dóberman grave, basset lento).
 - [ ] Teléfono, timbre, despertador y corte de luz se reconocen sin mirar la pantalla.
 - [ ] El volumen de efectos de Ajustes los controla a todos.
+
+## Mochila del HUD
+
+- [ ] La mochila se ve vacía y caída al empezar, se infla al robar y desborda cuando está llena.
+- [ ] La barra de abajo pasa de verde a amarilla (casi llena) y a roja (llena) con "x/y" legible.
+- [ ] Al robar, el objeto y "+$" vuelan hasta la mochila y la mochila rebota.
+- [ ] El botín ($) se lee debajo de la mochila y no lo tapa el botón de pausa.
+- [ ] En pantallas alargadas o con esquinas redondeadas, pausa y mochila no quedan cortadas.

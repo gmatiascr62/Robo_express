@@ -21,6 +21,10 @@ func _ready() -> void:
 		await _mission_starts(OS.get_environment("SHOT_MISSIONS").split(","), 60)
 		get_tree().quit()
 		return
+	if OS.get_environment("SHOT_ONLY") == "backpack":
+		await _backpack_shots()
+		get_tree().quit()
+		return
 	if OS.get_environment("SHOT_ONLY") == "characters":
 		await _character_sheet()
 		get_tree().quit()
@@ -241,6 +245,36 @@ func _residencial_shots() -> void:
 	await _wait(0.3)
 	await _shot("76_residencial_scrolled")
 	hoods.queue_free()
+	await get_tree().process_frame
+
+
+## The HUD backpack empty, with some loot, almost full and full, plus loot in flight.
+func _backpack_shots() -> void:
+	var m: MissionController = MISSION_SCENE.instantiate()
+	m.mission_id = "m04"
+	m.seed_value = 5
+	add_child(m)
+	while m.phase != MissionController.Phase.PLAYING:
+		await get_tree().process_frame
+	await _wait(0.5)
+	await _shot("90_bag_empty")
+	var items: Dictionary = GameData.items
+	var fill := [["watch", "phone", "necklace"], ["notebook", "painting"], ["diamond", "console"]]
+	var n := 91
+	for group: Array in fill:
+		for id: String in group:
+			var e := Inventory.make_entry(id, items[id], false)
+			if m.player.inventory.used_slots() + int(e["slots"]) <= m.player.inventory.capacity:
+				m.player.inventory.add(e)
+				m.hud.fly_loot(m.player.global_position + Vector2(0, -30), e)
+		m.hud.refresh_status()
+		await _wait(0.35)
+		await _shot("%d_bag_flying" % n)
+		await _wait(1.2)
+		await _shot("%d_bag_%d" % [n, m.player.inventory.used_slots()])
+		n += 1
+	get_tree().paused = false
+	m.queue_free()
 	await get_tree().process_frame
 
 

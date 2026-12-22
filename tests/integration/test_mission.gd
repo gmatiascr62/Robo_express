@@ -263,3 +263,26 @@ func test_loot_glows_apart_from_furniture() -> void:
 	r.check(loot_glow == Stealable.GLOW_LOOT, "regular loot glows cyan")
 	r.check(main_glow != loot_glow, "main item and loot look different")
 	await _end(m)
+
+
+func test_backpack_widget_shows_fill() -> void:
+	var m := await _start()
+	var bag: BackpackWidget = m.hud.bag_button
+	r.check(bag.state() == 0 and bag.used == 0, "backpack starts empty")
+	var inv := m.player.inventory
+	var e := Inventory.make_entry("watch", GameData.items["watch"], false)
+	inv.add(e)
+	m.hud.refresh_status()
+	r.check(bag.used == 1 and bag.state() == 1, "backpack shows 1 slot used")
+	r.check(bag.bar_color() == Color("67d17f"), "bar is green with room left")
+	r.check(m.hud.bag_label.text == Format.money(e["value"]), "loot value under the backpack")
+	var w := BackpackWidget.new()
+	w.set_contents(8, 10, [])
+	r.check(w.bar_color() == Color("ffcf3f"), "bar turns yellow when almost full")
+	w.set_contents(10, 10, [])
+	r.check(w.state() == 3 and w.bar_color() == Color("e84a3c"), "bar turns red when full")
+	w.free()
+	var pause_rect := m.hud.pause_button.get_global_rect()
+	r.check(not pause_rect.intersects(m.hud.bag_label.get_global_rect()), "loot value does not overlap pause")
+	r.check(not pause_rect.intersects(bag.get_global_rect()), "backpack does not overlap pause")
+	await _end(m)

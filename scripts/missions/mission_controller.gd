@@ -365,7 +365,7 @@ func _wait_confirm_cancel() -> void:
 # --- Events ----------------------------------------------------------------------
 
 func _on_item_stolen(entry: Dictionary) -> void:
-	FloatingText.spawn(entities, player.global_position + Vector2(0, -50), "+" + Format.money(entry["value"]))
+	hud.fly_loot(player.global_position + Vector2(0, -30), entry)
 	hud.refresh_status()
 	if entry["is_main"]:
 		hud.show_toast("¡Objetivo conseguido! Volvé a la puerta", UiTheme.GREEN.lightened(0.3))

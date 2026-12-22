@@ -24,7 +24,7 @@ var root: Control
 var joystick: VirtualJoystick
 var run_button: TouchButton
 var action_button: TouchButton
-var bag_button: TouchButton
+var bag_button: BackpackWidget
 var pause_button: TouchButton
 var timer_label: Label
 var bag_label: Label
@@ -36,6 +36,10 @@ var alarm_overlay: ColorRect
 var hidden_label: Label
 var _alarm := false
 var _t := 0.0
+
+const SIDE_MARGIN := 36.0
+const BAG_SIZE := Vector2(104, 128)
+const BAG_MARGIN_X := SIDE_MARGIN + 72.0 + 14.0
 
 var _modal: Control = null
 var _confirm: Control = null
@@ -51,6 +55,8 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.theme = UiTheme.get_theme()
 	add_child(root)
+	_apply_safe_area()
+	get_viewport().size_changed.connect(_apply_safe_area)
 	_build_controls()
 	_build_status()
 
@@ -63,6 +69,21 @@ func bind(p_player: Player, p_tracker: ObjectiveTracker) -> void:
 
 
 # --- Layout -----------------------------------------------------------------
+
+## Keeps the HUD clear of notches and rounded corners on phones.
+func _apply_safe_area() -> void:
+	if not OS.has_feature("mobile"):
+		return
+	var win := Vector2(DisplayServer.window_get_size())
+	var safe := Rect2(DisplayServer.get_display_safe_area())
+	if win.x <= 0.0 or win.y <= 0.0 or safe.size.x <= 0.0:
+		return
+	var k := get_viewport().get_visible_rect().size / win
+	root.offset_left = maxf(0.0, safe.position.x) * k.x
+	root.offset_top = maxf(0.0, safe.position.y) * k.y
+	root.offset_right = -maxf(0.0, win.x - safe.end.x) * k.x
+	root.offset_bottom = -maxf(0.0, win.y - safe.end.y) * k.y
+
 
 func _corner(c: Control, preset: int, sz: Vector2, margin: Vector2) -> void:
 	c.set_anchors_preset(preset)
@@ -116,21 +137,19 @@ func _build_controls() -> void:
 	pause_button = TouchButton.new()
 	pause_button.text = "II"
 	pause_button.color = UiTheme.CREAM
-	_corner(pause_button, Control.PRESET_TOP_RIGHT, Vector2(76, 76), Vector2(24, 20))
+	_corner(pause_button, Control.PRESET_TOP_RIGHT, Vector2(72, 72), Vector2(SIDE_MARGIN, 20))
 	pause_button.pressed.connect(func() -> void: pause_requested.emit())
 	root.add_child(pause_button)
 
-	bag_button = TouchButton.new()
-	bag_button.text = "MOCHILA"
-	bag_button.font_size = 16
-	bag_button.color = Color("c98b4f")
-	_corner(bag_button, Control.PRESET_TOP_RIGHT, Vector2(96, 96), Vector2(116, 12))
+	bag_button = BackpackWidget.new()
+	_corner(bag_button, Control.PRESET_TOP_RIGHT, Vector2(BAG_SIZE.x, BAG_SIZE.y), Vector2(BAG_MARGIN_X, 8))
 	bag_button.pressed.connect(func() -> void: inventory_requested.emit())
 	root.add_child(bag_button)
 
-	bag_label = UiTheme.label("0/10", 22, Color.WHITE, true)
+	# Loot value, under the backpack (never under the pause button).
+	bag_label = UiTheme.label("$0", 22, Color("ffcf3f"), true)
 	bag_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_corner(bag_label, Control.PRESET_TOP_RIGHT, Vector2(140, 30), Vector2(94, 108))
+	_corner(bag_label, Control.PRESET_TOP_RIGHT, Vector2(BAG_SIZE.x + 20, 30), Vector2(BAG_MARGIN_X - 10, 8 + BAG_SIZE.y + 2))
 	root.add_child(bag_label)
 
 
@@ -237,7 +256,11 @@ func refresh_status() -> void:
 	if player == null:
 		return
 	var inv := player.inventory
-	bag_label.text = "%d/%d  %s" % [inv.used_slots(), inv.capacity, Format.money(inv.total_value())]
+	var colors: Array[Color] = []
+	for e: Dictionary in inv.entries:
+		colors.append(Color(e.get("color", "#ffffff")))
+	bag_button.set_contents(inv.used_slots(), inv.capacity, colors)
+	bag_label.text = Format.money(inv.total_value())
 	for c in objectives_box.get_children():
 		c.queue_free()
 	for s: Dictionary in tracker.status(inv):
@@ -245,6 +268,14 @@ func refresh_status() -> void:
 		var col := Color("67d17f") if s["done"] and not s["failed"] else (UiTheme.RED if s["failed"] else Color.WHITE)
 		var l := UiTheme.label(mark + s["text"], 20 if s["main"] else 17, col, true)
 		objectives_box.add_child(l)
+
+
+## Stolen loot flies from the thief (world position) into the backpack.
+func fly_loot(world_pos: Vector2, entry: Dictionary) -> void:
+	var from := get_viewport().get_canvas_transform() * world_pos - root.global_position
+	var to := bag_button.position + bag_button.size * Vector2(0.5, 0.4)
+	var f := FlyingLoot.launch(root, from, to, entry)
+	f.landed.connect(bag_button.bump)
 
 
 func show_toast(text: String, color: Color = UiTheme.YELLOW) -> void:
