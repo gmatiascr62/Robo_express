@@ -5,6 +5,10 @@ var catalog: Translation
 
 
 func _ready() -> void:
+	# Translation is done only by Loc.t(). Godot's automatic translation of
+	# Label/Button texts would use the fallback locale ("en") on a Spanish phone,
+	# because there is no "es" catalog, and show a mix of both languages.
+	get_tree().root.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	catalog = Loc.load_catalog()
 	TranslationServer.add_translation(catalog)
 	apply()

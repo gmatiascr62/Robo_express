@@ -103,3 +103,20 @@ func test_set_language_applies_and_saves() -> void:
 	r.eq(Loc.lang(), "es", "Spanish applied")
 	GameState.data["settings"]["language"] = "auto"
 	TranslationServer.set_locale("es")
+
+
+## A phone in Spanish must not get English through Godot's automatic translation
+## of Label/Button texts (bug seen on a real phone in version 0.10.0).
+func test_no_automatic_translation_of_controls() -> void:
+	r.eq(ProjectSettings.get_setting("internationalization/locale/fallback"), "es", "fallback locale is Spanish")
+	var l := UiTheme.label("JUGAR")
+	(Engine.get_main_loop() as SceneTree).root.add_child(l)
+	TranslationServer.set_locale("es")
+	r.eq(l.atr("JUGAR"), "JUGAR", "Spanish phone: label not auto-translated")
+	TranslationServer.set_locale("es_AR")
+	r.eq(l.atr("JUGAR"), "JUGAR", "es_AR: label not auto-translated")
+	r.eq(Loc.t("JUGAR"), "JUGAR", "es_AR counts as Spanish")
+	TranslationServer.set_locale("en")
+	r.eq(l.atr("JUGAR"), "JUGAR", "English: only Loc.t translates (no double translation)")
+	TranslationServer.set_locale("es")
+	l.free()
