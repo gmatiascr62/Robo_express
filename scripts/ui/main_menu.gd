@@ -1,5 +1,6 @@
 extends Control
-## Main menu: play the next mission, or open neighborhoods, shop and settings.
+## Main menu: play the next mission (the tutorial the first time), or open
+## neighborhoods, shop, settings and the tutorial.
 
 const MISSION_SCENE := "res://scenes/mission/mission.tscn"
 const BACKGROUND := preload("res://assets/branding/splash.png")
@@ -52,7 +53,7 @@ func _ready() -> void:
 	box.add_child(row)
 
 	var play := UiTheme.button("JUGAR", func() -> void:
-		GameState.current_mission_id = next_id
+		GameState.current_mission_id = "tutorial" if first_play_goes_to_tutorial() else next_id
 		get_tree().change_scene_to_file(MISSION_SCENE), 320)
 	play.custom_minimum_size.y = 88
 	play.add_theme_font_size_override("font_size", 40)
@@ -73,16 +74,19 @@ func _ready() -> void:
 		var path: String = screens[label]
 		more.add_child(UiTheme.button(label, func() -> void:
 			get_tree().change_scene_to_file(path), 180))
-	if OS.is_debug_build():
-		# Development only (hidden in release builds): Phase 2 playground.
-		var dev := UiTheme.button("CASA DE PRUEBAS", func() -> void:
-			GameState.current_mission_id = "dev_playground"
-			get_tree().change_scene_to_file(MISSION_SCENE), 300)
-		dev.custom_minimum_size.y = 56
-		dev.add_theme_font_size_override("font_size", 20)
-		dev.add_theme_stylebox_override("normal", UiTheme.box(Color("8fc1e3")))
-		dev.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		box.add_child(dev)
+	var tut := UiTheme.button("TUTORIAL", func() -> void:
+		GameState.current_mission_id = "tutorial"
+		get_tree().change_scene_to_file(MISSION_SCENE), 240)
+	tut.custom_minimum_size.y = 56
+	tut.add_theme_font_size_override("font_size", 22)
+	tut.add_theme_stylebox_override("normal", UiTheme.box(Color("8fc1e3")))
+	tut.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(tut)
+
+
+## A brand-new player starts with the tutorial house the first time they tap JUGAR.
+static func first_play_goes_to_tutorial() -> bool:
+	return not GameState.data["tutorial"].get("house_done", false) and GameState.total_stars() == 0
 
 
 func _notification(what: int) -> void:

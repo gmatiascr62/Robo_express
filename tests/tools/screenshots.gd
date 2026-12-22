@@ -21,6 +21,10 @@ func _ready() -> void:
 		await _mission_starts(OS.get_environment("SHOT_MISSIONS").split(","), 60)
 		get_tree().quit()
 		return
+	if OS.get_environment("SHOT_ONLY") == "tutorial":
+		await _tutorial_shots()
+		get_tree().quit()
+		return
 	if OS.get_environment("SHOT_ONLY") == "store":
 		await _store_shots()
 		get_tree().quit()
@@ -488,6 +492,69 @@ func _pose_dog(d: Dog, at: Vector2, face: Vector2, state: int) -> void:
 	d.state = state
 	d._update_cone()
 	d._update_visual()
+
+
+func _tutorial_shots() -> void:
+	GameState.data = SaveSchema.default_data()
+	var menu: Control = load("res://scenes/ui/main_menu.tscn").instantiate()
+	add_child(menu)
+	await _wait(0.6)
+	await _shot("t00_menu")
+	menu.queue_free()
+	var m: MissionController = MISSION_SCENE.instantiate()
+	m.mission_id = "tutorial"
+	m.seed_value = 3
+	add_child(m)
+	get_tree().current_scene = m
+	while m.phase != MissionController.Phase.PLAYING:
+		await get_tree().process_frame
+	m.hud.drive_player_input = false
+	await _wait(1.0)
+	await _shot("t01_move")
+	var phone := _main_or_extra(m, false)
+	m.player.global_position = phone.global_position + Vector2(0, 90)
+	await _wait(0.4)
+	await _shot("t02_steal")
+	m.player.global_position = phone.global_position + Vector2(0, 20)
+	await _wait(2.5)
+	await _shot("t03_backpack")
+	m.open_inventory()
+	await _wait(0.3)
+	m._close_inventory()
+	await _wait(0.4)
+	var watch := _main_or_extra(m, true)
+	m.player.global_position = watch.global_position + Vector2(-60, 70)
+	await _wait(0.6)
+	await _shot("t04_main")
+	m.player.global_position = watch.global_position + Vector2(0, 20)
+	while m.tutorial.current_id() != "hide":
+		await get_tree().process_frame
+	await _wait(0.5)
+	await _shot("t05_hide")
+	var spot: HidingSpot = m.house["hiding_spots"][0]
+	m.player.global_position = spot.global_position + Vector2(0, -50)
+	await _wait(0.3)
+	m.request_action()
+	await _wait(3.5)
+	await _shot("t06_wait")
+	while m.tutorial.current_id() != "leave":
+		await get_tree().process_frame
+	m.request_action()
+	await _wait(0.5)
+	await _shot("t07_escape")
+	m.player.global_position = (m.house["exit_rect"] as Rect2).get_center()
+	await _wait(2.0)
+	await _shot("t08_results")
+	get_tree().current_scene = null
+	get_tree().paused = false
+	m.queue_free()
+
+
+func _main_or_extra(m: MissionController, main: bool) -> Stealable:
+	for n in m.entities.get_children():
+		if n is Stealable and n.is_main == main:
+			return n
+	return null
 
 
 func _store_shots() -> void:

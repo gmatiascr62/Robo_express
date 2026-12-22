@@ -418,7 +418,11 @@ func show_results(outcome: Dictionary, report: Dictionary, status: Array, has_ne
 	var box: VBoxContainer = m[1]
 	var titles := {"escaped": "¡ESCAPASTE!", "caught": "¡TE ATRAPARON!", "time_up": "¡SE ACABÓ EL TIEMPO!"}
 	var won: bool = outcome["escaped"]
-	var title := UiTheme.label(titles[outcome["reason"]], 42, UiTheme.GREEN if won else UiTheme.RED)
+	var practice: bool = outcome.get("practice", false)
+	var title_text: String = titles[outcome["reason"]]
+	if outcome.get("tutorial", false) and won and outcome["main_done"]:
+		title_text = "¡TUTORIAL COMPLETO!"
+	var title := UiTheme.label(title_text, 42, UiTheme.GREEN if won else UiTheme.RED)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 
@@ -429,7 +433,16 @@ func show_results(outcome: Dictionary, report: Dictionary, status: Array, has_ne
 	box.add_child(stars)
 
 	var lines := []
-	if won:
+	if practice:
+		if outcome.get("tutorial", false) and won and outcome["main_done"]:
+			lines.append("Ya sabés robar, esconderte y escapar.")
+			lines.append("Seguí con la Misión 1.")
+		elif won:
+			lines.append("Escapaste sin el reloj: probá de nuevo.")
+		else:
+			lines.append("No pasa nada: probá de nuevo.")
+		lines.append("Práctica: no suma dinero ni estrellas.")
+	elif won:
 		lines.append("Botín vendido: %s" % Format.money(report["loot_money"]))
 		if outcome["main_done"]:
 			lines.append("Premio por estrellas nuevas: %s" % Format.money(report["star_reward"]))

@@ -8,7 +8,7 @@
 	"hints": [
 		"Mové el joystick. Inclinalo poco para caminar en silencio.",
 		"Quedate cerca de un objeto para robarlo.",
-		"Volvé a la puerta y tocá ESCAPAR."
+		"Volvé a la puerta: al llegar escapás solo."
 	],
 	"_layout_legend": "# pared, . madera, , cerámica, ~ alfombra, ; baño, E salida (felpudo)",
 	"layout": [

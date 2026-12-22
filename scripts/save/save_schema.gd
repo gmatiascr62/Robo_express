@@ -15,7 +15,7 @@ static func default_data() -> Dictionary:
 		"unlocked_missions": ["m01"],
 		"upgrades": {"backpack": 0, "shoes": 0, "gloves": 0},
 		"settings": {"music_volume": 0.8, "sfx_volume": 0.8, "show_fps": false},
-		"tutorial": {"completed": false},
+		"tutorial": {"completed": false, "house_done": false},
 		# Kept now so Phase 4 (ads) can enforce limits without a migration.
 		"ads": {
 			"rewarded_day": "",

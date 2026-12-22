@@ -39,6 +39,9 @@ var _hint_index := 0
 var _run_id := ""
 var _start_position := Vector2.ZERO
 var _leaving := false
+var _was_in_exit := false
+## Only in the tutorial house.
+var tutorial: TutorialDirector
 
 
 func _ready() -> void:
@@ -103,6 +106,11 @@ func _ready() -> void:
 	add_child(relay)
 	hud.show_toast(mission.get("title", ""), Color.WHITE)
 	_show_hint(0)
+	if mission.get("tutorial", false):
+		tutorial = TutorialDirector.new()
+		tutorial.name = "Tutorial"
+		tutorial.setup(self)
+		add_child(tutorial)
 
 	# Let the navigation map sync before owners and dogs start moving.
 	set_physics_process(false)
@@ -214,9 +222,33 @@ func _physics_process(delta: float) -> void:
 		time_left = 0.0
 		finish("time_up")
 		return
+	_check_auto_escape()
+	if phase != Phase.PLAYING:
+		return
 	hud.set_action(context_action())
 	if _hint_index == 0 and player.global_position.distance_to(_start_position) > 180.0:
 		_show_hint(1)
+
+
+## Reaching the front door with the main item escapes right away. Without it,
+## the ESCAPAR button stays available to leave anyway (no stars).
+func _check_auto_escape() -> void:
+	var in_exit := player.in_exit_zone and not player.is_hidden and player.pinned_time <= 0.0
+	var entered := in_exit and not _was_in_exit
+	_was_in_exit = in_exit
+	if not in_exit:
+		return
+	if tutorial != null and not tutorial.allows_auto_escape():
+		return
+	if tracker.main_done(player.inventory):
+		finish("escaped")
+	elif entered:
+		hud.show_toast("Te falta: %s. Tocá ESCAPAR para irte igual" % _main_item_name(), UiTheme.YELLOW)
+
+
+func _main_item_name() -> String:
+	var id: String = mission.get("objectives", {}).get("main", {}).get("item", "")
+	return GameData.get_item(id).get("name", id)
 
 
 ## Called by InputRelay, which keeps receiving input while the tree is paused.
@@ -367,7 +399,7 @@ func _wait_confirm_cancel() -> void:
 func _on_item_stolen(entry: Dictionary) -> void:
 	hud.fly_loot(player.global_position + Vector2(0, -30), entry)
 	hud.refresh_status()
-	if entry["is_main"]:
+	if entry["is_main"] and tutorial == null:
 		hud.show_toast("¡Objetivo conseguido! Volvé a la puerta", UiTheme.GREEN.lightened(0.3))
 		_show_hint(2)
 
@@ -390,6 +422,8 @@ func _on_caught() -> void:
 ## 0 = how to move, 1 = how to steal (after moving away from the door),
 ## 2 = how to escape (after stealing the main item).
 func _show_hint(index: int) -> void:
+	if mission.get("tutorial", false):
+		return
 	var hints: Array = mission.get("hints", [])
 	if index < _hint_index:
 		return
@@ -419,6 +453,8 @@ func finish(reason: String) -> void:
 		"secondary": tracker.secondary_results(inv),
 		"loot_value": inv.total_value() if escaped else 0,
 		"time_left": time_left,
+		"practice": GameData.is_practice(mission_id),
+		"tutorial": mission.get("tutorial", false),
 	}
 	threats.freeze_all()
 	Music.stop()
@@ -433,16 +469,16 @@ func finish(reason: String) -> void:
 		Sfx.play("lose")
 	if escaped and last_outcome["main_done"] and not GameState.data["tutorial"]["completed"]:
 		GameState.data["tutorial"]["completed"] = true
-	if not mission_id.begins_with("dev_"):
+	if not GameData.is_practice(mission_id):
 		AdManager.on_mission_finished()
 	last_report = GameState.apply_mission_result(mission, last_outcome)
 	finished.emit(last_outcome)
 	var status := tracker.status(inv)
 	await get_tree().create_timer(0.9).timeout
 	get_tree().paused = true
-	var next := GameData.next_mission_id(mission_id)
-	hud.show_results(last_outcome, last_report, status, next != "" and GameState.is_mission_playable(next),
-		AdManager.reward_for(mission.get("neighborhood", "")))
+	var next := _next_mission()
+	var ad_reward := 0 if last_outcome["practice"] else AdManager.reward_for(mission.get("neighborhood", ""))
+	hud.show_results(last_outcome, last_report, status, next != "" and GameState.is_mission_playable(next), ad_reward)
 
 
 ## Leaving the results screen is the only moment an interstitial may appear
@@ -473,8 +509,15 @@ func go_to(scene: String) -> void:
 	get_tree().change_scene_to_file(scene)
 
 
+## The tutorial leads to the first mission (its "next" field).
+func _next_mission() -> String:
+	if mission.has("next"):
+		return String(mission["next"])
+	return GameData.next_mission_id(mission_id)
+
+
 func _continue() -> void:
-	var next := GameData.next_mission_id(mission_id)
+	var next := _next_mission()
 	if next != "" and GameState.is_mission_playable(next):
 		GameState.current_mission_id = next
 		restart()

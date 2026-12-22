@@ -60,7 +60,7 @@ Capturas de referencia (necesitan un renderizador real; en Linux sin pantalla, c
 SHOT_DIR=/tmp/shots godot --path . --rendering-driver opengl3 res://tests/tools/screenshots.tscn
 ```
 
-En builds de depuración el menú muestra **CASA DE PRUEBAS** (`data/missions/dev_playground.json`): una casa con todos los sistemas de la Fase 2 (perros, cámaras, alarma, eventos). No modifica el guardado.
+El menú tiene **TUTORIAL** (`data/missions/tutorial.json`): una casa fácil guiada paso a paso (caminar, robar, mochila, esconderse, escapar). La primera vez que un jugador nuevo toca JUGAR arranca el tutorial. No da dinero ni estrellas. La antigua casa de pruebas (`dev_playground.json`) queda solo para los tests automáticos.
 
 Prueba de resistencia (un bot juega varias partidas con distintas semillas y reporta errores):
 

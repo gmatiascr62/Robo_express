@@ -48,8 +48,14 @@ func get_dog_profile(id: String) -> Dictionary:
 	return dogs.get(id, {})
 
 
+## Practice houses (tutorial, development) are not part of the campaign and
+## never change the real progress.
+static func is_practice(id: String) -> bool:
+	return id.begins_with("dev_") or id == "tutorial"
+
+
 func get_mission(id: String) -> Dictionary:
-	if id.begins_with("dev_"):
+	if is_practice(id):
 		return load_json("res://data/missions/%s.json" % id)
 	for m: Dictionary in missions:
 		if m.get("id") == id:

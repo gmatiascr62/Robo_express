@@ -46,7 +46,7 @@
 | Eventos aleatorios: corte de luz, teléfono, visita, despertador, dueño cambia de habitación | ✅ Máx. 2 por misión, ≥ 20 s entre sí, nunca en los primeros 10 s ni en los últimos 15 s |
 | Pasos audibles (más frecuentes al correr) | ✅ |
 | Nuevos objetivos secundarios: no activar la alarma, esconderse sin ser visto, que el perro no ladre | ✅ |
-| Casa de pruebas (solo en builds de depuración) con todo lo anterior | ✅ `dev_playground`, no toca el guardado |
+| Casa de pruebas con todo lo anterior | ✅ `dev_playground`, solo para tests automáticos (el botón del menú ahora es TUTORIAL) |
 
 ### Verificado (Fase 2)
 
@@ -170,7 +170,9 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 | 50 misiones | ✅ 50 de 50: Barrio Tranquilo (10), Barrio Residencial (15) y Barrio Exclusivo (25) |
 | Ajustar dificultad y economía | 🟡 misiones 6–50 probadas con el bot; falta balance jugando |
 | Gráficos y sonidos finales | ✅ arte y sonido propios generados por código (sin archivos de terceros); falta escucharlos y verlos en un teléfono |
-| Optimizar rendimiento | 🟡 contador de FPS en Ajustes para medir en el teléfono; falta medir en uno de gama media |
+| Optimizar rendimiento | ✅ contador de FPS en Ajustes; en el teléfono del dueño da 120 FPS (mín 120) hasta la mitad de la campaña; falta medir las mansiones del Exclusivo |
+| Tutorial guiado | ✅ casa `tutorial` con 8 pasos (flecha + texto), se abre sola la primera vez y desde el menú; no da dinero ni estrellas |
+| Escape automático | ✅ al llegar a la puerta con el objetivo principal se escapa solo; sin él aparece ESCAPAR para irse igual (cambio pedido sobre el punto 17 del documento, que pedía pulsar ESCAPAR siempre) |
 | Exportación Android y AAB | ✅ preset "Android Release" (Gradle, `targetSdk` 36, `minSdk` 24, arm64 + armv7) |
 | GitHub Actions | ✅ pruebas + APK simulado + APK con AdMob + AAB firmado (secrets) |
 | Requisitos de Google Play | 🟡 guía en `docs/PUBLICACION.md`; créditos y licencias en el juego; botón de política de privacidad cuando haya URL |

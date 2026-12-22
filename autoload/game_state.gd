@@ -127,8 +127,11 @@ func missions_in(neighborhood_id: String) -> Array:
 
 func apply_mission_result(mission: Dictionary, outcome: Dictionary) -> Dictionary:
 	var hood := GameData.get_neighborhood(mission.get("neighborhood", ""))
-	if String(mission["id"]).begins_with("dev_"):
-		# Development missions never touch the real progress.
+	if GameData.is_practice(String(mission["id"])):
+		# Practice houses never touch the real progress (only remember the tutorial).
+		if mission["id"] == "tutorial" and outcome.get("escaped", false) and not data["tutorial"]["house_done"]:
+			data["tutorial"]["house_done"] = true
+			save()
 		return Progression.apply_result(data.duplicate(true), mission, hood, outcome, "")
 	var report := Progression.apply_result(data, mission, hood, outcome,
 			GameData.next_mission_id(mission["id"]))

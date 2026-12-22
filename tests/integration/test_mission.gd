@@ -51,7 +51,8 @@ func _walk_to(m: MissionController, target: Vector2, tilt: float = 1.0, timeout:
 		t += DT
 		if m.phase != MissionController.Phase.PLAYING:
 			m.player.touch_vector = Vector2.ZERO
-			return false
+			# Reaching the door with the main item ends the mission by itself.
+			return m.last_outcome.get("reason", "") == "escaped"
 		while i < path.size() and m.player.global_position.distance_to(path[i]) < 8.0:
 			i += 1
 		if i >= path.size():

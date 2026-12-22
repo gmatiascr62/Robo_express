@@ -205,3 +205,14 @@ xvfb-run -a -s "-screen 0 1920x1080x24" $GODOT --path . --rendering-driver openg
   --resolution 1920x1080 res://tests/tools/screenshots.tscn   # con SHOT_ONLY=store SHOT_DIR=...
 ```
 Después se copian a `store/screenshots/` pasándolas a RGB (Play no acepta transparencia).
+
+## Tutorial y escape automático
+
+- [ ] Partida nueva (o BORRAR PROGRESO): JUGAR abre el tutorial, no la misión 1.
+- [ ] Seguir los 8 pasos: caminar, robar el teléfono, abrir la mochila, robar el reloj despacio,
+      esconderse en el ropero cuando Don Roberto se despierta, esperar, SALIR y volver a la puerta.
+- [ ] La flecha amarilla marca cada objetivo y el texto de abajo cambia al cumplir cada paso.
+- [ ] Al pisar el felpudo con el reloj se escapa solo: "¡TUTORIAL COMPLETO!" y SIGUIENTE lleva a la Misión 1.
+- [ ] El tutorial no da dinero ni estrellas; el botón TUTORIAL del menú lo repite cuando quieras.
+- [ ] En cualquier misión: llegar a la puerta con el objetivo principal termina la misión sin tocar nada.
+- [ ] Llegar sin el objetivo: aparece "Te falta: ..." y el botón ESCAPAR para irse igual (sin estrellas).

@@ -64,6 +64,16 @@ var _checked_spots: Array[HidingSpot] = []
 func setup(p_profile: Dictionary, routine_data: Array, seed_value: int) -> void:
 	profile = p_profile
 	rng.seed = seed_value
+	set_routine(routine_data)
+	if not routine.is_empty():
+		position = routine[0]["at"]
+		facing = routine[0]["facing"]
+	_step_arrived = true
+
+
+## Replaces the routine (tile coordinates, as in the mission files) and starts
+## walking to its first step from wherever the owner is now.
+func set_routine(routine_data: Array) -> void:
 	routine.clear()
 	for s: Dictionary in routine_data:
 		var dur: Array = s.get("duration", [3, 3])
@@ -74,10 +84,14 @@ func setup(p_profile: Dictionary, routine_data: Array, seed_value: int) -> void:
 			"range": dur,
 			"duration": rng.randf_range(float(dur[0]), float(dur[-1])),
 		})
-	if not routine.is_empty():
-		position = routine[0]["at"]
-		facing = routine[0]["facing"]
-	_step_arrived = true
+	_step_index = 0
+	_step_arrived = false
+	_step_timer = 0.0
+
+
+## Index of the routine step being done (or walked to).
+func routine_step() -> int:
+	return _step_index
 
 
 func _ready() -> void:
