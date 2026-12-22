@@ -171,6 +171,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 | Ajustar dificultad y economía | ✅ primer ajuste jugando (era muy fácil): tiempos −35% (`tools/design/set_time_limits.py` con `tests/tools/measure_times.tscn`), mejoras ×2 de precio, dueños ven 20% más lejos y descubren 30% más rápido (`balance.json` → `owners`). Bot: las 50 misiones tienen al menos una forma de escapar y ningún intento se quedó sin tiempo |
 | Gráficos y sonidos finales | ✅ arte y sonido propios generados por código (sin archivos de terceros); falta escucharlos y verlos en un teléfono |
 | Optimizar rendimiento | ✅ contador de FPS en Ajustes; en el teléfono del dueño da 120 FPS (mín 120) hasta la mitad de la campaña; falta medir las mansiones del Exclusivo |
+| Idioma inglés | ✅ automático: español si el teléfono está en español, inglés en cualquier otro idioma; se puede forzar en Ajustes (IDIOMA). Traducidos los 417 textos: menús, HUD, tutorial, 50 misiones, objetos y créditos. Falta que lo revise alguien con inglés nativo |
 | Tutorial guiado | ✅ casa `tutorial` con 8 pasos (flecha + texto), se abre sola la primera vez y desde el menú; no da dinero ni estrellas |
 | Escape automático | ✅ al llegar a la puerta con el objetivo principal se escapa solo; sin él aparece ESCAPAR para irse igual (cambio pedido sobre el punto 17 del documento, que pedía pulsar ESCAPAR siempre) |
 | Exportación Android y AAB | ✅ preset "Android Release" (Gradle, `targetSdk` 36, `minSdk` 24, arm64 + armv7) |

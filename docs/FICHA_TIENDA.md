@@ -42,6 +42,44 @@ Materiales en `store/` (la carpeta no entra en el juego). Revisar los textos ant
 > 📵 Juego sin conexión. Gratis, con anuncios opcionales que dan premios extra.
 > Los anuncios de pantalla completa son pocos y solo aparecen entre misiones.
 
+## Ficha en inglés (traducción para Play Console)
+
+El juego se muestra en inglés en los teléfonos que no están en español; conviene cargar
+también esta traducción en Play Console (Presencia en la tienda → Traducciones → inglés).
+
+**Short description (max 80):**
+
+> Sneak into houses, steal what you can and escape before you get caught.
+
+**Full description:**
+
+> Welcome to Robo Express, the clumsiest, friendliest thief in the neighborhood!
+>
+> Sneak into houses full of distracted owners, grumpy dogs and security cameras.
+> Steal the item you were hired for, grab everything that fits in your backpack and get back
+> to the door before time runs out.
+>
+> 🕵️ STEALTH WITH HUMOR
+> • Walk slowly to stay silent, or run when you get spotted.
+> • Hide in wardrobes, beds and fridges.
+> • Make your move while the owner watches TV, naps or answers the phone.
+>
+> 🐶 EVERY HOUSE IS A CHALLENGE
+> • Sleepy dogs, barking dogs and dogs that chase you.
+> • Rotating cameras and alarms that wake everyone up.
+> • Power outages, surprise visitors and alarm clocks.
+>
+> ⭐ PROGRESS
+> • Earn up to 3 stars per mission by completing extra objectives.
+> • Sell your loot and upgrade your backpack, sneakers and gloves.
+> • Unlock new neighborhoods with more risk… and bigger rewards.
+>
+> 📵 Plays offline. Free, with optional ads that give extra rewards.
+> Full-screen ads are few and only appear between missions.
+
+Las capturas de `store/screenshots/` están en español; para la ficha en inglés se pueden
+sacar con `SHOT_LANG=en SHOT_ONLY=store` (ver PRUEBAS_MANUALES.md).
+
 El juego tiene 50 misiones en 3 barrios (Tranquilo 10, Residencial 15, Exclusivo 25); si se
 quiere, la descripción puede decir "50 misiones".
 

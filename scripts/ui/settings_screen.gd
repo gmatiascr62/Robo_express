@@ -13,19 +13,28 @@ func _build(box: VBoxContainer) -> void:
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(760, 0)
+	panel.custom_minimum_size = Vector2(800, 0)
 	center.add_child(panel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 22)
 	panel.add_child(v)
 	v.add_child(_volume_row("Música", "music", GameState.music_volume()))
 	v.add_child(_volume_row("Efectos", "sfx", GameState.sfx_volume()))
-	var fps := UiTheme.button(_fps_text(), func() -> void: pass, 400)
+	var lang := UiTheme.button(_language_text(), func() -> void:
+		var order := ["auto", "es", "en"]
+		GameState.set_language(order[(order.find(GameState.language_setting()) + 1) % order.size()])
+		# Rebuild the screen so every text shows in the new language.
+		get_tree().reload_current_scene(), 360)
+	var toggles := HBoxContainer.new()
+	toggles.alignment = BoxContainer.ALIGNMENT_CENTER
+	toggles.add_theme_constant_override("separation", 20)
+	v.add_child(toggles)
+	toggles.add_child(lang)
+	var fps := UiTheme.button(_fps_text(), func() -> void: pass, 360)
 	fps.pressed.connect(func() -> void:
 		GameState.set_show_fps(not GameState.show_fps())
 		fps.text = _fps_text())
-	fps.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(fps)
+	toggles.add_child(fps)
 	if AdManager.can_change_consent():
 		var consent := UiTheme.button("PRIVACIDAD DE ANUNCIOS", AdManager.change_consent, 400)
 		consent.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -44,14 +53,20 @@ func _build(box: VBoxContainer) -> void:
 	v.add_child(reset)
 	var version_text := "Robo Express v%s" % ProjectSettings.get_setting("application/config/version", "?")
 	if OS.is_debug_build():
-		version_text += "  ·  anuncios: %s" % AdManager.provider.provider_name()
+		version_text += Loc.t("  ·  anuncios: %s") % Loc.t(AdManager.provider.provider_name())
 	var version := UiTheme.label(version_text, 18, UiTheme.INK.lightened(0.35))
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(version)
 
 
+## Language names stay in their own language; only "AUTOMÁTICO" is translated.
+static func _language_text() -> String:
+	var names := {"auto": Loc.t("AUTOMÁTICO"), "es": "ESPAÑOL", "en": "ENGLISH"}
+	return Loc.t("IDIOMA: ") + String(names.get(GameState.language_setting(), "?"))
+
+
 static func _fps_text() -> String:
-	return "CONTADOR DE FPS: " + ("SÍ" if GameState.show_fps() else "NO")
+	return Loc.t("CONTADOR DE FPS: ") + Loc.t("SÍ" if GameState.show_fps() else "NO")
 
 
 func _volume_row(text: String, kind: String, value: float) -> HBoxContainer:
@@ -144,12 +159,12 @@ static func _app_info() -> Dictionary:
 ## Credits plus the license notices the MIT components require.
 static func credits_text() -> String:
 	var lines: Array = _app_info().get("credits", [])
-	var out := "\n".join(PackedStringArray(lines))
+	var out := "\n".join(PackedStringArray(lines.map(func(l: String) -> String: return Loc.t(l))))
 	out += "\n\n── Godot Engine ──\n" + Engine.get_license_text()
 	var poing := FileAccess.get_file_as_string("res://data/licenses/poing_godot_admob.txt")
 	if poing != "":
 		out += "\n── godot-admob-android (Poing Studios) ──\n" + poing
-	out += "\nGoogle Mobile Ads SDK: sujeto a las condiciones de Google (developers.google.com/admob/terms)."
+	out += "\n" + Loc.t("Google Mobile Ads SDK: sujeto a las condiciones de Google (developers.google.com/admob/terms).")
 	return out
 
 

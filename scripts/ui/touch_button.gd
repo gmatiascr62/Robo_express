@@ -59,5 +59,6 @@ func _draw() -> void:
 	draw_circle(c, r, Color(0.08, 0.07, 0.1))
 	draw_circle(c, r - 4, col)
 	var font := ThemeDB.fallback_font
-	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	draw_string(font, c + Vector2(-w / 2.0, font_size * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(0.08, 0.07, 0.1))
+	var shown := Loc.t(text)
+	var w := font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	draw_string(font, c + Vector2(-w / 2.0, font_size * 0.35), shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(0.08, 0.07, 0.1))

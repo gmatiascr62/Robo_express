@@ -16,6 +16,9 @@ func _ready() -> void:
 	SaveManager.save_path = "user://shots_save.json"
 	SaveManager.delete_all()
 	GameState.data = SaveSchema.default_data()
+	# SHOT_LANG=en|es forces the language (default: Spanish, as in the store).
+	GameState.data["settings"]["language"] = OS.get_environment("SHOT_LANG") if OS.get_environment("SHOT_LANG") != "" else "es"
+	Lang.apply()
 	if OS.get_environment("SHOT_MISSIONS") != "":
 		# SHOT_MISSIONS=m11,m12: only the start of those missions.
 		await _mission_starts(OS.get_environment("SHOT_MISSIONS").split(","), 60)

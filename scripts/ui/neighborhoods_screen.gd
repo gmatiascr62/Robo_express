@@ -52,7 +52,7 @@ func _refresh() -> void:
 	var hood := GameData.get_neighborhood(selected)
 	var missions := GameState.missions_in(selected)
 	if not GameState.is_neighborhood_unlocked(selected):
-		_footer.text = "Conseguí %d estrellas en total para desbloquear %s." % [int(hood["unlock_stars"]), hood["name"]]
+		_footer.text = Loc.t("Conseguí %d estrellas en total para desbloquear %s.") % [int(hood["unlock_stars"]), Loc.t(hood["name"])]
 		return
 	var next_card: Control = null
 	for m: Dictionary in missions:
@@ -65,19 +65,19 @@ func _refresh() -> void:
 		_scroll_to.call_deferred(next_card)
 	var planned := int(hood.get("mission_count", missions.size()))
 	if missions.size() < planned:
-		_footer.text = "%s: %d de %d misiones disponibles. ¡Pronto llegan más!" % [hood["name"], missions.size(), planned]
+		_footer.text = Loc.t("%s: %d de %d misiones disponibles. ¡Pronto llegan más!") % [Loc.t(hood["name"]), missions.size(), planned]
 	else:
-		_footer.text = "Premio por cada estrella nueva: %s" % Format.money(int(hood["star_reward"]))
+		_footer.text = Loc.t("Premio por cada estrella nueva: %s") % Format.money(int(hood["star_reward"]))
 	if missions.is_empty():
-		_footer.text = "Las misiones de %s están en preparación." % hood["name"]
+		_footer.text = Loc.t("Las misiones de %s están en preparación.") % Loc.t(hood["name"])
 
 
 func _hood_tab(hood: Dictionary) -> Button:
 	var id: String = hood["id"]
 	var unlocked := GameState.is_neighborhood_unlocked(id)
-	var text: String = hood["name"]
+	var text: String = Loc.t(hood["name"])
 	if not unlocked:
-		text += "  (%d estrellas)" % int(hood["unlock_stars"])
+		text += Loc.t("  (%d estrellas)") % int(hood["unlock_stars"])
 	var b := UiTheme.button(text, func() -> void:
 		selected = id
 		_refresh(), 340)
@@ -123,7 +123,7 @@ func _mission_card(m: Dictionary) -> Button:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(v)
-	var num := UiTheme.label("MISIÓN %d" % int(m["number"]), 20, UiTheme.INK.lightened(0.25))
+	var num := UiTheme.label(Loc.t("MISIÓN %d") % int(m["number"]), 20, UiTheme.INK.lightened(0.25))
 	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(num)
 	var title := UiTheme.label(m["title"] if playable else "Bloqueada", 24)
@@ -147,14 +147,14 @@ func open_briefing(id: String) -> void:
 	var parts := UiTheme.modal(self, Vector2(700, 0))
 	_modal = parts[0]
 	var box: VBoxContainer = parts[1]
-	var title := UiTheme.label("Misión %d: %s" % [int(m["number"]), m["title"]], 34)
+	var title := UiTheme.label(Loc.t("Misión %d: %s") % [int(m["number"]), Loc.t(m["title"])], 34)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	var desc := UiTheme.label(m.get("description", ""), 22)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size.x = 640
 	box.add_child(desc)
-	box.add_child(UiTheme.label("Tiempo: %s" % Format.time(float(m["time_limit"])), 22, UiTheme.INK.lightened(0.2)))
+	box.add_child(UiTheme.label(Loc.t("Tiempo: %s") % Format.time(float(m["time_limit"])), 22, UiTheme.INK.lightened(0.2)))
 	var tracker := ObjectiveTracker.new(m["objectives"])
 	var earned := GameState.mission_stars(id)
 	var objs := [tracker.main] + tracker.secondary
@@ -162,7 +162,7 @@ func open_briefing(id: String) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
 		row.add_child(StarIcon.new(13, earned[i] if i < earned.size() else false))
-		var prefix := "Principal: " if i == 0 else ""
+		var prefix := Loc.t("Principal: ") if i == 0 else ""
 		row.add_child(UiTheme.label(prefix + tracker.describe(objs[i]), 22))
 		box.add_child(row)
 	var buttons := HBoxContainer.new()

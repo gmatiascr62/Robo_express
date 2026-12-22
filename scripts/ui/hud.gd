@@ -266,7 +266,7 @@ func refresh_status() -> void:
 	for s: Dictionary in tracker.status(inv):
 		var mark := "[OK] " if s["done"] and not s["failed"] else ("[X] " if s["failed"] else "[  ] ")
 		var col := Color("67d17f") if s["done"] and not s["failed"] else (UiTheme.RED if s["failed"] else Color.WHITE)
-		var l := UiTheme.label(mark + s["text"], 20 if s["main"] else 17, col, true)
+		var l := UiTheme.label(mark + Loc.t(s["text"]), 20 if s["main"] else 17, col, true)
 		objectives_box.add_child(l)
 
 
@@ -279,7 +279,7 @@ func fly_loot(world_pos: Vector2, entry: Dictionary) -> void:
 
 
 func show_toast(text: String, color: Color = UiTheme.YELLOW) -> void:
-	toast.text = text
+	toast.text = Loc.t(text)
 	toast.add_theme_color_override("font_color", color)
 	if _toast_tween:
 		_toast_tween.kill()
@@ -290,7 +290,7 @@ func show_toast(text: String, color: Color = UiTheme.YELLOW) -> void:
 
 
 func show_hint(text: String) -> void:
-	hint.text = text
+	hint.text = Loc.t(text)
 
 
 func set_gameplay_controls_visible(v: bool) -> void:
@@ -320,7 +320,7 @@ func open_inventory() -> void:
 	_modal = m[0]
 	var box: VBoxContainer = m[1]
 	var inv := player.inventory
-	var title := UiTheme.label("MOCHILA  %d/%d espacios  ·  Botín %s" % [inv.used_slots(), inv.capacity, Format.money(inv.total_value())], 26)
+	var title := UiTheme.label(Loc.t("MOCHILA  %d/%d espacios  ·  Botín %s") % [inv.used_slots(), inv.capacity, Format.money(inv.total_value())], 26)
 	box.add_child(title)
 	if inv.entries.is_empty():
 		box.add_child(UiTheme.label("Todavía no robaste nada.", 22))
@@ -337,7 +337,7 @@ func open_inventory() -> void:
 		row.add_theme_constant_override("separation", 12)
 		var icon := _ItemIconRect.new(e)
 		row.add_child(icon)
-		var name := UiTheme.label("%s%s  (%d esp.)  %s" % ["★ " if e["is_main"] else "", e["name"], e["slots"], Format.money(e["value"])], 22)
+		var name := UiTheme.label(Loc.t("%s%s  (%d esp.)  %s") % ["★ " if e["is_main"] else "", Loc.t(e["name"]), e["slots"], Format.money(e["value"])], 22)
 		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(name)
 		var idx := i
@@ -354,7 +354,7 @@ func open_inventory() -> void:
 func _ask_drop(index: int) -> void:
 	var e: Dictionary = player.inventory.entries[index]
 	if e["is_main"]:
-		confirm("¿Tirar %s?\nEs el objetivo principal de la misión." % e["name"], "TIRAR", "CANCELAR",
+		confirm(Loc.t("¿Tirar %s?\nEs el objetivo principal de la misión.") % Loc.t(e["name"]), "TIRAR", "CANCELAR",
 				func() -> void: drop_requested.emit(index))
 	else:
 		drop_requested.emit(index)
@@ -443,12 +443,12 @@ func show_results(outcome: Dictionary, report: Dictionary, status: Array, has_ne
 			lines.append("No pasa nada: probá de nuevo.")
 		lines.append("Práctica: no suma dinero ni estrellas.")
 	elif won:
-		lines.append("Botín vendido: %s" % Format.money(report["loot_money"]))
+		lines.append(Loc.t("Botín vendido: %s") % Format.money(report["loot_money"]))
 		if outcome["main_done"]:
-			lines.append("Premio por estrellas nuevas: %s" % Format.money(report["star_reward"]))
+			lines.append(Loc.t("Premio por estrellas nuevas: %s") % Format.money(report["star_reward"]))
 		else:
 			lines.append("Sin objetivo principal: no hay estrellas.")
-		lines.append("Tiempo restante: %s" % Format.time(outcome["time_left"]))
+		lines.append(Loc.t("Tiempo restante: %s") % Format.time(outcome["time_left"]))
 	else:
 		lines.append("Perdiste el botín de este intento.")
 		lines.append("Tu dinero y tus mejoras están a salvo.")
@@ -456,12 +456,12 @@ func show_results(outcome: Dictionary, report: Dictionary, status: Array, has_ne
 		box.add_child(UiTheme.label(t, 24))
 	for s: Dictionary in status:
 		var ok: bool = s["done"] and not s["failed"] and won
-		box.add_child(UiTheme.label(("[OK] " if ok else "[X] ") + s["text"], 20, UiTheme.GREEN.darkened(0.2) if ok else Color(0.45, 0.4, 0.4)))
+		box.add_child(UiTheme.label(("[OK] " if ok else "[X] ") + Loc.t(s["text"]), 20, UiTheme.GREEN.darkened(0.2) if ok else Color(0.45, 0.4, 0.4)))
 	if report["unlocked"] != "":
 		box.add_child(UiTheme.label("¡Nueva misión desbloqueada!", 24, UiTheme.GREEN.darkened(0.2)))
 	if ad_reward > 0:
 		box.add_child(RewardedOffer.new("results", ad_reward, func(amount: int) -> void:
-			show_toast("¡Ganaste %s!" % Format.money(amount), UiTheme.GREEN.lightened(0.3))))
+			show_toast(Loc.t("¡Ganaste %s!") % Format.money(amount), UiTheme.GREEN.lightened(0.3))))
 
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER

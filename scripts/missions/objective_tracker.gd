@@ -23,9 +23,9 @@ func _init(objectives: Dictionary) -> void:
 func describe(obj: Dictionary) -> String:
 	match obj.get("type", ""):
 		"steal_item":
-			return "Robar: %s" % GameData.get_item(obj["item"]).get("name", obj["item"])
+			return Loc.t("Robar: %s") % Loc.t(GameData.get_item(obj["item"]).get("name", obj["item"]))
 		"loot_value":
-			return "Escapar con %s de botín" % Format.money(int(obj["value"]))
+			return Loc.t("Escapar con %s de botín") % Format.money(int(obj["value"]))
 		"not_discovered":
 			return "Que no te descubran"
 		"not_caught":

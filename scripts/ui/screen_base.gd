@@ -93,7 +93,7 @@ func refresh_header() -> void:
 
 
 func show_toast(text: String, color: Color = UiTheme.YELLOW) -> void:
-	_toast.text = text
+	_toast.text = Loc.t(text)
 	_toast.add_theme_color_override("font_color", color)
 	_toast.modulate.a = 1.0
 	if _toast_tween:

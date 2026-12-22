@@ -27,7 +27,7 @@ func _draw() -> void:
 		var k := fmod(_t * 0.5, 1.0)
 		_text(font, top + Vector2(6 + k * 16, 6 - k * 22), "z", 16, Color(1, 1, 1, 1.0 - k))
 	elif dog.bark_flash > 0.0:
-		_text(font, top + Vector2(-34, -4), "¡GUAU!", 22, Color("ffcf3f"))
+		_text(font, top + Vector2(-34, -4), Loc.t("¡GUAU!"), 22, Color("ffcf3f"))
 	elif dog.state == Dog.State.CHASE:
 		_text(font, top + Vector2(-5, 0), "!", 26, Color("e84a3c"))
 	elif dog.state == Dog.State.ALERT:

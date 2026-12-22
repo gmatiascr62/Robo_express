@@ -49,7 +49,7 @@ static func box(color: Color, radius: int = 16, border: int = 4) -> StyleBoxFlat
 
 static func label(text: String, size: int = 24, color: Color = INK, outline: bool = false) -> Label:
 	var l := Label.new()
-	l.text = text
+	l.text = Loc.t(text)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
 	if outline:
@@ -60,7 +60,7 @@ static func label(text: String, size: int = 24, color: Color = INK, outline: boo
 
 static func button(text: String, callback: Callable, min_width: float = 220.0) -> Button:
 	var b := Button.new()
-	b.text = text
+	b.text = Loc.t(text)
 	b.custom_minimum_size = Vector2(min_width, 72)
 	b.pressed.connect(func() -> void:
 		Sfx.play("click")
