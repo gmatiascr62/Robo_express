@@ -4,7 +4,7 @@
 	"number": 12,
 	"title": "El vigilador",
 	"description": "Los dueños están de viaje, pero dejaron un vigilador que recorre la casa sin parar y revisa cada escondite. Y dos cámaras.",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"El vigilador camina todo el tiempo: estudiá su recorrido.",
 		"Revisa los escondites: no te quedes mucho en el mismo.",

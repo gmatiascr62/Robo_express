@@ -4,7 +4,7 @@
 	"number": 9,
 	"title": "El coleccionista",
 	"description": "Carlos colecciona esculturas en dos galerías vigiladas. La mejor está en la galería del este. Él pasa el día admirándolas.",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"Cada galería tiene su cámara: esperá a que mire para otro lado.",
 		"Carlos visita sus galerías seguido: escondete en los roperos.",

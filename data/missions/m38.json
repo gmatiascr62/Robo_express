@@ -4,7 +4,7 @@
 	"number": 13,
 	"title": "Sala de trofeos",
 	"description": "Gorila, el guardaespaldas, también es campeón de boxeo. Su disco de oro de la canción de entrada está en la sala de trofeos, con dos cámaras.",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"Gorila entrena en el gimnasio, al lado de la sala de trofeos.",
 		"Las cámaras de la galería giran lento: aprovechá cuando miran a la pared.",

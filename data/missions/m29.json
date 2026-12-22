@@ -4,7 +4,7 @@
 	"number": 4,
 	"title": "Cocina de autor",
 	"description": "Gastón no sale de su cocina y Pimienta, su perra, ladra a cualquiera que pase por el comedor. El violín antiguo está en la sala de música.",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"Gastón casi no sale de la cocina, pero ve el comedor por la puerta lateral.",
 		"Pimienta ladra desde el comedor: no pases cuando te mira.",

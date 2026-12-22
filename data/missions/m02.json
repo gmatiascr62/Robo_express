@@ -4,7 +4,7 @@
 	"number": 2,
 	"title": "La casa de Marta",
 	"description": "Marta tiene un collar valioso en el dormitorio. Ella es muy atenta: usá los escondites (camas y roperos) cuando se acerque.",
-	"time_limit": 90,
+	"time_limit": 60,
 	"hints": [
 		"Junto a una cama o un ropero aparece OCULTAR: escondete cuando Marta se acerque.",
 		"Si Marta te ve entrar a un escondite, lo va a revisar. ¡Que no te vea!",

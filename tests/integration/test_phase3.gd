@@ -131,8 +131,9 @@ func test_bot_can_finish_each_mission_in_time() -> void:
 			await r.get_tree().physics_frame
 			r.eq(m.last_outcome.get("reason"), "escaped", "%s/%d: escaped" % [id, seed_value])
 			var limit := float(m.mission["time_limit"])
-			r.check(float(m.last_outcome.get("time_left", 0)) > limit * 0.5,
-				"%s/%d: straight run uses under half the time (%.0f s left of %.0f)" % [id, seed_value, m.last_outcome.get("time_left", 0), limit])
+			# Time limits come from tests/tools/measure_times (direct run x 1.5 to 2).
+			r.check(float(m.last_outcome.get("time_left", 0)) > limit * 0.25,
+				"%s/%d: straight run leaves a quarter of the time (%.0f s left of %.0f)" % [id, seed_value, m.last_outcome.get("time_left", 0), limit])
 			await _end(m)
 
 
@@ -178,13 +179,13 @@ func test_upgrades_apply_inside_missions() -> void:
 
 func test_shop_screen_buys_and_settings_persist() -> void:
 	GameState.data = SaveSchema.default_data()
-	GameState.data["money"] = 700
+	GameState.data["money"] = 1100
 	var shop: Control = load("res://scenes/ui/shop.tscn").instantiate()
 	r.add_child(shop)
 	await r.get_tree().process_frame
 	shop._buy("gloves")
 	r.eq(GameState.upgrade_level("gloves"), 1, "gloves bought from the shop screen")
-	r.eq(GameState.money(), 300, "$400 charged")
+	r.eq(GameState.money(), 300, "$800 charged")
 	shop._buy("shoes")
 	r.eq(GameState.upgrade_level("shoes"), 0, "cannot buy shoes with $300")
 	r.eq(SaveManager.load_data()["upgrades"]["gloves"], 1, "purchase saved to disk")

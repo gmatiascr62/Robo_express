@@ -74,7 +74,7 @@
 | Barrios con desbloqueo por estrellas (Tranquilo 0, Residencial 18, Exclusivo 50) | ✅ (misiones de Residencial y Exclusivo agregadas en la Fase 5) |
 | Ficha de misión (descripción, tiempo, objetivos y estrellas ganadas) | ✅ |
 | Estrellas y premios únicos por estrella nueva | ✅ (ya estaba la lógica; ahora se ve en barrios y resultados) |
-| Tienda: Mochila, Zapatillas y Guantes con los precios del documento, niveles totales | ✅ |
+| Tienda: Mochila, Zapatillas y Guantes, niveles totales | ✅ (precios al doble del documento desde la 0.9, pedido tras jugar) |
 | Ajustes: volumen de música y de efectos (se guardan), borrar progreso con confirmación | ✅ |
 | Resultados: REPETIR, TIENDA y SIGUIENTE/MENÚ | ✅ |
 | Misiones 1 a 5 del Barrio Tranquilo | ✅ |
@@ -84,10 +84,10 @@
 | # | Título | Tiempo | Principal | Secundarios | Introduce |
 |---|---|---|---|---|---|
 | 1 | La siesta de Don Roberto | 60 s | Reloj de oro | $500 · que no te descubran | Movimiento, robo, escape |
-| 2 | La casa de Marta | 90 s | Collar | $800 · usar un escondite sin ser visto | Escondites |
-| 3 | Cuidado con Firulais | 90 s | Notebook | $1.000 · que el perro no ladre | Perro dormilón |
-| 4 | Sonríe a la cámara | 120 s | Consola | $1.200 · no activar la alarma | Cámaras y alarma |
-| 5 | El gran golpe | 150 s | Joya especial | $2.000 · que el perro no te alcance | Casa grande, perro perseguidor, 1 evento aleatorio |
+| 2 | La casa de Marta | 60 s | Collar | $800 · usar un escondite sin ser visto | Escondites |
+| 3 | Cuidado con Firulais | 60 s | Notebook | $1.000 · que el perro no ladre | Perro dormilón |
+| 4 | Sonríe a la cámara | 80 s | Consola | $1.200 · no activar la alarma | Cámaras y alarma |
+| 5 | El gran golpe | 100 s | Joya especial | $2.000 · que el perro no te alcance | Casa grande, perro perseguidor, 1 evento aleatorio |
 
 Cada misión muestra consejos propios hasta que se cumple su objetivo principal por primera vez.
 
@@ -168,7 +168,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 | Requisito | Estado |
 |---|---|
 | 50 misiones | ✅ 50 de 50: Barrio Tranquilo (10), Barrio Residencial (15) y Barrio Exclusivo (25) |
-| Ajustar dificultad y economía | 🟡 misiones 6–50 probadas con el bot; falta balance jugando |
+| Ajustar dificultad y economía | ✅ primer ajuste jugando (era muy fácil): tiempos −35% (`tools/design/set_time_limits.py` con `tests/tools/measure_times.tscn`), mejoras ×2 de precio, dueños ven 20% más lejos y descubren 30% más rápido (`balance.json` → `owners`). Bot: las 50 misiones tienen al menos una forma de escapar y ningún intento se quedó sin tiempo |
 | Gráficos y sonidos finales | ✅ arte y sonido propios generados por código (sin archivos de terceros); falta escucharlos y verlos en un teléfono |
 | Optimizar rendimiento | ✅ contador de FPS en Ajustes; en el teléfono del dueño da 120 FPS (mín 120) hasta la mitad de la campaña; falta medir las mansiones del Exclusivo |
 | Tutorial guiado | ✅ casa `tutorial` con 8 pasos (flecha + texto), se abre sola la primera vez y desde el menú; no da dinero ni estrellas |
@@ -182,11 +182,11 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 
 | # | Título | Tiempo | Principal | Secundarios | Introduce |
 |---|---|---|---|---|---|
-| 6 | El ladrido de Pocho | 100 s | Joyero | $1.300 · que el perro no ladre | Perro ladrador; dueño con auriculares |
-| 7 | Doble turno | 120 s | Televisor (4 espacios) | $1.800 · que no te descubran | Dos dueños a la vez |
-| 8 | Siesta vigilada | 120 s | Diamante | sin alarma · que el perro no ladre | Siesta + perro dormilón + cámaras |
-| 9 | La vecina chusma | 130 s | Cuadro (3 espacios) | $2.200 · usar un escondite sin ser visto | Dueña que revisa escondites + 2 eventos |
-| 10 | El vecino del año | 180 s | Trofeo | $3.500 · que no te descubran | Final: perro perseguidor, cámaras, alarma, evento |
+| 6 | El ladrido de Pocho | 65 s | Joyero | $1.300 · que el perro no ladre | Perro ladrador; dueño con auriculares |
+| 7 | Doble turno | 80 s | Televisor (4 espacios) | $1.800 · que no te descubran | Dos dueños a la vez |
+| 8 | Siesta vigilada | 80 s | Diamante | sin alarma · que el perro no ladre | Siesta + perro dormilón + cámaras |
+| 9 | La vecina chusma | 85 s | Cuadro (3 espacios) | $2.200 · usar un escondite sin ser visto | Dueña que revisa escondites + 2 eventos |
+| 10 | El vecino del año | 120 s | Trofeo | $3.500 · que no te descubran | Final: perro perseguidor, cámaras, alarma, evento |
 
 Objetos nuevos: cuadro, guitarra, cámara de fotos, alcancía y trofeo. Dueños nuevos: Nico,
 Javier, Lucía, Don Tito, Beatriz y Don Ramiro.
@@ -199,21 +199,21 @@ se ubican solos sin tapar puertas, y el script comprueba que todo sea alcanzable
 
 | # | Título | Tiempo | Principal | Secundarios | Dueños, perros y extras |
 |---|---|---|---|---|---|
-| 1 | Bienvenido al Residencial | 130 s | Lingote de oro | $2.500 · que no te descubran | Chela; Copito (ladrador) |
-| 2 | La mudanza | 130 s | Escultura | $3.000 · escondite sin ser visto | Lucía, Javier; 1 evento(s) |
-| 3 | Noche de póker | 140 s | Diamante | $3.200 · que no te descubran | Tano, Chela, Mauro |
-| 4 | Dos perros, un problema | 130 s | Jarrón | que el perro no ladre · $2.800 | Carlos; Siesta (dormilón), Bocha (ladrador) |
-| 5 | Sonría, lo estamos filmando | 140 s | Joya especial | sin alarma · $3.500 | Señora Elena; 4 cámaras |
-| 6 | Apagón | 130 s | Cuadro | que no te descubran · $3.000 | Javier, Nico; 2 evento(s) |
-| 7 | La abuela insomne | 130 s | Joyero | que el perro no ladre · que no te descubran | Abuela Nilda; Pelusa (dormilón) |
-| 8 | Guardianes | 140 s | Lingote de oro | que el perro no te alcance · $3.500 | Beatriz; Trueno (perseguidor), Chispa (ladrador) |
-| 9 | El coleccionista | 150 s | Escultura | sin alarma · escondite sin ser visto | Carlos; 2 cámaras |
-| 10 | Fiesta sorpresa | 150 s | Consola | $3.500 · que no te descubran | Lucía, Tano, Chela; 2 evento(s) |
-| 11 | El deportista | 140 s | Trofeo | que el perro no te alcance · $3.000 | Mauro; Rayo (perseguidor) |
-| 12 | El vigilador | 150 s | Diamante | sin alarma · que no te descubran | Vigilador; 2 cámaras |
-| 13 | La veterinaria | 150 s | Lingote de oro | que el perro no ladre · que el perro no te alcance | Dra. Paz; Lola (dormilón), Toto (ladrador), Rex (perseguidor) |
-| 14 | Alarma doble | 150 s | Cuadro | sin alarma · $4.000 | Tano, Chela; Huracán (perseguidor); 3 cámaras, 1 evento(s) |
-| 15 | La casa del intendente | 180 s | Escultura | $4.500 · que no te descubran | El Intendente, Vigilador; Bruno (ladrador), Tango (perseguidor); 3 cámaras, 2 evento(s) |
+| 1 | Bienvenido al Residencial | 85 s | Lingote de oro | $2.500 · que no te descubran | Chela; Copito (ladrador) |
+| 2 | La mudanza | 85 s | Escultura | $3.000 · escondite sin ser visto | Lucía, Javier; 1 evento(s) |
+| 3 | Noche de póker | 95 s | Diamante | $3.200 · que no te descubran | Tano, Chela, Mauro |
+| 4 | Dos perros, un problema | 85 s | Jarrón | que el perro no ladre · $2.800 | Carlos; Siesta (dormilón), Bocha (ladrador) |
+| 5 | Sonría, lo estamos filmando | 95 s | Joya especial | sin alarma · $3.500 | Señora Elena; 4 cámaras |
+| 6 | Apagón | 85 s | Cuadro | que no te descubran · $3.000 | Javier, Nico; 2 evento(s) |
+| 7 | La abuela insomne | 85 s | Joyero | que el perro no ladre · que no te descubran | Abuela Nilda; Pelusa (dormilón) |
+| 8 | Guardianes | 95 s | Lingote de oro | que el perro no te alcance · $3.500 | Beatriz; Trueno (perseguidor), Chispa (ladrador) |
+| 9 | El coleccionista | 100 s | Escultura | sin alarma · escondite sin ser visto | Carlos; 2 cámaras |
+| 10 | Fiesta sorpresa | 100 s | Consola | $3.500 · que no te descubran | Lucía, Tano, Chela; 2 evento(s) |
+| 11 | El deportista | 95 s | Trofeo | que el perro no te alcance · $3.000 | Mauro; Rayo (perseguidor) |
+| 12 | El vigilador | 100 s | Diamante | sin alarma · que no te descubran | Vigilador; 2 cámaras |
+| 13 | La veterinaria | 100 s | Lingote de oro | que el perro no ladre · que el perro no te alcance | Dra. Paz; Lola (dormilón), Toto (ladrador), Rex (perseguidor) |
+| 14 | Alarma doble | 100 s | Cuadro | sin alarma · $4.000 | Tano, Chela; Huracán (perseguidor); 3 cámaras, 1 evento(s) |
+| 15 | La casa del intendente | 120 s | Escultura | $4.500 · que no te descubran | El Intendente, Vigilador; Bruno (ladrador), Tango (perseguidor); 3 cámaras, 2 evento(s) |
 
 Objetos nuevos: escultura, lingote de oro, jarrón y perfume. Dueños nuevos: Abuela Nilda, Mauro,
 Tano, Chela, Vigilador, Dra. Paz y El Intendente. BARRIOS ahora se desplaza cuando hay más de dos filas.
@@ -231,31 +231,31 @@ mansiones son más grandes (habitaciones de 6 filas, hasta 63 baldosas de ancho)
 
 | # | Título | Tiempo | Principal | Secundarios | Dueños, perros y extras |
 |---|---|---|---|---|---|
-| 1 | Bienvenido al Exclusivo | 150 s | Corona | $5.000 · que no te descubran | Don Alfonso; Duque (ladrador); 2 cámaras |
-| 2 | La diva | 150 s | Disco de oro | $5.000 · que no te descubran | Valentina, Chef Gastón |
-| 3 | El mayordomo | 160 s | Huevo enjoyado | escondite sin ser visto · $5.500 | Don Alfonso, Mayordomo Ernesto |
-| 4 | Cocina de autor | 150 s | Violín antiguo | que el perro no ladre · $5.000 | Chef Gastón; Pimienta (ladrador) |
-| 5 | El guardaespaldas | 160 s | Corona | que no te descubran · $5.500 | Valentina, Gorila (guardaespaldas) |
-| 6 | La condesa | 150 s | Estampilla rara | sin alarma · que el perro no ladre | Condesa Victoria; Bizcocho (dormilón); 2 cámaras |
-| 7 | Noche de gala | 170 s | Diamante | $6.000 · que no te descubran | Don Alfonso, Valentina, Condesa Victoria, Chef Gastón; 2 evento(s) |
-| 8 | Museo privado | 170 s | Huevo enjoyado | sin alarma · escondite sin ser visto | Mayordomo Ernesto; 4 cámaras |
-| 9 | Perros de raza | 160 s | Violín antiguo | que el perro no te alcance · $5.500 | Condesa Victoria; Duquesa (perseguidor), Barón (perseguidor), Coco (ladrador) |
-| 10 | El inventor | 150 s | Lingote de oro | sin alarma · $5.000 | Profesor Bernardo; 3 cámaras; 2 evento(s) |
-| 11 | Corte total | 160 s | Corona | que no te descubran · $6.000 | Don Alfonso, Valentina; 2 cámaras; 3 evento(s) |
-| 12 | Fiesta en la mansión | 170 s | Huevo enjoyado | $6.500 · que el perro no te alcance | Valentina, Chef Gastón, Don Alfonso; Tornado II (perseguidor); 2 evento(s) |
-| 13 | Sala de trofeos | 150 s | Disco de oro | sin alarma · $5.500 | Gorila (guardaespaldas); 2 cámaras |
-| 14 | Doble vigilancia | 170 s | Diamante | que no te descubran · $6.000 | Mayordomo Ernesto, Gorila (guardaespaldas) |
-| 15 | La herencia | 150 s | Corona | que el perro no ladre · que no te descubran | Condesa Victoria; Nube (dormilón), Algodón (dormilón) |
-| 16 | Concierto privado | 160 s | Violín antiguo | sin alarma · $5.500 | Valentina, Chef Gastón; 3 cámaras; 1 evento(s) |
-| 17 | El estudio del magnate | 170 s | Estampilla rara | sin alarma · que no te descubran | Don Alfonso, Mayordomo Ernesto; Rufo (ladrador); 3 cámaras |
-| 18 | Tres perros, tres cámaras | 170 s | Huevo enjoyado | sin alarma · que el perro no te alcance | Profesor Bernardo; Tuerca (dormilón), Tornillo (ladrador), Turbo (perseguidor); 3 cámaras |
-| 19 | La bóveda | 170 s | Corona | sin alarma · $6.500 | Don Alfonso, Valentina; Sombra (perseguidor); 4 cámaras |
-| 20 | Cena con el chef | 170 s | Diamante | que el perro no ladre · $6.500 | Chef Gastón, Don Alfonso, Condesa Victoria; Canela (ladrador); 2 evento(s) |
-| 21 | Todos alerta | 170 s | Violín antiguo | que el perro no te alcance · $5.500 | Mayordomo Ernesto, Gorila (guardaespaldas); Rayo II (perseguidor), Centella (perseguidor) |
-| 22 | La colección completa | 180 s | Escultura | sin alarma · escondite sin ser visto | Condesa Victoria, Mayordomo Ernesto; 4 cámaras |
-| 23 | Tormenta | 170 s | Huevo enjoyado | que no te descubran · que el perro no ladre | Don Alfonso, Valentina, Chef Gastón; Moro (dormilón), Trueno II (ladrador); 3 evento(s) |
-| 24 | El ensayo general | 180 s | Corona | sin alarma · $7.000 | Valentina, Don Alfonso, Gorila (guardaespaldas); Fiera (perseguidor); 3 cámaras |
-| 25 | El último golpe | 180 s | Corona | $8.000 · que no te descubran | Don Alfonso, Mayordomo Ernesto, Gorila (guardaespaldas); Fantasma (dormilón), Trueno III (ladrador), Rey (perseguidor); 4 cámaras; 2 evento(s) |
+| 1 | Bienvenido al Exclusivo | 100 s | Corona | $5.000 · que no te descubran | Don Alfonso; Duque (ladrador); 2 cámaras |
+| 2 | La diva | 100 s | Disco de oro | $5.000 · que no te descubran | Valentina, Chef Gastón |
+| 3 | El mayordomo | 105 s | Huevo enjoyado | escondite sin ser visto · $5.500 | Don Alfonso, Mayordomo Ernesto |
+| 4 | Cocina de autor | 100 s | Violín antiguo | que el perro no ladre · $5.000 | Chef Gastón; Pimienta (ladrador) |
+| 5 | El guardaespaldas | 105 s | Corona | que no te descubran · $5.500 | Valentina, Gorila (guardaespaldas) |
+| 6 | La condesa | 100 s | Estampilla rara | sin alarma · que el perro no ladre | Condesa Victoria; Bizcocho (dormilón); 2 cámaras |
+| 7 | Noche de gala | 115 s | Diamante | $6.000 · que no te descubran | Don Alfonso, Valentina, Condesa Victoria, Chef Gastón; 2 evento(s) |
+| 8 | Museo privado | 115 s | Huevo enjoyado | sin alarma · escondite sin ser visto | Mayordomo Ernesto; 4 cámaras |
+| 9 | Perros de raza | 105 s | Violín antiguo | que el perro no te alcance · $5.500 | Condesa Victoria; Duquesa (perseguidor), Barón (perseguidor), Coco (ladrador) |
+| 10 | El inventor | 100 s | Lingote de oro | sin alarma · $5.000 | Profesor Bernardo; 3 cámaras; 2 evento(s) |
+| 11 | Corte total | 105 s | Corona | que no te descubran · $6.000 | Don Alfonso, Valentina; 2 cámaras; 3 evento(s) |
+| 12 | Fiesta en la mansión | 115 s | Huevo enjoyado | $6.500 · que el perro no te alcance | Valentina, Chef Gastón, Don Alfonso; Tornado II (perseguidor); 2 evento(s) |
+| 13 | Sala de trofeos | 100 s | Disco de oro | sin alarma · $5.500 | Gorila (guardaespaldas); 2 cámaras |
+| 14 | Doble vigilancia | 115 s | Diamante | que no te descubran · $6.000 | Mayordomo Ernesto, Gorila (guardaespaldas) |
+| 15 | La herencia | 100 s | Corona | que el perro no ladre · que no te descubran | Condesa Victoria; Nube (dormilón), Algodón (dormilón) |
+| 16 | Concierto privado | 105 s | Violín antiguo | sin alarma · $5.500 | Valentina, Chef Gastón; 3 cámaras; 1 evento(s) |
+| 17 | El estudio del magnate | 115 s | Estampilla rara | sin alarma · que no te descubran | Don Alfonso, Mayordomo Ernesto; Rufo (ladrador); 3 cámaras |
+| 18 | Tres perros, tres cámaras | 115 s | Huevo enjoyado | sin alarma · que el perro no te alcance | Profesor Bernardo; Tuerca (dormilón), Tornillo (ladrador), Turbo (perseguidor); 3 cámaras |
+| 19 | La bóveda | 115 s | Corona | sin alarma · $6.500 | Don Alfonso, Valentina; Sombra (perseguidor); 4 cámaras |
+| 20 | Cena con el chef | 115 s | Diamante | que el perro no ladre · $6.500 | Chef Gastón, Don Alfonso, Condesa Victoria; Canela (ladrador); 2 evento(s) |
+| 21 | Todos alerta | 115 s | Violín antiguo | que el perro no te alcance · $5.500 | Mayordomo Ernesto, Gorila (guardaespaldas); Rayo II (perseguidor), Centella (perseguidor) |
+| 22 | La colección completa | 120 s | Escultura | sin alarma · escondite sin ser visto | Condesa Victoria, Mayordomo Ernesto; 4 cámaras |
+| 23 | Tormenta | 115 s | Huevo enjoyado | que no te descubran · que el perro no ladre | Don Alfonso, Valentina, Chef Gastón; Moro (dormilón), Trueno II (ladrador); 3 evento(s) |
+| 24 | El ensayo general | 120 s | Corona | sin alarma · $7.000 | Valentina, Don Alfonso, Gorila (guardaespaldas); Fiera (perseguidor); 3 cámaras |
+| 25 | El último golpe | 120 s | Corona | $8.000 · que no te descubran | Don Alfonso, Mayordomo Ernesto, Gorila (guardaespaldas); Fantasma (dormilón), Trueno III (ladrador), Rey (perseguidor); 4 cámaras; 2 evento(s) |
 
 Objetos nuevos: corona, huevo enjoyado, estampilla rara, violín antiguo y disco de oro. Dueños nuevos:
 Don Alfonso, Valentina (casi no oye mientras canta), Mayordomo Ernesto (oye muy bien y revisa

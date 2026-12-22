@@ -4,7 +4,7 @@
 	"number": 8,
 	"title": "Siesta vigilada",
 	"description": "Don Tito duerme la siesta en el living, Manchita duerme en el pasillo y una cámara cuida el diamante del dormitorio. Todo el mundo duerme... menos la cámara.",
-	"time_limit": 120,
+	"time_limit": 80,
 	"hints": [
 		"Manchita duerme frente al dormitorio: pasá caminando despacio.",
 		"La cámara del dormitorio gira: robá el diamante cuando mire para otro lado.",

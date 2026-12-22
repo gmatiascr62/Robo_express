@@ -7,28 +7,29 @@ var r
 func test_buy_upgrade_charges_and_levels_up() -> void:
 	var save := SaveSchema.default_data()
 	var bal := GameData.balance
-	save["money"] = 450
+	save["money"] = 900
 	var res := Progression.buy_upgrade(save, bal, "backpack")
 	r.check(not res["ok"], "cannot buy without enough money")
 	r.eq(res["reason"], "money", "reason: money")
-	r.eq(save["money"], 450, "money untouched on failure")
+	r.eq(save["money"], 900, "money untouched on failure")
 	r.eq(save["upgrades"]["backpack"], 0, "level untouched on failure")
-	save["money"] = 2000
+	save["money"] = 4000
 	res = Progression.buy_upgrade(save, bal, "backpack")
 	r.check(res["ok"], "buy backpack level 1")
-	r.eq(save["money"], 1500, "charged $500")
+	r.eq(save["money"], 3000, "charged $1.000")
 	r.eq(Progression.upgrade_value(bal, "backpack", save["upgrades"]["backpack"]), 15.0, "15 slots")
 	res = Progression.buy_upgrade(save, bal, "backpack")
-	r.eq(save["money"], 300, "charged $1.200 for level 2")
+	r.eq(save["money"], 600, "charged $2.400 for level 2")
 	r.eq(Progression.upgrade_value(bal, "backpack", save["upgrades"]["backpack"]), 20.0, "20 slots")
 
 
 func test_upgrade_prices_match_spec_and_cap() -> void:
 	var bal := GameData.balance
+	# Twice the prices of the design document (balance pass after playtesting).
 	var spec := {
-		"backpack": [500, 1200, 2500, 4500],
-		"shoes": [600, 1400, 2800, 5000],
-		"gloves": [400, 1000, 2200, 4000],
+		"backpack": [1000, 2400, 5000, 9000],
+		"shoes": [1200, 2800, 5600, 10000],
+		"gloves": [800, 2000, 4400, 8000],
 	}
 	for kind: String in spec:
 		r.eq(Progression.upgrade_max_level(bal, kind), 4, "%s has four levels" % kind)
@@ -42,7 +43,7 @@ func test_upgrade_prices_match_spec_and_cap() -> void:
 	var res := Progression.buy_upgrade(save, bal, "gloves")
 	r.check(not res["ok"], "cannot buy past level 4")
 	r.eq(res["reason"], "max", "reason: max")
-	r.eq(save["money"], 999999 - 7600, "only four purchases charged")
+	r.eq(save["money"], 999999 - 15200, "only four purchases charged")
 	r.eq(Progression.upgrade_value(bal, "gloves", 4), 0.5, "gloves +50% at max (total, not stacked)")
 	r.check(not Progression.buy_upgrade(save, bal, "jetpack")["ok"], "unknown upgrade rejected")
 

@@ -216,3 +216,12 @@ Después se copian a `store/screenshots/` pasándolas a RGB (Play no acepta tran
 - [ ] El tutorial no da dinero ni estrellas; el botón TUTORIAL del menú lo repite cuando quieras.
 - [ ] En cualquier misión: llegar a la puerta con el objetivo principal termina la misión sin tocar nada.
 - [ ] Llegar sin el objetivo: aparece "Te falta: ..." y el botón ESCAPAR para irse igual (sin estrellas).
+
+## Balance (versión 0.9)
+
+- [ ] El tutorial explica el sigilo (bolita dentro del círculo) en el primer paso.
+- [ ] Tiempos 35% más cortos: ¿alguna misión queda imposible de terminar a tiempo?
+- [ ] Mejoras al doble de precio: con 2–3 misiones no se compra todo.
+- [ ] Los dueños ven más lejos y te descubren más rápido: ¿se siente justo?
+Para medir de nuevo los tiempos: `res://tests/tools/measure_times.tscn` y después
+`python3 tools/design/set_time_limits.py <salida.jsonl> --write`.

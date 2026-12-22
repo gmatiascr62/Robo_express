@@ -4,7 +4,7 @@
 	"number": 3,
 	"title": "Cuidado con Firulais",
 	"description": "Doña Rosa dejó la notebook en el escritorio, pero Firulais duerme en el pasillo. Si hacés ruido se despierta y ladra.",
-	"time_limit": 90,
+	"time_limit": 60,
 	"hints": [
 		"Firulais duerme en el pasillo: pasá caminando en silencio (joystick apenas inclinado).",
 		"Si corrés o caminás cerca, se despierta y ladra para avisarle a Doña Rosa.",

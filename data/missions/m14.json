@@ -4,7 +4,7 @@
 	"number": 4,
 	"title": "Dos perros, un problema",
 	"description": "Carlos se mudó con Siesta, que duerme en el pasillo, y Bocha, que ladra por todo. Robá el jarrón del estudio sin que ninguno abra la boca.",
-	"time_limit": 130,
+	"time_limit": 85,
 	"hints": [
 		"Siesta duerme en el pasillo: pasá caminando despacio.",
 		"Bocha camina por el living y ladra si te ve.",

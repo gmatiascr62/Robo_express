@@ -4,7 +4,7 @@
 	"number": 13,
 	"title": "La veterinaria",
 	"description": "La doctora Paz cuida tres perros en su casa: uno duerme, otro ladra y otro corre. El lingote de oro está en su consultorio.",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"Tres perros distintos: identificá cuál es cuál antes de moverte.",
 		"El que duerme está en el pasillo; el que ladra, en el garaje; el que corre, en el living.",

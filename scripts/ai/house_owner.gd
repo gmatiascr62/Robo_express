@@ -148,7 +148,7 @@ func _perceive(dt: float) -> void:
 		var visibility: float = {Player.Mode.IDLE: 0.8, Player.Mode.SNEAK: 0.7,
 				Player.Mode.WALK: 1.0, Player.Mode.RUN: 1.4}[player.mode]
 		var alert := 1.5 if state in [State.SUSPICIOUS, State.INVESTIGATE, State.SEARCH, State.INSPECT] else 1.0
-		suspicion = minf(1.0, suspicion + p("detection_rate", 1.0) * dt * proximity * visibility * alert)
+		suspicion = minf(1.0, suspicion + p("detection_rate", 1.0) * _global("detection_mult") * dt * proximity * visibility * alert)
 		last_known = player.global_position
 	elif state != State.CHASE:
 		suspicion = maxf(0.0, suspicion - p("suspicion_decay", 0.3) * dt)
@@ -172,7 +172,12 @@ func _perceive(dt: float) -> void:
 
 
 func vision_range() -> float:
-	return p("vision_range", 300) * vision_scale
+	return p("vision_range", 300) * _global("vision_mult") * vision_scale
+
+
+## Difficulty multipliers shared by every owner (balance.json "owners").
+static func _global(key: String) -> float:
+	return float(GameData.balance.get("owners", {}).get(key, 1.0))
 
 
 func _can_see(to_p: Vector2, dist: float) -> bool:

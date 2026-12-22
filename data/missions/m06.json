@@ -4,7 +4,7 @@
 	"number": 6,
 	"title": "El ladrido de Pocho",
 	"description": "Nico vive con los auriculares puestos y casi no oye nada. Pero Pocho, su perro, ladra apenas ve a alguien y Nico sí lo escucha. Robá el joyero del escritorio.",
-	"time_limit": 100,
+	"time_limit": 65,
 	"hints": [
 		"Pocho no muerde: ladra. Si te ve, Nico viene a mirar.",
 		"Nico casi no oye tus pasos, pero los ladridos sí.",

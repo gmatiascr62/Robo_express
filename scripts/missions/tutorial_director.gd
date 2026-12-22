@@ -7,10 +7,10 @@ extends Node
 signal step_changed(index: int, id: String)
 
 const STEPS := [
-	{"id": "move", "text": "¡Bienvenido! Mové el joystick para caminar. Si lo inclinás poco, caminás en silencio."},
+	{"id": "move", "text": "¡Bienvenido! Mové el joystick para caminar. Si movés la bolita poco, sin salir del círculo de adentro, vas en sigilo: más lento y sin hacer ruido."},
 	{"id": "steal", "text": "Lo que brilla en celeste se puede robar. Acercate al teléfono del dormitorio y quedate cerca hasta que se llene el círculo."},
 	{"id": "backpack", "text": "¡Bien! Todo lo que robás va a la mochila (arriba a la derecha). Tocala para ver lo que llevás."},
-	{"id": "main", "text": "Lo dorado es el objetivo principal: el reloj del living. Don Roberto duerme ahí: caminá despacio, sin CORRER, para no despertarlo."},
+	{"id": "main", "text": "Lo dorado es el objetivo principal: el reloj del living. Don Roberto duerme ahí: cerca de él andá en sigilo (la bolita dentro del círculo) para no despertarlo."},
 	{"id": "hide", "text": "¡Se está despertando! Rápido: andá al ropero y tocá OCULTAR."},
 	{"id": "wait", "text": "Escondido nadie te ve. Esperá a que Don Roberto vuelva a dormirse."},
 	{"id": "leave", "text": "Ya se durmió. Tocá SALIR para dejar el ropero."},

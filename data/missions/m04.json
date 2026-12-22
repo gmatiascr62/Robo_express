@@ -4,7 +4,7 @@
 	"number": 4,
 	"title": "Sonríe a la cámara",
 	"description": "Carlos cuida su consola nueva con cámaras de seguridad. Si una cámara te detecta del todo, suena la alarma y Carlos viene corriendo.",
-	"time_limit": 120,
+	"time_limit": 80,
 	"hints": [
 		"Las cámaras se ponen amarillas mientras te detectan: salí del cono antes de que se pongan rojas.",
 		"Si suena la alarma, Carlos va a ver qué pasó. Escondete o alejate.",

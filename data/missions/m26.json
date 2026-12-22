@@ -4,7 +4,7 @@
 	"number": 1,
 	"title": "Bienvenido al Exclusivo",
 	"description": "Mansiones, cámaras y dueños que no se pierden nada. Don Alfonso guarda una corona en su oficina. Duque, su perro, ladra desde el garaje.",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"Las mansiones son enormes: mirá el mapa del pasillo antes de elegir puerta.",
 		"La oficina tiene cámara: esperá que gire antes de entrar.",

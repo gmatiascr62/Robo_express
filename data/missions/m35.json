@@ -4,7 +4,7 @@
 	"number": 10,
 	"title": "El inventor",
 	"description": "El profesor Bernardo inventa cosas que fallan: la luz se corta seguido. Cuando se corta, las cámaras se apagan. Robá el lingote del laboratorio.",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"Cuando se corta la luz, las cámaras se apagan y el profesor ve menos.",
 		"El laboratorio (estudio) tiene dos cámaras.",

@@ -4,7 +4,7 @@
 	"number": 7,
 	"title": "Doble turno",
 	"description": "Javier y Lucía están los dos en casa. Lucía no se pierde su novela y Javier arregla cosas en el garaje. Llevate el televisor gigante sin que ninguno de los dos te vea.",
-	"time_limit": 120,
+	"time_limit": 80,
 	"hints": [
 		"Hay dos dueños: mirá dónde está cada uno antes de moverte.",
 		"El televisor ocupa 4 espacios y tarda en robarse: esperá a que Lucía deje el sillón.",

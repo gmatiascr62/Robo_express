@@ -4,7 +4,7 @@
 	"number": 5,
 	"title": "El gran golpe",
 	"description": "La señora Elena guarda una joya especial en su sala de trofeos, custodiada por Tornado, un perro que persigue a los intrusos. Casa grande y cualquier cosa puede pasar.",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"Tornado patrulla la sala de trofeos: si te ve, te persigue y te frena.",
 		"Usá el ropero de la sala para esconderte y esperá a que Tornado se aleje.",

@@ -4,7 +4,7 @@
 	"number": 10,
 	"title": "Fiesta sorpresa",
 	"description": "Lucía organiza una fiesta sorpresa: invitados que van y vienen, el timbre que no para. Nadie va a notar que falta la consola... ¿no?",
-	"time_limit": 150,
+	"time_limit": 100,
 	"hints": [
 		"Hay tres personas y llegan visitas: el pasillo es peligroso.",
 		"Cuando suena el timbre todos miran la puerta: ese es tu momento.",
