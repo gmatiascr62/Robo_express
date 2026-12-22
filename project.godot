@@ -27,6 +27,7 @@ GameState="*res://autoload/game_state.gd"
 Sfx="*res://autoload/sfx.gd"
 Music="*res://autoload/music.gd"
 AdManager="*res://autoload/ad_manager.gd"
+FpsOverlay="*res://autoload/fps_overlay.gd"
 
 [display]
 

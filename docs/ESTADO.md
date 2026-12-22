@@ -170,11 +170,11 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 | 50 misiones | ✅ 50 de 50: Barrio Tranquilo (10), Barrio Residencial (15) y Barrio Exclusivo (25) |
 | Ajustar dificultad y economía | 🟡 misiones 6–50 probadas con el bot; falta balance jugando |
 | Gráficos y sonidos finales | ✅ arte y sonido propios generados por código (sin archivos de terceros); falta escucharlos y verlos en un teléfono |
-| Optimizar rendimiento | ❌ sin medir en un teléfono de gama media |
+| Optimizar rendimiento | 🟡 contador de FPS en Ajustes para medir en el teléfono; falta medir en uno de gama media |
 | Exportación Android y AAB | ✅ preset "Android Release" (Gradle, `targetSdk` 36, `minSdk` 24, arm64 + armv7) |
 | GitHub Actions | ✅ pruebas + APK simulado + APK con AdMob + AAB firmado (secrets) |
 | Requisitos de Google Play | 🟡 guía en `docs/PUBLICACION.md`; créditos y licencias en el juego; botón de política de privacidad cuando haya URL |
-| Materiales de publicación | 🟡 `store/`: icono 512, gráfico 1024×500, 7 capturas; textos en `docs/FICHA_TIENDA.md` |
+| Materiales de publicación | ✅ `store/`: icono 512, gráfico 1024×500, 8 capturas 1920×1080 con el arte nuevo; textos en `docs/FICHA_TIENDA.md` |
 
 ### Misiones 6–10
 

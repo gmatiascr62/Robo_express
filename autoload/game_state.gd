@@ -79,6 +79,16 @@ func music_volume() -> float:
 	return float(data["settings"]["music_volume"])
 
 
+func show_fps() -> bool:
+	return bool(data["settings"].get("show_fps", false))
+
+
+func set_show_fps(value: bool) -> void:
+	data["settings"]["show_fps"] = value
+	FpsOverlay.apply()
+	save()
+
+
 ## Changes a volume ("music" or "sfx", 0..1) and applies it right away.
 ## Pass persist=false while a slider is being dragged and save at the end.
 func set_volume(kind: String, value: float, persist: bool = true) -> void:

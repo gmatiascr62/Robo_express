@@ -21,6 +21,21 @@ func _ready() -> void:
 		await _mission_starts(OS.get_environment("SHOT_MISSIONS").split(","), 60)
 		get_tree().quit()
 		return
+	if OS.get_environment("SHOT_ONLY") == "store":
+		await _store_shots()
+		get_tree().quit()
+		return
+	if OS.get_environment("SHOT_ONLY") == "fps":
+		GameState.data["settings"]["show_fps"] = true
+		FpsOverlay.apply()
+		var settings: Control = load("res://scenes/ui/settings.tscn").instantiate()
+		add_child(settings)
+		await _wait(1.2)
+		await _shot("88_settings_fps")
+		settings.queue_free()
+		await _mission_starts(["m50"], 89)
+		get_tree().quit()
+		return
 	if OS.get_environment("SHOT_ONLY") == "backpack":
 		await _backpack_shots()
 		get_tree().quit()
@@ -400,6 +415,208 @@ func _phase4_shots() -> void:
 	get_tree().current_scene = null
 	get_tree().paused = false
 	m.queue_free()
+
+
+# --- Google Play screenshots (SHOT_ONLY=store, best at --resolution 1920x1080) ---
+
+func _store_mission(id: String) -> MissionController:
+	GameState.data = SaveSchema.default_data()
+	var m: MissionController = MISSION_SCENE.instantiate()
+	m.mission_id = id
+	m.seed_value = 5
+	add_child(m)
+	get_tree().current_scene = m
+	while m.phase != MissionController.Phase.PLAYING:
+		await get_tree().process_frame
+	m.hud.drive_player_input = false
+	m._hint_index = 99
+	m.hud.show_hint("")
+	if m.hud._toast_tween:
+		m.hud._toast_tween.kill()
+	m.hud.toast.text = ""
+	return m
+
+
+func _store_end(m: MissionController) -> void:
+	get_tree().current_scene = null
+	get_tree().paused = false
+	m.queue_free()
+	await get_tree().process_frame
+
+
+## Center of the walkable tile closest to `tile` (no wall, no furniture).
+func _floor(m: MissionController, tile: Vector2) -> Vector2:
+	var layout: Array = m.mission["layout"]
+	var best := Vector2.ZERO
+	var best_d := INF
+	for y in layout.size():
+		for x in (layout[y] as String).length():
+			if (layout[y] as String)[x] == "#":
+				continue
+			var blocked := false
+			for f: Dictionary in m.mission["furniture"]:
+				var r: Array = f["rect"]
+				if x >= r[0] and x < r[0] + r[2] and y >= r[1] and y < r[1] + r[3]:
+					blocked = true
+			var d := Vector2(x + 0.5, y + 0.5).distance_to(tile)
+			if not blocked and d < best_d:
+				best_d = d
+				best = Vector2(x + 0.5, y + 0.5)
+	return best * Layers.TILE
+
+
+func _main_item(m: MissionController) -> Stealable:
+	for n in m.entities.get_children():
+		if n is Stealable and n.is_main:
+			return n
+	return null
+
+
+func _pose_owner(o: HouseOwner, at: Vector2, face: Vector2, anim: StringName = &"idle") -> void:
+	o.freeze()
+	o.global_position = at
+	o.facing = face.normalized()
+	o._update_cone()
+	o.visual.set_facing_from_vector(face)
+	o.visual.anim = anim
+
+
+func _pose_dog(d: Dog, at: Vector2, face: Vector2, state: int) -> void:
+	d.freeze()
+	d.global_position = at
+	d.facing = face.normalized()
+	d.state = state
+	d._update_cone()
+	d._update_visual()
+
+
+func _store_shots() -> void:
+	# 1. Stealing the crown in a mansion while the owner looks the other way.
+	var m := await _store_mission("m26")
+	var item := _main_item(m)
+	var tile := item.global_position / Layers.TILE
+	m.threats.set_active(false)
+	m.player.global_position = item.global_position + Vector2(40, 36)
+	var o: HouseOwner = m.owners[0]
+	_pose_owner(o, _floor(m, tile + Vector2(-5, 2)), Vector2.LEFT)
+	for d: Dog in m.dogs:
+		d.freeze()
+	await _wait(1.4)
+	await _shot("s01_stealing")
+	await _store_end(m)
+
+	# 2. Hiding in a wardrobe while the butler checks the room.
+	m = await _store_mission("m28")
+	m.threats.set_active(false)
+	var spot: HidingSpot = m.house["hiding_spots"][0]
+	var best := INF
+	for hs: HidingSpot in m.house["hiding_spots"]:
+		var dd := hs.global_position.distance_to(m.player.global_position)
+		if dd < best:
+			best = dd
+			spot = hs
+	m.player.global_position = spot.global_position + Vector2(0, 50)
+	await _wait(0.2)
+	m.player.hide_in(spot)
+	var ernesto: HouseOwner = m.owners[1]
+	var stile := spot.global_position / Layers.TILE
+	var at := _floor(m, stile + Vector2(1.5, -2.5))
+	_pose_owner(ernesto, at, spot.global_position - at, &"look")
+	ernesto._set_suspicious(spot.global_position)
+	ernesto.freeze()
+	await _wait(1.0)
+	await _shot("s02_hiding")
+	await _store_end(m)
+
+	# 3. Chase: the owner and the doberman after the thief, loot in the bag.
+	m = await _store_mission("m21")
+	var mauro: HouseOwner = m.owners[0]
+	var dog: Dog = m.dogs[0]
+	var start := m.player.global_position / Layers.TILE
+	m.player.global_position = _floor(m, start + Vector2(0, -4))
+	var e := Inventory.make_entry("trophy", GameData.items["trophy"], true)
+	m.player.inventory.add(e)
+	m.hud.refresh_status()
+	mauro.global_position = m.player.global_position + Vector2(-260, -10)
+	dog.global_position = m.player.global_position + Vector2(-170, 20)
+	mauro._start_chase()
+	dog._set_state(Dog.State.CHASE)
+	m.player.touch_vector = Vector2(1, 0.15)
+	m.player.touch_run = true
+	await _wait(0.45)
+	m.threats.freeze_all()
+	await _shot("s03_chase")
+	await _store_end(m)
+
+	# 4. Three dogs, three breeds.
+	m = await _store_mission("m43")
+	m.threats.set_active(false)
+	for ow: HouseOwner in m.owners:
+		ow.global_position = Vector2(-5000, -5000)
+	var p0 := m.player.global_position / Layers.TILE + Vector2(0, -3)
+	m.player.global_position = _floor(m, p0)
+	var poses := [[Vector2(-4, -1), Vector2.RIGHT, Dog.State.SLEEP], [Vector2(4, -1), Vector2.LEFT, Dog.State.BARK], [Vector2(3, 1.5), Vector2.LEFT, Dog.State.ALERT]]
+	for i in mini(3, m.dogs.size()):
+		var dg: Dog = m.dogs[i]
+		var pose: Array = poses[["sleeper", "barker", "chaser"].find(dg.kind)]
+		_pose_dog(dg, _floor(m, p0 + pose[0]), pose[1], pose[2])
+	await _wait(0.8)
+	await _shot("s04_dogs")
+	await _store_end(m)
+
+	# 5. Security cameras and the alarm going off.
+	m = await _store_mission("m33")
+	var cam: Node2D = m.threats.cameras[0]
+	m.player.global_position = _floor(m, cam.global_position / Layers.TILE + Vector2(-2, 3))
+	m.threats.alarm.trigger(m.player.global_position)
+	await _wait(0.6)
+	m.threats.freeze_all()
+	m.threats.alarm.set_physics_process(false)
+	await _shot("s05_alarm")
+	await _store_end(m)
+
+	# 6. Results with three stars.
+	m = await _store_mission("m01")
+	m.threats.freeze_all()
+	for id: String in ["gold_watch", "phone", "notebook"]:
+		if GameData.items.has(id):
+			m.player.inventory.add(Inventory.make_entry(id, GameData.items[id], id == m.mission["objectives"]["main"]["item"]))
+	m.finish("escaped")
+	await _wait(1.8)
+	await _shot("s06_results")
+	await _store_end(m)
+
+	# 7. Neighborhoods with progress, Exclusivo tab.
+	GameState.data = SaveSchema.default_data()
+	GameState.data["money"] = 18400
+	var ids := []
+	for i in range(1, 32):
+		ids.append("m%02d" % i)
+	GameState.data["unlocked_missions"] = ids
+	for id: String in ids.slice(0, 30):
+		GameState.data["mission_stars"][id] = [true, true, id < "m22"]
+	var hoods: Control = load("res://scenes/ui/neighborhoods.tscn").instantiate()
+	add_child(hoods)
+	await _wait(0.6)
+	await _shot("s07_neighborhoods")
+	hoods.queue_free()
+	await get_tree().process_frame
+
+	# 8. Shop with some upgrades bought.
+	GameState.data["upgrades"] = {"backpack": 2, "shoes": 1, "gloves": 1}
+	var shop: Control = load("res://scenes/ui/shop.tscn").instantiate()
+	add_child(shop)
+	await _wait(0.6)
+	await _shot("s08_shop")
+	shop.queue_free()
+	await get_tree().process_frame
+
+	# 9. Main menu.
+	var menu: Control = load("res://scenes/ui/main_menu.tscn").instantiate()
+	add_child(menu)
+	await _wait(0.8)
+	await _shot("s09_menu")
+	menu.queue_free()
 
 
 func _wait(seconds: float) -> void:

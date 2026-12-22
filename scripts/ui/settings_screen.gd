@@ -1,5 +1,5 @@
 extends ScreenBase
-## AJUSTES: music and sound volume, and resetting progress.
+## AJUSTES: music and sound volume, FPS counter, privacy, credits and resetting progress.
 
 var _modal: Control
 
@@ -20,6 +20,12 @@ func _build(box: VBoxContainer) -> void:
 	panel.add_child(v)
 	v.add_child(_volume_row("Música", "music", GameState.music_volume()))
 	v.add_child(_volume_row("Efectos", "sfx", GameState.sfx_volume()))
+	var fps := UiTheme.button(_fps_text(), func() -> void: pass, 400)
+	fps.pressed.connect(func() -> void:
+		GameState.set_show_fps(not GameState.show_fps())
+		fps.text = _fps_text())
+	fps.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(fps)
 	if AdManager.can_change_consent():
 		var consent := UiTheme.button("PRIVACIDAD DE ANUNCIOS", AdManager.change_consent, 400)
 		consent.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -42,6 +48,10 @@ func _build(box: VBoxContainer) -> void:
 	var version := UiTheme.label(version_text, 18, UiTheme.INK.lightened(0.35))
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(version)
+
+
+static func _fps_text() -> String:
+	return "CONTADOR DE FPS: " + ("SÍ" if GameState.show_fps() else "NO")
 
 
 func _volume_row(text: String, kind: String, value: float) -> HBoxContainer:

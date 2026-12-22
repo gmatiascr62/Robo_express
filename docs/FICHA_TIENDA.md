@@ -51,11 +51,13 @@ quiere, la descripción puede decir "50 misiones".
 |---|---|---|
 | Icono | 512×512 PNG | `store/icon_512.png` (tu arte) |
 | Gráfico de funciones | 1024×500 PNG/JPG | `store/feature_graphic_1024x500.png` (portada recortada + título) |
-| Capturas de teléfono | 2 a 8, lado mínimo 320 px | `store/screenshots/01…07` (1280×720) |
+| Capturas de teléfono | 2 a 8, lado mínimo 320 px | `store/screenshots/01…08` (1920×1080, sin transparencia) |
 
-Las capturas son del juego real (generadas con `tests/tools/screenshots.tscn`). Algunas muestran
-el texto de consejo de la misión. Para que Google pueda destacar el juego conviene sumar capturas
-de 1920×1080 tomadas en un teléfono.
+Las 8 capturas son del juego real, con el arte nuevo. Se generan con
+`SHOT_ONLY=store` en `tests/tools/screenshots.tscn` (comando en `docs/PRUEBAS_MANUALES.md`), que arma cada escena
+(robo, escondite, persecución, perros, alarma, resultados, barrios, menú) sin textos de consejo.
+Orden sugerido para subirlas: 01 menú, 02 robando la corona, 03 escondido, 04 persecución, 05 los tres
+perros, 06 alarma, 07 tres estrellas, 08 barrios. El gráfico de funciones no cambió (usa tu portada).
 
 ## Clasificación y público
 

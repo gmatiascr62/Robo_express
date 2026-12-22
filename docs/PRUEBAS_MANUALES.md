@@ -183,3 +183,25 @@ Para ver el registro: `adb logcat -s godot | grep AdManager`.
 - [ ] Al robar, el objeto y "+$" vuelan hasta la mochila y la mochila rebota.
 - [ ] El botín ($) se lee debajo de la mochila y no lo tapa el botón de pausa.
 - [ ] En pantallas alargadas o con esquinas redondeadas, pausa y mochila no quedan cortadas.
+
+## Rendimiento (contador de FPS)
+
+Activarlo en AJUSTES → CONTADOR DE FPS (queda guardado). Arriba al centro muestra:
+`60 FPS · mín 52 · 16.7 ms` = promedio de los últimos 2 s, el peor cuadro y el tiempo por cuadro.
+Verde desde 55, amarillo desde 40, rojo abajo (el color sigue al peor cuadro).
+
+- [ ] Jugar una misión chica (m01) y anotar FPS y mínimo.
+- [ ] Jugar una mansión grande del Exclusivo (m43, m50: tres perros, cámaras) en una persecución.
+- [ ] Salir a otra app y volver: el juego vuelve en pausa y el contador sigue.
+- [ ] Anotar modelo del teléfono y los números para el ajuste.
+
+Nota: en las capturas de la computadora (sin GPU, render por software) da ~28 FPS; ese número
+no representa un teléfono.
+
+## Capturas para Google Play
+
+```
+xvfb-run -a -s "-screen 0 1920x1080x24" $GODOT --path . --rendering-driver opengl3 \
+  --resolution 1920x1080 res://tests/tools/screenshots.tscn   # con SHOT_ONLY=store SHOT_DIR=...
+```
+Después se copian a `store/screenshots/` pasándolas a RGB (Play no acepta transparencia).
