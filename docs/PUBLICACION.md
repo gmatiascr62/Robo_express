@@ -71,11 +71,29 @@ como dispositivo de prueba en AdMob.
 6. AdMob: vincular la app de Play, configurar el mensaje de consentimiento (GDPR) en
    **Privacidad y mensajes**, publicar `app-ads.txt` en tu sitio.
 
-## 6. Política de privacidad pública
+## 6. Sitio web: política de privacidad (Firebase Hosting, gratis)
 
-Completar `docs/POLITICA_PRIVACIDAD.md` (nombre, correo, fecha), publicarla (por ejemplo con GitHub
-Pages) y poner la URL en `data/app.json` → `privacy_url`: así aparece el botón
-**POLÍTICA DE PRIVACIDAD** en Ajustes.
+La política ya está escrita en `web/privacidad.html` (español e inglés, elige el idioma del teléfono).
+El workflow **Sitio web (Firebase Hosting)** publica la carpeta `web/` cada vez que cambia en `main`
+(o a mano desde Actions → Run workflow). Funciona aunque el repo sea privado.
+
+Una sola vez, en tu cuenta:
+
+1. https://console.firebase.google.com → **Agregar proyecto** → nombre `robo-express`
+   (Google Analytics: no hace falta). Anotá el **ID del proyecto** (por ejemplo `robo-express-1a2b3`).
+   Plan Spark (gratis).
+2. En el proyecto: **Compilación → Hosting → Comenzar** (podés saltear los pasos de la CLI).
+3. **Configuración del proyecto (engranaje) → Cuentas de servicio → Generar nueva clave privada**:
+   se descarga un JSON. No lo subas al repo.
+4. En GitHub, repo → **Settings → Secrets and variables → Actions**:
+   - pestaña **Secrets** → New repository secret `FIREBASE_SERVICE_ACCOUNT_ROBO_EXPRESS` = el contenido
+     completo del JSON. Después borrá el archivo de tu computadora.
+   - pestaña **Variables** → New repository variable `FIREBASE_PROJECT_ID` = el ID del paso 1.
+5. Actions → **Sitio web (Firebase Hosting)** → Run workflow.
+
+Queda en `https://<ID>.web.app/privacidad`. Esa URL va en Play Console y en `data/app.json` →
+`privacy_url` (así aparece el botón **POLÍTICA DE PRIVACIDAD** en Ajustes).
+Cuando tengas AdMob, el archivo `web/app-ads.txt` se agrega en esta misma carpeta.
 
 ## Qué está verificado
 
