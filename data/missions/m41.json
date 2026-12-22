@@ -1,0 +1,518 @@
+{
+	"id": "m41",
+	"neighborhood": "exclusivo",
+	"number": 16,
+	"title": "Concierto privado",
+	"description": "Valentina da un concierto en su living para invitados. Gastón sirve la cena y hay cámaras por todos lados. El violín está en el estudio.",
+	"time_limit": 105,
+	"hints": [
+		"Durante el concierto todos miran a Valentina, pero las cámaras no.",
+		"El timbre suena cuando llega otro invitado: todos miran la puerta.",
+		"¡Tenés el violín! Salí antes del bis."
+	],
+	"layout": [
+		"######################################",
+		"#~~~~~~~~~~#...............#,,,,,,,,,#",
+		"#~~~~~~~~~~#................,,,,,,,,,#",
+		"#~~~~~~~~~~#................,,,,,,,,,#",
+		"#~~~~~~~~~~#...............#,,,,,,,,,#",
+		"#~~~~~~~~~~#...............#,,,,,,,,,#",
+		"#~~~~~~~~~~#...............#,,,,,,,,,#",
+		"#####..###########..###########..#####",
+		"#....................................#",
+		"#....................................#",
+		"#####..#####..##..##########..########",
+		"#~~~~~~~~~~#..#;;;;;#................#",
+		"#~~~~~~~~~~#..#;;;;;#................#",
+		"#~~~~~~~~~~#..#;;;;;#................#",
+		"#~~~~~~~~~~#..#;;;;;#................#",
+		"#~~~~~~~~~~#..#;;;;;#................#",
+		"############EE########################",
+		"######################################"
+	],
+	"player_start": [
+		13.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				18,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				17,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				26,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				24,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "counter",
+			"rect": [
+				28,
+				1,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				36,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				31,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				19,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				15,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				34,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				27,
+				13,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				21,
+				15,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				18,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				31,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				27,
+				2,
+				1,
+				2
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "violin",
+			"spots": [
+				[
+					5.5,
+					14.6
+				],
+				[
+					10.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					6.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "gold_record",
+			"spots": [
+				[
+					12.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					35.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					16.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					31.0,
+					2.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "valentina",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						19.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						14,
+						18
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						6.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						5.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				}
+			]
+		},
+		{
+			"id": "gaston",
+			"routine": [
+				{
+					"action": "snack",
+					"at": [
+						31.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						10,
+						14
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						29.0,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						19.0,
+						5.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				1.4,
+				11.4
+			],
+			"facing": 25,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				26.6,
+				2.4
+			],
+			"facing": 167,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				36.5,
+				8.5
+			],
+			"facing": 180,
+			"sweep": 30,
+			"speed": 25,
+			"range": 420,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			8.6
+		],
+		[
+			34.5,
+			8.6
+		]
+	],
+	"events": {
+		"count": [
+			1,
+			1
+		],
+		"pool": [
+			"visitor",
+			"phone"
+		],
+		"points": {
+			"phone": [
+				19.5,
+				3.5
+			],
+			"visitor": [
+				12.5,
+				9.6
+			],
+			"alarm_clock": [
+				5.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "violin"
+		},
+		"secondary": [
+			{
+				"type": "no_alarm"
+			},
+			{
+				"type": "loot_value",
+				"value": 5500
+			}
+		]
+	}
+}

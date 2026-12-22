@@ -1,0 +1,486 @@
+{
+	"id": "m13",
+	"neighborhood": "residencial",
+	"number": 3,
+	"title": "Noche de póker",
+	"description": "Tano, Chela y Mauro juegan al póker en el comedor. Mientras discuten quién hace trampa, el diamante del dormitorio espera.",
+	"time_limit": 95,
+	"hints": [
+		"Tres jugadores: casi siempre están en la mesa, pero se levantan a buscar comida.",
+		"Desde el comedor ven el pasillo de arriba: pasá cuando estén distraídos.",
+		"¡Tenés el diamante! Que no te vean salir."
+	],
+	"layout": [
+		"#################################",
+		"#~~~~~~~~~#............#,,,,,,,,#",
+		"#~~~~~~~~~#.............,,,,,,,,#",
+		"#~~~~~~~~~#.............,,,,,,,,#",
+		"#~~~~~~~~~#............#,,,,,,,,#",
+		"#~~~~~~~~~#............#,,,,,,,,#",
+		"####..##########..#########..####",
+		"#...............................#",
+		"#...............................#",
+		"##..#####..####..#######..#######",
+		"#;;;;;#,,,,,,,#..#..............#",
+		"#;;;;;#,,,,,,,#..#..............#",
+		"#;;;;;#,,,,,,,#..#..............#",
+		"#;;;;;#,,,,,,,#..#..............#",
+		"###############EE################",
+		"#################################"
+	],
+	"player_start": [
+		16.0,
+		11.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				8,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				4,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				20,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				15,
+				3,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				24,
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				31,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				27,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				5,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				1,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				7,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				12,
+				13,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				23,
+				13,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				20,
+				10,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				18,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				31,
+				13,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				29,
+				13,
+				2,
+				1
+			],
+			"hide": true
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				4,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				27,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				2,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				9,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				24,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				23,
+				2,
+				1,
+				2
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "diamond",
+			"spots": [
+				[
+					9.0,
+					2.4
+				],
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jewelry_box",
+			"spots": [
+				[
+					5.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					21.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "console",
+			"spots": [
+				[
+					24.5,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					2.0,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "piggy_bank",
+			"spots": [
+				[
+					8.5,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					26.5,
+					2.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "tano",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						17.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						14,
+						18
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						26.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						5.5,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						3,
+						4
+					]
+				}
+			]
+		},
+		{
+			"id": "chela",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						13.5,
+						4.5
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						24.5,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						6.5,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		},
+		{
+			"id": "mauro",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						21.5,
+						4.5
+					],
+					"facing": "up",
+					"duration": [
+						16,
+						20
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						31.5,
+						3.4
+					],
+					"facing": "up",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						24.5,
+						7.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "diamond"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 3200
+			},
+			{
+				"type": "not_discovered"
+			}
+		]
+	}
+}

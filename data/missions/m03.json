@@ -1,0 +1,393 @@
+{
+	"id": "m03",
+	"neighborhood": "tranquilo",
+	"number": 3,
+	"title": "Cuidado con Firulais",
+	"description": "Doña Rosa dejó la notebook en el escritorio, pero Firulais duerme en el pasillo. Si hacés ruido se despierta y ladra.",
+	"time_limit": 60,
+	"hints": [
+		"Firulais duerme en el pasillo: pasá caminando en silencio (joystick apenas inclinado).",
+		"Si corrés o caminás cerca, se despierta y ladra para avisarle a Doña Rosa.",
+		"¡Tenés la notebook! Volvé a la puerta sin despertar a Firulais."
+	],
+	"layout": [
+		"############################",
+		"#,,,,,,#..........#~~~~~~~~#",
+		"#,,,,,,#..........#~~~~~~~~#",
+		"#,,,,,,#..........#~~~~~~~~#",
+		"#,,,,,,............~~~~~~~~#",
+		"#,,,,,,#..........#~~~~~~~~#",
+		"####..#####....########..###",
+		"#..........................#",
+		"#..........................#",
+		"###..########..#######..####",
+		"#~~~~~~~~~~~#..#...........#",
+		"#~~~~~~~~~~~#..#...........#",
+		"#~~~~~~~~~~~#..#...........#",
+		"#############EE#############",
+		"############################"
+	],
+	"player_start": [
+		14.0,
+		10.5
+	],
+	"furniture": [
+		{
+			"type": "counter",
+			"rect": [
+				1,
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				6,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				2,
+				4,
+				2,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				11,
+				1,
+				4,
+				1
+			]
+		},
+		{
+			"type": "coffee_table",
+			"rect": [
+				12,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				16,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				17,
+				5,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				19,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				23,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				24,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				20,
+				5,
+				2,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				10,
+				2,
+				2
+			],
+			"hide": true
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				10,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				5,
+				12,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				16,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				23,
+				11,
+				3,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				26,
+				10,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				7,
+				4,
+				1,
+				1
+			]
+		},
+		{
+			"rect": [
+				18,
+				4,
+				1,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				23,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				3,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				22,
+				9,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "notebook",
+			"spots": [
+				[
+					24.0,
+					12.4
+				],
+				[
+					17.5,
+					12.4
+				]
+			]
+		},
+		{
+			"id": "jewelry_box",
+			"spots": [
+				[
+					21.0,
+					2.3
+				],
+				[
+					25.5,
+					5.4
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					10.0,
+					4.6
+				],
+				[
+					15.5,
+					2.3
+				]
+			]
+		},
+		{
+			"id": "watch",
+			"spots": [
+				[
+					3.0,
+					12.4
+				],
+				[
+					8.0,
+					11.5
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "rosa",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						12.5,
+						2.4
+					],
+					"facing": "down",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						3.5,
+						3.0
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						22.5,
+						3.0
+					],
+					"facing": "right",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						9.0,
+						7.8
+					],
+					"facing": "left",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "dormilon",
+			"name": "Firulais",
+			"routine": [
+				{
+					"at": [
+						21.4,
+						8.3
+					],
+					"facing": "left",
+					"duration": [
+						1,
+						1
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "notebook"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 1000
+			},
+			{
+				"type": "dog_silent"
+			}
+		]
+	}
+}

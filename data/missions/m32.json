@@ -1,0 +1,611 @@
+{
+	"id": "m32",
+	"neighborhood": "exclusivo",
+	"number": 7,
+	"title": "Noche de gala",
+	"description": "Cena de gala: Don Alfonso, Valentina, la condesa y el chef Gastón. Llegan invitados y suena el teléfono. El diamante está en la galería.",
+	"time_limit": 115,
+	"hints": [
+		"Cuatro personas: casi siempre en el comedor, pero se mueven entre plato y plato.",
+		"Cuando suena el timbre, todos miran la entrada.",
+		"¡Tenés el diamante! Salí entre los invitados."
+	],
+	"layout": [
+		"#################################################",
+		"#~~~~~~~~~~#..............#............#,,,,,,,,#",
+		"#~~~~~~~~~~#...........................#,,,,,,,,#",
+		"#~~~~~~~~~~#...........................#,,,,,,,,#",
+		"#~~~~~~~~~~#..............#............#,,,,,,,,#",
+		"#~~~~~~~~~~#..............#............#,,,,,,,,#",
+		"#~~~~~~~~~~#..............#............#,,,,,,,,#",
+		"#####..###########..############..#########..####",
+		"#...............................................#",
+		"#...............................................#",
+		"#####..#####..##..#######..############..########",
+		"#~~~~~~~~~~#..#;;;;;#~~~~~~~~~~~#~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#~~~~~~~~~~~#~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#~~~~~~~~~~~#~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#~~~~~~~~~~~#~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#~~~~~~~~~~~#~~~~~~~~~~~~~~~#",
+		"############EE###################################",
+		"#################################################"
+	],
+	"player_start": [
+		13.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				23,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				17,
+				3,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				31,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				31,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				27,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				38,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				36,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "counter",
+			"rect": [
+				40,
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				47,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				43,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				19,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				15,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				25,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				21,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				30,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				21,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				33,
+				13,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				35,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				46,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				39,
+				15,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				18,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				32,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				43,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				25,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				39,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				2,
+				1,
+				2
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "diamond",
+			"spots": [
+				[
+					26.5,
+					14.6
+				],
+				[
+					22.0,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					6.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					35.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					5.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "violin",
+			"spots": [
+				[
+					27.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					24.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					16.0,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "alfonso",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						19.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						14,
+						18
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						5.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						12.5,
+						9.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		},
+		{
+			"id": "valentina",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						14.5,
+						4.5
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						33.0,
+						5.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				}
+			]
+		},
+		{
+			"id": "condesa",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						23.5,
+						4.5
+					],
+					"facing": "up",
+					"duration": [
+						14,
+						18
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						26.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						5,
+						7
+					]
+				}
+			]
+		},
+		{
+			"id": "gaston",
+			"routine": [
+				{
+					"action": "snack",
+					"at": [
+						42.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						10,
+						14
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						24.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			2,
+			2
+		],
+		"pool": [
+			"visitor",
+			"phone",
+			"owner_relocate"
+		],
+		"points": {
+			"phone": [
+				32.5,
+				3.5
+			],
+			"visitor": [
+				12.5,
+				9.6
+			],
+			"alarm_clock": [
+				5.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "diamond"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 6000
+			},
+			{
+				"type": "not_discovered"
+			}
+		]
+	}
+}

@@ -1,0 +1,96 @@
+{
+	"id": "dev_playground",
+	"neighborhood": "tranquilo",
+	"number": 0,
+	"title": "Casa de pruebas",
+	"description": "Solo para desarrollo: todas las mecánicas de la Fase 2 juntas. No afecta el progreso.",
+	"time_limit": 150,
+	"hints": [],
+	"layout": [
+		"##############################",
+		"#~~~~~~~#..........#,,,,,,,,,#",
+		"#~~~~~~~#..........#,,,,,,,,,#",
+		"#~~~~~~~#..........#,,,,,,,,,#",
+		"#~~~~~~~...........,,,,,,,,,,#",
+		"#~~~~~~~#..........#,,,,,,,,,#",
+		"#~~~~~~~#..........#,,,,,,,,,#",
+		"####..#####....#######..######",
+		"#............................#",
+		"#............................#",
+		"#####..######EE#######..######",
+		"#...........###,,,,,,,,,,,,,,#",
+		"#...........###,,,,,,,,,,,,,,#",
+		"#...........###,,,,,,,,,,,,,,#",
+		"##############################"
+	],
+	"player_start": [13.5, 9.2],
+	"furniture": [
+		{"type": "bed", "rect": [1, 1, 2, 3], "hide": true},
+		{"type": "nightstand", "rect": [3, 1, 1, 1]},
+		{"type": "wardrobe", "rect": [5, 1, 2, 1], "hide": true},
+		{"type": "sofa", "rect": [11, 1, 4, 1]},
+		{"type": "coffee_table", "rect": [12, 3, 2, 1]},
+		{"type": "plant", "rect": [18, 6, 1, 1]},
+		{"type": "counter", "rect": [20, 1, 8, 1]},
+		{"type": "fridge", "rect": [28, 1, 1, 2]},
+		{"type": "table", "rect": [23, 4, 2, 1]},
+		{"type": "table", "rect": [3, 12, 2, 1]},
+		{"type": "wardrobe", "rect": [9, 11, 2, 1], "hide": true},
+		{"type": "table", "rect": [18, 12, 3, 1]},
+		{"type": "shoe_rack", "rect": [26, 13, 2, 1]}
+	],
+	"doors": [
+		{"rect": [8, 4, 1, 1]},
+		{"rect": [19, 4, 1, 1]},
+		{"rect": [4, 7, 2, 1]},
+		{"rect": [22, 7, 2, 1]},
+		{"rect": [5, 10, 2, 1]},
+		{"rect": [22, 10, 2, 1]}
+	],
+	"items": [
+		{"id": "diamond", "spots": [[6.0, 12.6], [2.0, 12.4]]},
+		{"id": "jewelry_box", "spots": [[5.9, 2.4]]},
+		{"id": "phone", "spots": [[16.0, 3.0]]},
+		{"id": "notebook", "spots": [[24.0, 5.4]]},
+		{"id": "console", "spots": [[19.5, 11.5]]}
+	],
+	"owners": [
+		{
+			"id": "marta",
+			"routine": [
+				{"action": "watch_tv", "at": [13.0, 2.5], "facing": "down", "duration": [8, 12]},
+				{"action": "snack", "at": [24.0, 3.0], "facing": "up", "duration": [4, 6]},
+				{"action": "walk", "at": [8.0, 8.5], "facing": "right", "duration": [2, 4]},
+				{"action": "wait", "at": [4.0, 4.5], "facing": "up", "duration": [4, 6]}
+			]
+		}
+	],
+	"dogs": [
+		{"type": "dormilon", "routine": [{"at": [2.0, 11.5], "facing": "right", "duration": [1, 1]}]},
+		{"type": "ladrador", "routine": [
+			{"at": [21.0, 3.0], "facing": "right", "duration": [3, 5]},
+			{"at": [27.0, 5.0], "facing": "left", "duration": [3, 5]}
+		]},
+		{"type": "perseguidor", "routine": [
+			{"at": [17.0, 12.0], "facing": "right", "duration": [2, 4]},
+			{"at": [27.0, 11.5], "facing": "left", "duration": [2, 4]}
+		]}
+	],
+	"cameras": [
+		{"at": [9.4, 1.4], "facing": 45, "sweep": 80, "speed": 30, "range": 360, "fov": 55},
+		{"at": [28.5, 8.0], "facing": 180, "sweep": 0, "range": 420, "fov": 45}
+	],
+	"alarm_lights": [[2.0, 8.0], [27.0, 8.0]],
+	"events": {
+		"count": [2, 2],
+		"pool": ["phone", "power_cut", "visitor", "alarm_clock", "owner_relocate"],
+		"points": {"phone": [17.5, 5.5], "visitor": [17.0, 8.5], "alarm_clock": [3.5, 2.5]}
+	},
+	"objectives": {
+		"main": {"type": "steal_item", "item": "diamond"},
+		"secondary": [
+			{"type": "loot_value", "value": 2500},
+			{"type": "no_alarm"}
+		]
+	}
+}

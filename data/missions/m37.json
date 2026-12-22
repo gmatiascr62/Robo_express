@@ -1,0 +1,585 @@
+{
+	"id": "m37",
+	"neighborhood": "exclusivo",
+	"number": 12,
+	"title": "Fiesta en la mansión",
+	"description": "Valentina festeja su cumpleaños: invitados, Gastón cocinando y Tornado II, un perro que persigue a los colados. El huevo enjoyado es el regalo.",
+	"time_limit": 115,
+	"hints": [
+		"Mucha gente y un perro perseguidor: elegí bien cuándo cruzar.",
+		"Los timbrazos distraen a todos por unos segundos.",
+		"¡Tenés el regalo! Escapá antes de que corten la torta."
+	],
+	"layout": [
+		"################################################",
+		"#~~~~~~~~~~#..............#...........#,,,,,,,,#",
+		"#~~~~~~~~~~#..........................#,,,,,,,,#",
+		"#~~~~~~~~~~#..........................#,,,,,,,,#",
+		"#~~~~~~~~~~#..............#...........#,,,,,,,,#",
+		"#~~~~~~~~~~#..............#...........#,,,,,,,,#",
+		"#~~~~~~~~~~#..............#...........#,,,,,,,,#",
+		"#####..###########..###########..#########..####",
+		"#..............................................#",
+		"#..............................................#",
+		"#####..#####..##..######..############..########",
+		"#~~~~~~~~~~#..#;;;;;#.........#~~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#.........#~~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#.........#~~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#.........#~~~~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#.........#~~~~~~~~~~~~~~~~#",
+		"############EE##################################",
+		"################################################"
+	],
+	"player_start": [
+		13.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				17,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				17,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				25,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				23,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				35,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				30,
+				3,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				27,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				39,
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				46,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				42,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				1,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				19,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				15,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				21,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				29,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				25,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				31,
+				13,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				33,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				45,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				38,
+				15,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				31,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				42,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				24,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				38,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				2,
+				1,
+				2
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					36.5,
+					2.4
+				],
+				[
+					32.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					6.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "gold_record",
+			"spots": [
+				[
+					12.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "diamond",
+			"spots": [
+				[
+					33.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "trophy",
+			"spots": [
+				[
+					22.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "console",
+			"spots": [
+				[
+					2.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					16.0,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "valentina",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						19.0,
+						5.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						32.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				}
+			]
+		},
+		{
+			"id": "gaston",
+			"routine": [
+				{
+					"action": "snack",
+					"at": [
+						41.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						36.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				}
+			]
+		},
+		{
+			"id": "alfonso",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						2.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						18.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						20.5,
+						9.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "perseguidor",
+			"name": "Tornado II",
+			"routine": [
+				{
+					"at": [
+						6.5,
+						8.6
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						18.5,
+						9.6
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			2,
+			2
+		],
+		"pool": [
+			"visitor",
+			"visitor",
+			"phone"
+		],
+		"points": {
+			"phone": [
+				18.5,
+				3.5
+			],
+			"visitor": [
+				12.5,
+				9.6
+			],
+			"alarm_clock": [
+				5.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "jeweled_egg"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 6500
+			},
+			{
+				"type": "not_pinned"
+			}
+		]
+	}
+}

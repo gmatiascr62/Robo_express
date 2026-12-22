@@ -1,0 +1,453 @@
+{
+	"id": "m40",
+	"neighborhood": "exclusivo",
+	"number": 15,
+	"title": "La herencia",
+	"description": "La condesa duerme con la corona de la familia en la mesa de luz. Tiene el sueño liviano y dos perros dormilones en el pasillo.",
+	"time_limit": 100,
+	"hints": [
+		"La condesa se despierta con poco ruido: caminá siempre despacio.",
+		"Dos perros duermen en el pasillo: pasá lejos de ellos.",
+		"¡Tenés la corona! Que nadie se despierte."
+	],
+	"layout": [
+		"######################################",
+		"#~~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#............#~~~~~~~~~~#",
+		"######..###########..##########..#####",
+		"#....................................#",
+		"#....................................#",
+		"####..#####..##..##########..#########",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..#;;;;;#~~~~~~~~~~~~~~~~~#",
+		"###########EE#########################",
+		"######################################"
+	],
+	"player_start": [
+		12.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				11,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				6,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				18,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				18,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				14,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				25,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				23,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				30,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				35,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				27,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				1,
+				15,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				9,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				18,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				14,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				20,
+				13,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				22,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				35,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				27,
+				15,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				6,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				19,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				31,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				15,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				27,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "crown",
+			"spots": [
+				[
+					3.5,
+					2.4
+				],
+				[
+					7.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					31.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					36.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "violin",
+			"spots": [
+				[
+					14.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "diamond",
+			"spots": [
+				[
+					22.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					15.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					4.0,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "condesa",
+			"routine": [
+				{
+					"action": "sleep",
+					"at": [
+						2.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						30,
+						40
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						4.0,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						19.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "dormilon",
+			"name": "Nube",
+			"routine": [
+				{
+					"at": [
+						5.5,
+						9.6
+					],
+					"facing": "right",
+					"duration": [
+						1,
+						1
+					]
+				}
+			]
+		},
+		{
+			"type": "dormilon",
+			"name": "Algodón",
+			"routine": [
+				{
+					"at": [
+						30.5,
+						8.6
+					],
+					"facing": "left",
+					"duration": [
+						1,
+						1
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "crown"
+		},
+		"secondary": [
+			{
+				"type": "dog_silent"
+			},
+			{
+				"type": "not_discovered"
+			}
+		]
+	}
+}

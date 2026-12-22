@@ -1,0 +1,512 @@
+{
+	"id": "m34",
+	"neighborhood": "exclusivo",
+	"number": 9,
+	"title": "Perros de raza",
+	"description": "La condesa tiene tres perros de exposición: dos que persiguen y uno que ladra. El violín está en la sala de música.",
+	"time_limit": 105,
+	"hints": [
+		"Dos perros perseguidores: no te dejes acorralar en el pasillo.",
+		"Coco, el que ladra, vive en el garaje.",
+		"¡Tenés el violín! Corré hasta la salida."
+	],
+	"layout": [
+		"####################################",
+		"#~~~~~~~~~~#.............#,,,,,,,,,#",
+		"#~~~~~~~~~~#.............#,,,,,,,,,#",
+		"#~~~~~~~~~~#.............#,,,,,,,,,#",
+		"#~~~~~~~~~~#.............#,,,,,,,,,#",
+		"#~~~~~~~~~~#.............#,,,,,,,,,#",
+		"#~~~~~~~~~~#.............#,,,,,,,,,#",
+		"#####..##########..##########..#####",
+		"#..................................#",
+		"#..................................#",
+		"#####..######..##..########..#######",
+		"#...........#..#;;;;#..............#",
+		"#...........#..#;;;;#..............#",
+		"#...........#..#;;;;#..............#",
+		"#...........#..#;;;;#..............#",
+		"#...........#..#;;;;#..............#",
+		"#############EE#####################",
+		"####################################"
+	],
+	"player_start": [
+		14.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				17,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				16,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				24,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				22,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "counter",
+			"rect": [
+				26,
+				1,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				34,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				29,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				10,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				6,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				19,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				16,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				26,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				23,
+				12,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				21,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				34,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				32,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				17,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				29,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				17,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				27,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "violin",
+			"spots": [
+				[
+					25.0,
+					11.6
+				],
+				[
+					21.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					6.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "gold_record",
+			"spots": [
+				[
+					12.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "guitar",
+			"spots": [
+				[
+					2.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					17.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					29.0,
+					2.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "condesa",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						18.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						2.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						29.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "perseguidor",
+			"name": "Duquesa",
+			"routine": [
+				{
+					"at": [
+						13.5,
+						3.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						23.5,
+						4.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		},
+		{
+			"type": "perseguidor",
+			"name": "Barón",
+			"routine": [
+				{
+					"at": [
+						32.5,
+						9.6
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						22.5,
+						8.6
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		},
+		{
+			"type": "ladrador",
+			"name": "Coco",
+			"routine": [
+				{
+					"at": [
+						2.5,
+						14.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						9.5,
+						13.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "violin"
+		},
+		"secondary": [
+			{
+				"type": "not_pinned"
+			},
+			{
+				"type": "loot_value",
+				"value": 5500
+			}
+		]
+	}
+}

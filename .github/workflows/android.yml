@@ -1,0 +1,314 @@
+name: Android APK
+
+# Compila un APK de prueba (firmado con una clave de depuración generada en el
+# momento, no apto para Google Play) y lo sube como artefacto descargable.
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      ids_reales:
+        description: "AAB con los IDs REALES de AdMob (secrets ROBO_ADMOB_*). Solo para subir a Google Play."
+        type: boolean
+        default: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: 4.4.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Godot y plantillas
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-android-${{ env.GODOT_VERSION }}
+
+      - name: Descargar Godot y plantillas de exportación
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot
+          curl -sSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          unzip -q -j /tmp/templates.tpz templates/android_debug.apk templates/android_release.apk templates/android_source.zip templates/version.txt -d "$dest"
+          rm /tmp/templates.tpz
+          ls -la "$dest"
+
+      - name: Configurar Android SDK y clave de depuración
+        run: |
+          set -e
+          keytool -genkeypair -v -keystore ~/debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+          mkdir -p ~/.config/godot
+          for f in editor_settings-4.tres editor_settings-4.4.tres; do
+            cat > ~/.config/godot/$f <<CFG
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          export/android/debug_keystore = "${HOME}/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          CFG
+            sed -i 's/^          //' ~/.config/godot/$f
+          done
+          cat ~/.config/godot/editor_settings-4.4.tres
+          ls "$ANDROID_HOME/build-tools"
+
+      - name: Importar proyecto
+        run: ~/godot/godot --headless --path . --import || ~/godot/godot --headless --path . --import
+
+      - name: Exportar APK
+        run: |
+          mkdir -p build
+          ~/godot/godot --headless --path . --export-debug "Android" build/robo_express.apk
+          ls -la build
+          test -s build/robo_express.apk
+
+      - name: Verificar APK
+        run: |
+          set -e
+          apk=build/robo_express.apk
+          unzip -l "$apk" | grep -E "lib/|\.pck|AndroidManifest" | head -20
+          unzip -p "$apk" assets/project.godot >/dev/null 2>&1 || true
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --print-certs "$apk" | head -5
+          "$bt/aapt" dump badging "$apk" | grep -E "^package|sdkVersion|application-label:|native-code"
+          # Los JSON de datos tienen que estar dentro del paquete.
+          unzip -l "$apk" | grep -q "lib/arm64-v8a/" 
+          strings -n 8 "$apk" | grep -q "missions/m01.json" || { echo "Faltan los JSON de data/"; exit 1; }
+          echo "APK OK: $(du -h "$apk" | cut -f1)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robo_express-apk
+          path: build/robo_express.apk
+          if-no-files-found: error
+
+  # APK con el SDK real de AdMob (anuncios de PRUEBA de Google) y consentimiento
+  # UMP. Usa el plugin de Poing Studios (MIT) y compila con Gradle.
+  apk-admob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: 4.4.1
+      ADMOB_PLUGIN_REPO: poingstudios/godot-admob-android
+      ADMOB_PLUGIN_TAG: v4.1.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Godot y plantillas
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-android-${{ env.GODOT_VERSION }}
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-godot-${{ env.GODOT_VERSION }}-${{ env.ADMOB_PLUGIN_TAG }}
+
+      - name: Descargar Godot y plantillas de exportación
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot
+          curl -sSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          unzip -q -j /tmp/templates.tpz templates/android_debug.apk templates/android_release.apk templates/android_source.zip templates/version.txt -d "$dest"
+          rm /tmp/templates.tpz
+
+      - name: Descargar el plugin de AdMob
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release view "$ADMOB_PLUGIN_TAG" --repo "$ADMOB_PLUGIN_REPO" --json assets --jq '.assets[].name' | head -40
+          gh release download "$ADMOB_PLUGIN_TAG" --repo "$ADMOB_PLUGIN_REPO" \
+            --pattern "poing-godot-admob-android-v${GODOT_VERSION}.zip" --dir /tmp/admob
+          # Suma verificada al integrar v4.1.0: si el archivo publicado cambia, falla.
+          echo "17a1c9365bf8bcbfe189b783ccd4cca246dc27f5a7f191505fe35fbc399eefdb  /tmp/admob/poing-godot-admob-android-v${GODOT_VERSION}.zip" | sha256sum -c -
+          mkdir -p addons/admob/android/bin
+          unzip -o -q /tmp/admob/*.zip -d addons/admob/android/bin
+          find addons/admob -maxdepth 4 | sort
+          test -f addons/admob/android/bin/ads/poing_godot_admob_ads.gd
+
+      - name: Configurar Android SDK y clave de depuración
+        run: |
+          set -e
+          keytool -genkeypair -v -keystore ~/debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+          mkdir -p ~/.config/godot
+          for f in editor_settings-4.tres editor_settings-4.4.tres; do
+            printf '%s\n' '[gd_resource type="EditorSettings" format=3]' '' '[resource]' \
+              "export/android/android_sdk_path = \"${ANDROID_HOME}\"" \
+              "export/android/java_sdk_path = \"${JAVA_HOME}\"" \
+              "export/android/debug_keystore = \"${HOME}/debug.keystore\"" \
+              'export/android/debug_keystore_user = "androiddebugkey"' \
+              'export/android/debug_keystore_pass = "android"' > ~/.config/godot/$f
+          done
+
+      - name: Importar proyecto
+        run: ~/godot/godot --headless --path . --import || ~/godot/godot --headless --path . --import
+
+      - name: Instalar plantilla Gradle
+        run: |
+          mkdir -p build
+          # The flag only works together with an export; this first export may fail.
+          ~/godot/godot --headless --path . --install-android-build-template \
+            --export-debug "Android AdMob" build/robo_express_admob.apk > /tmp/install.log 2>&1 || true
+          test -f android/build/build.gradle || { tail -60 /tmp/install.log; exit 1; }
+          grep -rnE "compileSdk|targetSdk|minSdk|com.android.tools.build|distributionUrl|kotlin_version|agp" \
+            android/build/config.gradle android/build/build.gradle android/build/settings.gradle \
+            android/build/gradle/wrapper/gradle-wrapper.properties 2>/dev/null | head -30 || true
+
+      - name: Exportar APK con AdMob
+        run: |
+          rm -f build/robo_express_admob.apk
+          ~/godot/godot --headless --path . --export-debug "Android AdMob" build/robo_express_admob.apk > /tmp/export.log 2>&1 || true
+          grep -E "ERROR|FAILURE|What went wrong|error:|BUILD" -A6 /tmp/export.log | head -80 || true
+          test -s build/robo_express_admob.apk
+
+      - name: Verificar APK
+        run: |
+          set -e
+          apk=build/robo_express_admob.apk
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify "$apk"
+          "$bt/aapt" dump badging "$apk" | grep -E "^package|sdkVersion|native-code"
+          "$bt/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -A2 -E "APPLICATION_ID|PoingGodotAdMob\"" | head -20
+          "$bt/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -q "com.google.android.gms.ads.APPLICATION_ID"
+          unzip -l "$apk" | grep -c "classes" 
+          echo "APK OK: $(du -h "$apk" | cut -f1)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robo_express-admob-apk
+          path: build/robo_express_admob.apk
+          if-no-files-found: error
+
+      # AAB de publicación (Google Play). Firma con la clave de subida guardada en
+      # los secrets ROBO_UPLOAD_*; sin ellos usa una clave temporal (no sirve para
+      # Play). Los IDs reales de AdMob solo se usan al lanzarlo a mano con
+      # "ids_reales"; en cualquier otro caso quedan los de prueba de Google.
+      - name: Preparar compilación de publicación (SDK 36)
+        run: |
+          set -e
+          # Google Play exige un targetSdk reciente; la plantilla de Godot 4.4.1 compila con 34.
+          ls "$ANDROID_HOME/platforms"
+          test -d "$ANDROID_HOME/platforms/android-36" || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+          sed -i -E 's/(compileSdk *: *)[0-9]+/\136/; s/(targetSdk *: *)[0-9]+/\136/' android/build/config.gradle
+          grep -nE "compileSdk|targetSdk|minSdk" android/build/config.gradle
+
+      - name: Exportar AAB de publicación
+        id: aab
+        env:
+          KEYSTORE_B64: ${{ secrets.ROBO_UPLOAD_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ROBO_UPLOAD_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ROBO_UPLOAD_KEYSTORE_PASSWORD }}
+          ADMOB_APP: ${{ secrets.ROBO_ADMOB_APP_ID }}
+          ADMOB_REWARDED: ${{ secrets.ROBO_ADMOB_REWARDED_ID }}
+          ADMOB_INTERSTITIAL: ${{ secrets.ROBO_ADMOB_INTERSTITIAL_ID }}
+          REAL_ADS: ${{ github.event_name == 'workflow_dispatch' && inputs.ids_reales }}
+        run: |
+          set -e
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$KEY_ALIAS"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$KEY_PASS"
+            echo "firma=subida" >> "$GITHUB_OUTPUT"
+          else
+            tmp_pass=$(openssl rand -hex 16)
+            echo "::add-mask::$tmp_pass"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/upload.keystore" -storepass "$tmp_pass" -keypass "$tmp_pass" \
+              -alias temporal -dname "CN=Robo Express prueba" -keyalg RSA -keysize 2048 -validity 365
+            export GODOT_ANDROID_KEYSTORE_RELEASE_USER=temporal
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$tmp_pass"
+            echo "::warning::AAB firmado con una clave TEMPORAL: no sirve para Google Play (faltan los secrets ROBO_UPLOAD_*)."
+            echo "firma=temporal" >> "$GITHUB_OUTPUT"
+          fi
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/upload.keystore"
+          if [ "$REAL_ADS" = "true" ]; then
+            if [ -z "$ADMOB_APP" ] || [ -z "$ADMOB_REWARDED" ] || [ -z "$ADMOB_INTERSTITIAL" ]; then
+              echo "::error::Faltan los secrets ROBO_ADMOB_APP_ID / ROBO_ADMOB_REWARDED_ID / ROBO_ADMOB_INTERSTITIAL_ID"
+              exit 1
+            fi
+            python3 tools/release/set_ad_ids.py data/ads.json
+            export ROBO_ADMOB_APP_ID="$ADMOB_APP"
+            echo "anuncios=reales" >> "$GITHUB_OUTPUT"
+          else
+            echo "anuncios=prueba" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f build/robo_express.aab
+          ~/godot/godot --headless --path . --export-release "Android Release" build/robo_express.aab > /tmp/aab.log 2>&1 || true
+          grep -E "ERROR|FAILURE|What went wrong|error:" -A6 /tmp/aab.log | head -60 || true
+          git checkout -- data/ads.json
+          rm -f "$RUNNER_TEMP/upload.keystore"
+          test -s build/robo_express.aab
+
+      - name: Verificar AAB
+        env:
+          EXPECT_ADS: ${{ steps.aab.outputs.anuncios }}
+        run: |
+          set -e
+          aab=build/robo_express.aab
+          jarsigner -verify "$aab" | grep "jar verified"
+          unzip -l "$aab" | grep -E "base/lib/arm64-v8a/|base/lib/armeabi-v7a/|BundleConfig" | head -10
+          unzip -l "$aab" | grep -q "data/missions/m10.json" || { echo "Faltan los JSON de data/ en el AAB"; exit 1; }
+          unzip -l "$aab" | grep -q "data/licenses/poing_godot_admob.txt" || { echo "Falta la licencia de Poing en el AAB"; exit 1; }
+          curl -sSL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          java -jar /tmp/bundletool.jar dump manifest --bundle "$aab" > /tmp/manifest.xml
+          grep -oE 'package="[^"]+"|versionCode="[^"]+"|versionName="[^"]+"|minSdkVersion="[^"]+"|targetSdkVersion="[^"]+"|android:debuggable="[^"]+"' /tmp/manifest.xml | sort -u
+          ! grep -q 'android:debuggable="true"' /tmp/manifest.xml
+          grep -A1 "com.google.android.gms.ads.APPLICATION_ID" /tmp/manifest.xml | grep -oE 'ca-app-pub-[0-9]{4}' | head -1
+          if [ "$EXPECT_ADS" = "prueba" ]; then
+            grep -q "ca-app-pub-3940256099942544~3347511713" /tmp/manifest.xml
+          fi
+          echo "AAB OK: $(du -h "$aab" | cut -f1) — firma ${{ steps.aab.outputs.firma }}, anuncios $EXPECT_ADS"
+
+      - name: Log de exportación (si falla)
+        if: failure()
+        run: |
+          tail -150 /tmp/export.log || true
+          tail -150 /tmp/aab.log || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robo_express-aab-${{ steps.aab.outputs.firma }}-anuncios-${{ steps.aab.outputs.anuncios }}
+          path: build/robo_express.aab
+          if-no-files-found: error

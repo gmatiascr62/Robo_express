@@ -1,0 +1,441 @@
+{
+	"id": "m09",
+	"neighborhood": "tranquilo",
+	"number": 9,
+	"title": "La vecina chusma",
+	"description": "Beatriz se entera de todo: oye cualquier ruido y revisa cada escondite. Hoy además le suena el teléfono y le tocan el timbre. Robá el cuadro de la galería.",
+	"time_limit": 85,
+	"hints": [
+		"Beatriz revisa los escondites: no te quedes siempre en el mismo.",
+		"Aprovechá cuando atiende el teléfono o la puerta: se distrae unos segundos.",
+		"¡Tenés el cuadro! Ocupa 3 espacios: volvé a la puerta."
+	],
+	"layout": [
+		"##################################",
+		"#~~~~~~~~#;;;;#..........#,,,,,,,#",
+		"#~~~~~~~~#;;;;#...........,,,,,,,#",
+		"#~~~~~~~~#;;;;#...........,,,,,,,#",
+		"#~~~~~~~~#;;;;#..........#,,,,,,,#",
+		"#~~~~~~~~#;;;;#..........#,,,,,,,#",
+		"####..#####.######...########..###",
+		"#................................#",
+		"#................................#",
+		"##..##########..#######..#########",
+		"#............#..#~~~~~~~~~~~~~~~~#",
+		"#............#..#~~~~~~~~~~~~~~~~#",
+		"#............#..#~~~~~~~~~~~~~~~~#",
+		"##############EE##################",
+		"##################################"
+	],
+	"player_start": [
+		15.0,
+		11.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				6,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				13,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				10,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				16,
+				1,
+				4,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				16,
+				4,
+				3,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				15,
+				5,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				27,
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				32,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				28,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				6,
+				10,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				9,
+				12,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				18,
+				10,
+				3,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				17,
+				12,
+				1,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				26,
+				12,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				31,
+				10,
+				2,
+				1
+			],
+			"hide": true
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				25,
+				2,
+				1,
+				2
+			]
+		},
+		{
+			"rect": [
+				4,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				11,
+				6,
+				1,
+				1
+			]
+		},
+		{
+			"rect": [
+				29,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				2,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				23,
+				9,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "painting",
+			"spots": [
+				[
+					28.5,
+					10.6
+				],
+				[
+					21.5,
+					12.4
+				]
+			]
+		},
+		{
+			"id": "trophy",
+			"spots": [
+				[
+					31.5,
+					12.4
+				]
+			]
+		},
+		{
+			"id": "necklace",
+			"spots": [
+				[
+					2.0,
+					4.6
+				],
+				[
+					8.0,
+					4.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					30.5,
+					4.5
+				]
+			]
+		},
+		{
+			"id": "piggy_bank",
+			"spots": [
+				[
+					2.5,
+					12.4
+				],
+				[
+					11.5,
+					10.6
+				]
+			]
+		},
+		{
+			"id": "camera",
+			"spots": [
+				[
+					20.5,
+					1.7
+				]
+			]
+		},
+		{
+			"id": "watch",
+			"spots": [
+				[
+					12.0,
+					1.7
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "beatriz",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						24.0,
+						11.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						9
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						28.5,
+						4.6
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						4.5,
+						3.0
+					],
+					"facing": "left",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						11.5,
+						3.5
+					],
+					"facing": "up",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						8.0,
+						7.6
+					],
+					"facing": "down",
+					"duration": [
+						2,
+						3
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						27.0,
+						8.0
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			2,
+			2
+		],
+		"pool": [
+			"phone",
+			"visitor",
+			"alarm_clock",
+			"power_cut",
+			"owner_relocate"
+		],
+		"points": {
+			"phone": [
+				22.5,
+				4.5
+			],
+			"visitor": [
+				15.0,
+				8.6
+			],
+			"alarm_clock": [
+				4.0,
+				2.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "painting"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 2200
+			},
+			{
+				"type": "hide_undetected"
+			}
+		]
+	}
+}

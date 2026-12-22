@@ -1,0 +1,714 @@
+{
+	"id": "m25",
+	"neighborhood": "residencial",
+	"number": 15,
+	"title": "La casa del intendente",
+	"description": "El intendente tiene una estatua de sí mismo en su galería. Un vigilador, dos perros, cámaras... El golpe más grande del Residencial.",
+	"time_limit": 120,
+	"hints": [
+		"El vigilador y el intendente revisan escondites: movete seguido.",
+		"Bruno ladra desde la cocina y Tango persigue en el pasillo.",
+		"¡La estatua es tuya! El Barrio Exclusivo te espera."
+	],
+	"layout": [
+		"#############################################",
+		"#~~~~~~~~~#~~~~~~~~~~~#............#~~~~~~~~#",
+		"#~~~~~~~~~#~~~~~~~~~~~.............#~~~~~~~~#",
+		"#~~~~~~~~~#~~~~~~~~~~~.............#~~~~~~~~#",
+		"#~~~~~~~~~#~~~~~~~~~~~#............#~~~~~~~~#",
+		"#~~~~~~~~~#~~~~~~~~~~~#............#~~~~~~~~#",
+		"####..#########..###########..#########..####",
+		"#...........................................#",
+		"#...........................................#",
+		"####..#########..#####..##..########..#######",
+		"#,,,,,,,,,#..........#..#;;;;#~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#;;;;#~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#;;;;#~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#;;;;#~~~~~~~~~~~~~~#",
+		"#,,,,,,,,,#..........#..#;;;;#~~~~~~~~~~~~~~#",
+		"######################EE#####################",
+		"#############################################"
+	],
+	"player_start": [
+		23.0,
+		11.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				8,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				4,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				15,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				11,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				20,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				27,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				24,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				23,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				34,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				32,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				38,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				42,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				36,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				1,
+				14,
+				6,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				9,
+				13,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				12,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				18,
+				14,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				14,
+				12,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				14,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				28,
+				14,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				25,
+				14,
+				2,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				30,
+				12,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				32,
+				14,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				42,
+				14,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				36,
+				14,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				4,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				15,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				39,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				4,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				15,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				36,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				22,
+				2,
+				1,
+				2
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "sculpture",
+			"spots": [
+				[
+					16.5,
+					2.4
+				],
+				[
+					12.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					39.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "diamond",
+			"spots": [
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "painting",
+			"spots": [
+				[
+					23.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					19.5,
+					13.6
+				]
+			]
+		},
+		{
+			"id": "jewelry_box",
+			"spots": [
+				[
+					32.5,
+					13.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					26.0,
+					13.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					4.0,
+					13.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "intendente",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						28.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						39.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						16.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						5,
+						7
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						4.0,
+						13.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				}
+			]
+		},
+		{
+			"id": "vigilador",
+			"routine": [
+				{
+					"action": "walk",
+					"at": [
+						3.5,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						2,
+						3
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						2.0,
+						4.4
+					],
+					"facing": "up",
+					"duration": [
+						3,
+						4
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						40.5,
+						7.6
+					],
+					"facing": "down",
+					"duration": [
+						2,
+						3
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						43.0,
+						13.6
+					],
+					"facing": "down",
+					"duration": [
+						3,
+						4
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						16.0,
+						11.6
+					],
+					"facing": "down",
+					"duration": [
+						3,
+						4
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "ladrador",
+			"name": "Bruno",
+			"routine": [
+				{
+					"at": [
+						2.5,
+						12.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						8.5,
+						12.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		},
+		{
+			"type": "perseguidor",
+			"name": "Tango",
+			"routine": [
+				{
+					"at": [
+						12.5,
+						7.6
+					],
+					"facing": "right",
+					"duration": [
+						2,
+						4
+					]
+				},
+				{
+					"at": [
+						30.5,
+						8.6
+					],
+					"facing": "left",
+					"duration": [
+						2,
+						4
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				12.4,
+				1.4
+			],
+			"facing": 27,
+			"sweep": 70,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				43.6,
+				2.4
+			],
+			"facing": 163,
+			"sweep": 50,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				1.5,
+				7.5
+			],
+			"facing": 0,
+			"sweep": 30,
+			"speed": 25,
+			"range": 420,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			7.6
+		],
+		[
+			41.5,
+			7.6
+		]
+	],
+	"events": {
+		"count": [
+			2,
+			2
+		],
+		"pool": [
+			"phone",
+			"visitor",
+			"alarm_clock",
+			"power_cut",
+			"owner_relocate"
+		],
+		"points": {
+			"phone": [
+				28.5,
+				3.5
+			],
+			"visitor": [
+				22.5,
+				8.6
+			],
+			"alarm_clock": [
+				5.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "sculpture"
+		},
+		"secondary": [
+			{
+				"type": "loot_value",
+				"value": 4500
+			},
+			{
+				"type": "not_discovered"
+			}
+		]
+	}
+}

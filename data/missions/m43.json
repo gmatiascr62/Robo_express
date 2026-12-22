@@ -1,0 +1,558 @@
+{
+	"id": "m43",
+	"neighborhood": "exclusivo",
+	"number": 18,
+	"title": "Tres perros, tres cámaras",
+	"description": "El profesor Bernardo protege su invento con tres perros (uno de cada tipo) y tres cámaras. El huevo enjoyado está en la galería.",
+	"time_limit": 115,
+	"hints": [
+		"Uno duerme, otro ladra y otro corre: identificalos antes de moverte.",
+		"Las cámaras cubren el estudio, la galería y el pasillo.",
+		"¡Tenés el huevo! Último esfuerzo hasta la puerta."
+	],
+	"layout": [
+		"#####################################",
+		"#~~~~~~~~~~#~~~~~~~~~~~#............#",
+		"#~~~~~~~~~~#~~~~~~~~~~~#............#",
+		"#~~~~~~~~~~#~~~~~~~~~~~#............#",
+		"#~~~~~~~~~~#~~~~~~~~~~~#............#",
+		"#~~~~~~~~~~#~~~~~~~~~~~#............#",
+		"#~~~~~~~~~~#~~~~~~~~~~~#............#",
+		"#####..#########..###########..######",
+		"#...................................#",
+		"#...................................#",
+		"#####..######..####..########..######",
+		"#...........#..#,,,,,,,,#~~~~~~~~~~~#",
+		"#...........#..#,,,,,,,,#~~~~~~~~~~~#",
+		"#...........#..#,,,,,,,,#~~~~~~~~~~~#",
+		"#...........#..#,,,,,,,,#~~~~~~~~~~~#",
+		"#...........#..#,,,,,,,,#~~~~~~~~~~~#",
+		"#############EE######################",
+		"#####################################"
+	],
+	"player_start": [
+		14.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				16,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				21,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				28,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				28,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				24,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				35,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				33,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				10,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				6,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				16,
+				15,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				23,
+				14,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				19,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				29,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				25,
+				13,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				34,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				25,
+				15,
+				1,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				29,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				19,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				29,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					30.5,
+					14.6
+				],
+				[
+					26.0,
+					12.6
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					6.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					17.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					22.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "violin",
+			"spots": [
+				[
+					24.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "guitar",
+			"spots": [
+				[
+					2.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					18.5,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "profesor",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						17.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						29.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						18.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						30.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						5,
+						7
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "dormilon",
+			"name": "Tuerca",
+			"routine": [
+				{
+					"at": [
+						8.5,
+						8.6
+					],
+					"facing": "right",
+					"duration": [
+						1,
+						1
+					]
+				}
+			]
+		},
+		{
+			"type": "ladrador",
+			"name": "Tornillo",
+			"routine": [
+				{
+					"at": [
+						2.5,
+						14.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						9.5,
+						13.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		},
+		{
+			"type": "perseguidor",
+			"name": "Turbo",
+			"routine": [
+				{
+					"at": [
+						25.5,
+						3.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						34.5,
+						4.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				22.6,
+				2.4
+			],
+			"facing": 163,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				35.6,
+				14.6
+			],
+			"facing": -168,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				1.5,
+				8.5
+			],
+			"facing": 0,
+			"sweep": 30,
+			"speed": 25,
+			"range": 420,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			8.6
+		],
+		[
+			33.5,
+			8.6
+		]
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "jeweled_egg"
+		},
+		"secondary": [
+			{
+				"type": "no_alarm"
+			},
+			{
+				"type": "not_pinned"
+			}
+		]
+	}
+}

@@ -1,0 +1,20 @@
+# Godot
+.godot/
+/android/
+*.translation
+export.cfg
+export_credentials.cfg
+
+# Builds
+/build/
+*.apk
+*.aab
+
+# Secrets — never commit
+*.keystore
+*.jks
+.env
+
+# AdMob plugin binaries (downloaded by CI)
+/addons/admob/
+__pycache__/

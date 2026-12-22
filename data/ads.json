@@ -1,0 +1,24 @@
+{
+	"_doc": "Configuración de anuncios. Los identificadores son los de PRUEBA publicados por Google (no generan ingresos). Los reales se inyectan al compilar la versión de publicación (Fase 5) y nunca se guardan en el repositorio.",
+	"enabled": true,
+	"use_test_ads": true,
+	"simulate_on_desktop": true,
+	"android": {
+		"app_id": "ca-app-pub-3940256099942544~3347511713",
+		"rewarded_unit_id": "ca-app-pub-3940256099942544/5224354917",
+		"interstitial_unit_id": "ca-app-pub-3940256099942544/1033173712"
+	},
+	"max_ad_content_rating": "PG",
+	"test_device_ids": [],
+	"rewarded": {
+		"per_day": 3
+	},
+	"interstitial": {
+		"first_free_missions": 3,
+		"every_n_missions": 3,
+		"min_gap_seconds": 300,
+		"max_per_session": 4,
+		"min_session_seconds": 60,
+		"after_rewarded_seconds": 300
+	}
+}

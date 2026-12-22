@@ -1,0 +1,473 @@
+{
+	"id": "m19",
+	"neighborhood": "residencial",
+	"number": 9,
+	"title": "El coleccionista",
+	"description": "Carlos colecciona esculturas en dos galerías vigiladas. La mejor está en la galería del este. Él pasa el día admirándolas.",
+	"time_limit": 100,
+	"hints": [
+		"Cada galería tiene su cámara: esperá a que mire para otro lado.",
+		"Carlos visita sus galerías seguido: escondete en los roperos.",
+		"¡Tenés la escultura! Salí sin hacer sonar la alarma."
+	],
+	"layout": [
+		"################################",
+		"#~~~~~~~~~~~~#;;;;#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#;;;;#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#;;;;#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#;;;;#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~~~#;;;;#~~~~~~~~~~~~#",
+		"######..#######..#######..######",
+		"#..............................#",
+		"#..............................#",
+		"#####..######..###..######..####",
+		"#...........#..#,,,,,,,#~~~~~~~#",
+		"#...........#..#,,,,,,,#~~~~~~~#",
+		"#...........#..#,,,,,,,#~~~~~~~#",
+		"#...........#..#,,,,,,,#~~~~~~~#",
+		"#...........#..#,,,,,,,#~~~~~~~#",
+		"#############EE#################",
+		"################################"
+	],
+	"player_start": [
+		14.0,
+		11.0
+	],
+	"furniture": [
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				1,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				11,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				17,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				14,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				23,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				19,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				29,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				19,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				5,
+				14,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				7,
+				11,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				14,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				14,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				14,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "counter",
+			"rect": [
+				16,
+				14,
+				4,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				22,
+				13,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				18,
+				12,
+				2,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				24,
+				12,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				26,
+				14,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				29,
+				14,
+				2,
+				1
+			],
+			"hide": true
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				6,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				15,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				24,
+				6,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				18,
+				9,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				26,
+				9,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "sculpture",
+			"spots": [
+				[
+					24.5,
+					2.4
+				],
+				[
+					20.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "painting",
+			"spots": [
+				[
+					6.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					2.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "gold_bar",
+			"spots": [
+				[
+					26.5,
+					13.6
+				]
+			]
+		},
+		{
+			"id": "tv",
+			"spots": [
+				[
+					6.5,
+					13.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					15.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					18.0,
+					13.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "carlos",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						24.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "watch_tv",
+					"at": [
+						6.5,
+						13.6
+					],
+					"facing": "down",
+					"duration": [
+						10,
+						12
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						6.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						18.0,
+						13.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						17.5,
+						7.6
+					],
+					"facing": "down",
+					"duration": [
+						1,
+						2
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				12.6,
+				2.4
+			],
+			"facing": 169,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				19.4,
+				2.4
+			],
+			"facing": 11,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			7.6
+		],
+		[
+			28.5,
+			7.6
+		]
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "sculpture"
+		},
+		"secondary": [
+			{
+				"type": "no_alarm"
+			},
+			{
+				"type": "hide_undetected"
+			}
+		]
+	}
+}

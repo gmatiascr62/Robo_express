@@ -1,0 +1,541 @@
+{
+	"id": "m30",
+	"neighborhood": "exclusivo",
+	"number": 5,
+	"title": "El guardaespaldas",
+	"description": "Valentina contrató a Gorila, un guardaespaldas rapidísimo que no deja de mirar. La corona de la diva está en su dormitorio.",
+	"time_limit": 105,
+	"hints": [
+		"Gorila corre más que vos: si te ve, escondete enseguida.",
+		"Cuando Gorila entrena en el gimnasio, el pasillo de la izquierda queda libre.",
+		"¡Tenés la corona! No dejes que Gorila te alcance."
+	],
+	"layout": [
+		"##############################################",
+		"#~~~~~~~~~~#.............#..........#,,,,,,,,#",
+		"#~~~~~~~~~~#.............#..........#,,,,,,,,#",
+		"#~~~~~~~~~~#.............#..........#,,,,,,,,#",
+		"#~~~~~~~~~~#.............#..........#,,,,,,,,#",
+		"#~~~~~~~~~~#.............#..........#,,,,,,,,#",
+		"#~~~~~~~~~~#.............#..........#,,,,,,,,#",
+		"#####..##########..###########..########..####",
+		"#............................................#",
+		"#............................................#",
+		"#####..######..###..#####..##########..#######",
+		"#~~~~~~~~~~#;;;;;#..#..........#~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#;;;;;#..#..........#~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#;;;;;#..#..........#~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#;;;;;#..#..........#~~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#;;;;;#..#..........#~~~~~~~~~~~~~#",
+		"##################EE##########################",
+		"##############################################"
+	],
+	"player_start": [
+		19.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				17,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				16,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				12,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				24,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				22,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "table",
+			"rect": [
+				26,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "shoe_rack",
+			"rect": [
+				35,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				30,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				37,
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				44,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				40,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				16,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				12,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				28,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				24,
+				13,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				21,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				32,
+				13,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				34,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				43,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				37,
+				15,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				5,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				17,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				30,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				40,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				13,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				25,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				37,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "crown",
+			"spots": [
+				[
+					6.0,
+					2.4
+				],
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					34.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "gold_record",
+			"spots": [
+				[
+					12.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "trophy",
+			"spots": [
+				[
+					27.0,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					5.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					29.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					13.0,
+					14.6
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "valentina",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						18.0,
+						5.4
+					],
+					"facing": "up",
+					"duration": [
+						12,
+						16
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						6.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						39.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				}
+			]
+		},
+		{
+			"id": "gorila",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						27.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						10,
+						14
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						6.5,
+						9.6
+					],
+					"facing": "down",
+					"duration": [
+						2,
+						3
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						26.0,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "walk",
+					"at": [
+						40.5,
+						8.6
+					],
+					"facing": "down",
+					"duration": [
+						2,
+						3
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "crown"
+		},
+		"secondary": [
+			{
+				"type": "not_discovered"
+			},
+			{
+				"type": "loot_value",
+				"value": 5500
+			}
+		]
+	}
+}

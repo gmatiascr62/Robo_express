@@ -1,0 +1,475 @@
+{
+	"id": "m29",
+	"neighborhood": "exclusivo",
+	"number": 4,
+	"title": "Cocina de autor",
+	"description": "Gastón no sale de su cocina y Pimienta, su perra, ladra a cualquiera que pase por el comedor. El violín antiguo está en la sala de música.",
+	"time_limit": 100,
+	"hints": [
+		"Gastón casi no sale de la cocina, pero ve el comedor por la puerta lateral.",
+		"Pimienta ladra desde el comedor: no pases cuando te mira.",
+		"¡Tenés el violín! A la salida, sin desafinar."
+	],
+	"layout": [
+		"#######################################",
+		"#............#,,,,,,,,,,,#............#",
+		"#.............,,,,,,,,,,,#............#",
+		"#.............,,,,,,,,,,,#............#",
+		"#............#,,,,,,,,,,,#............#",
+		"#............#,,,,,,,,,,,#............#",
+		"#............#,,,,,,,,,,,#............#",
+		"######..##########..###########..######",
+		"#.....................................#",
+		"#.....................................#",
+		"#####..#####..##..##########..#########",
+		"#~~~~~~~~~~#..#;;;;#..................#",
+		"#~~~~~~~~~~#..#;;;;#..................#",
+		"#~~~~~~~~~~#..#;;;;#..................#",
+		"#~~~~~~~~~~#..#;;;;#..................#",
+		"#~~~~~~~~~~#..#;;;;#..................#",
+		"############EE#########################",
+		"#######################################"
+	],
+	"player_start": [
+		13.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "dresser",
+			"rect": [
+				10,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				5,
+				3,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				14,
+				1,
+				8,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				24,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				18,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				30,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				30,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				26,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				37,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				35,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				13,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				5,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				18,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				15,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				27,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				24,
+				12,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				20,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				37,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				35,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				6,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				18,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				31,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				13,
+				2,
+				1,
+				2
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "violin",
+			"spots": [
+				[
+					26.0,
+					11.6
+				],
+				[
+					28.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "crown",
+			"spots": [
+				[
+					3.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "gold_record",
+			"spots": [
+				[
+					26.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					11.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					10.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					16.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "phone",
+			"spots": [
+				[
+					18.0,
+					2.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "gaston",
+			"routine": [
+				{
+					"action": "snack",
+					"at": [
+						18.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						16,
+						20
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						24.5,
+						3.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						11.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						26.0,
+						11.6
+					],
+					"facing": "down",
+					"duration": [
+						4,
+						6
+					]
+				}
+			]
+		}
+	],
+	"dogs": [
+		{
+			"type": "ladrador",
+			"name": "Pimienta",
+			"routine": [
+				{
+					"at": [
+						2.5,
+						3.5
+					],
+					"facing": "right",
+					"duration": [
+						3,
+						5
+					]
+				},
+				{
+					"at": [
+						11.5,
+						4.5
+					],
+					"facing": "left",
+					"duration": [
+						3,
+						5
+					]
+				}
+			]
+		}
+	],
+	"events": {
+		"count": [
+			0,
+			0
+		],
+		"pool": []
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "violin"
+		},
+		"secondary": [
+			{
+				"type": "dog_silent"
+			},
+			{
+				"type": "loot_value",
+				"value": 5000
+			}
+		]
+	}
+}

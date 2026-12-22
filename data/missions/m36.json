@@ -1,0 +1,592 @@
+{
+	"id": "m36",
+	"neighborhood": "exclusivo",
+	"number": 11,
+	"title": "Corte total",
+	"description": "Tormenta en el barrio: la luz va y viene en la mansión de Alfonso y Valentina. La corona está en la galería, entre cámaras que se apagan.",
+	"time_limit": 105,
+	"hints": [
+		"Cada corte de luz es una oportunidad: tené el camino pensado.",
+		"Con luz, las cámaras de la galería vuelven a funcionar.",
+		"¡Tenés la corona! Salí antes del próximo relámpago."
+	],
+	"layout": [
+		"#############################################",
+		"#~~~~~~~~~#............#~~~~~~~~~~~#,,,,,,,,#",
+		"#~~~~~~~~~#............#~~~~~~~~~~~#,,,,,,,,#",
+		"#~~~~~~~~~#............#~~~~~~~~~~~#,,,,,,,,#",
+		"#~~~~~~~~~#............#~~~~~~~~~~~#,,,,,,,,#",
+		"#~~~~~~~~~#............#~~~~~~~~~~~#,,,,,,,,#",
+		"#~~~~~~~~~#............#~~~~~~~~~~~#,,,,,,,,#",
+		"####..##########..##########..#########..####",
+		"#...........................................#",
+		"#...........................................#",
+		"#####..#####..##..#######..##########..######",
+		"#~~~~~~~~~~#..#;;;;;#..........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#..........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#..........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#..........#~~~~~~~~~~~~#",
+		"#~~~~~~~~~~#..#;;;;;#..........#~~~~~~~~~~~~#",
+		"############EE###############################",
+		"#############################################"
+	],
+	"player_start": [
+		13.0,
+		12.0
+	],
+	"furniture": [
+		{
+			"type": "bed",
+			"rect": [
+				1,
+				1,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				3,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				8,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				4,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"type": "tv_stand",
+			"rect": [
+				15,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "sofa",
+			"rect": [
+				15,
+				4,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				11,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				22,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				20,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				28,
+				1,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				24,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				33,
+				1,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				24,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"type": "counter",
+			"rect": [
+				36,
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"type": "fridge",
+			"rect": [
+				43,
+				1,
+				1,
+				2
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				39,
+				3,
+				2,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				4,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				9,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "plant",
+			"rect": [
+				1,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "toilet",
+			"rect": [
+				19,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bathtub",
+			"rect": [
+				15,
+				15,
+				2,
+				1
+			]
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				28,
+				15,
+				3,
+				1
+			]
+		},
+		{
+			"type": "table",
+			"rect": [
+				24,
+				13,
+				4,
+				1
+			]
+		},
+		{
+			"type": "plant",
+			"rect": [
+				21,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "bed",
+			"rect": [
+				32,
+				13,
+				2,
+				3
+			],
+			"hide": true
+		},
+		{
+			"type": "nightstand",
+			"rect": [
+				34,
+				15,
+				1,
+				1
+			]
+		},
+		{
+			"type": "wardrobe",
+			"rect": [
+				42,
+				15,
+				2,
+				1
+			],
+			"hide": true
+		},
+		{
+			"type": "dresser",
+			"rect": [
+				37,
+				15,
+				2,
+				1
+			]
+		}
+	],
+	"doors": [
+		{
+			"rect": [
+				4,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				28,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				39,
+				7,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				5,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				16,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				25,
+				10,
+				2,
+				1
+			]
+		},
+		{
+			"rect": [
+				37,
+				10,
+				2,
+				1
+			]
+		}
+	],
+	"items": [
+		{
+			"id": "crown",
+			"spots": [
+				[
+					29.5,
+					2.4
+				],
+				[
+					25.0,
+					4.4
+				]
+			]
+		},
+		{
+			"id": "jeweled_egg",
+			"spots": [
+				[
+					34.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "diamond",
+			"spots": [
+				[
+					3.5,
+					2.4
+				]
+			]
+		},
+		{
+			"id": "rare_stamp",
+			"spots": [
+				[
+					5.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "vase",
+			"spots": [
+				[
+					29.5,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "perfume",
+			"spots": [
+				[
+					16.0,
+					14.6
+				]
+			]
+		},
+		{
+			"id": "violin",
+			"spots": [
+				[
+					11.5,
+					2.4
+				]
+			]
+		}
+	],
+	"owners": [
+		{
+			"id": "alfonso",
+			"routine": [
+				{
+					"action": "watch_tv",
+					"at": [
+						16.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						10,
+						14
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						5.5,
+						14.6
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						29.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				}
+			]
+		},
+		{
+			"id": "valentina",
+			"routine": [
+				{
+					"action": "wait",
+					"at": [
+						5.0,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						8,
+						10
+					]
+				},
+				{
+					"action": "snack",
+					"at": [
+						38.5,
+						2.4
+					],
+					"facing": "up",
+					"duration": [
+						4,
+						6
+					]
+				},
+				{
+					"action": "wait",
+					"at": [
+						26.0,
+						12.6
+					],
+					"facing": "down",
+					"duration": [
+						6,
+						8
+					]
+				}
+			]
+		}
+	],
+	"cameras": [
+		{
+			"at": [
+				24.4,
+				2.4
+			],
+			"facing": 17,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		},
+		{
+			"at": [
+				34.6,
+				2.4
+			],
+			"facing": 163,
+			"sweep": 60,
+			"speed": 25,
+			"range": 380,
+			"fov": 45
+		}
+	],
+	"alarm_lights": [
+		[
+			2.5,
+			8.6
+		],
+		[
+			41.5,
+			8.6
+		]
+	],
+	"events": {
+		"count": [
+			3,
+			3
+		],
+		"pool": [
+			"power_cut",
+			"power_cut",
+			"phone",
+			"alarm_clock"
+		],
+		"points": {
+			"phone": [
+				16.5,
+				3.5
+			],
+			"visitor": [
+				12.5,
+				9.6
+			],
+			"alarm_clock": [
+				5.5,
+				3.5
+			]
+		}
+	},
+	"objectives": {
+		"main": {
+			"type": "steal_item",
+			"item": "crown"
+		},
+		"secondary": [
+			{
+				"type": "not_discovered"
+			},
+			{
+				"type": "loot_value",
+				"value": 6000
+			}
+		]
+	}
+}
