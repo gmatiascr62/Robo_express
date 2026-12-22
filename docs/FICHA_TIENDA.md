@@ -77,8 +77,8 @@ también esta traducción en Play Console (Presencia en la tienda → Traduccion
 > 📵 Plays offline. Free, with optional ads that give extra rewards.
 > Full-screen ads are few and only appear between missions.
 
-Las capturas de `store/screenshots/` están en español; para la ficha en inglés se pueden
-sacar con `SHOT_LANG=en SHOT_ONLY=store` (ver PRUEBAS_MANUALES.md).
+Capturas: `store/screenshots/` (español) y `store/screenshots/en/` (las mismas 8 en inglés,
+para la ficha en inglés). Se regeneran con `SHOT_LANG=en SHOT_ONLY=store` (ver PRUEBAS_MANUALES.md).
 
 El juego tiene 50 misiones en 3 barrios (Tranquilo 10, Residencial 15, Exclusivo 25); si se
 quiere, la descripción puede decir "50 misiones".
