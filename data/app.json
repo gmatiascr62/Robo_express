@@ -1,6 +1,6 @@
 {
 	"_doc": "Datos de la app. privacy_url: dirección pública de la política de privacidad (vacía = el botón no aparece). credits: texto de créditos.",
-	"privacy_url": "",
+	"privacy_url": "https://robo-express.web.app/privacidad",
 	"credits": [
 		"Robo Express",
 		"Diseño, programación, arte y sonido: equipo de Robo Express.",

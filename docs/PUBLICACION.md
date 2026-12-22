@@ -88,10 +88,9 @@ Una sola vez, en tu cuenta:
 4. En GitHub, repo → **Settings → Secrets and variables → Actions**:
    - pestaña **Secrets** → New repository secret `FIREBASE_SERVICE_ACCOUNT_ROBO_EXPRESS` = el contenido
      completo del JSON. Después borrá el archivo de tu computadora.
-   - pestaña **Variables** → New repository variable `FIREBASE_PROJECT_ID` = el ID del paso 1.
 5. Actions → **Sitio web (Firebase Hosting)** → Run workflow.
 
-Queda en `https://<ID>.web.app/privacidad`. Esa URL va en Play Console y en `data/app.json` →
+El proyecto es `robo-express` (ya está escrito en el workflow). Queda en `https://robo-express.web.app/privacidad`. Esa URL va en Play Console y en `data/app.json` →
 `privacy_url` (así aparece el botón **POLÍTICA DE PRIVACIDAD** en Ajustes).
 Cuando tengas AdMob, el archivo `web/app-ads.txt` se agrega en esta misma carpeta.
 

@@ -2,10 +2,12 @@ name: Sitio web (Firebase Hosting)
 
 # Publica la carpeta web/ (política de privacidad y, más adelante, app-ads.txt)
 # en Firebase Hosting cada vez que algo de web/ llega a main.
-# Necesita (ver docs/PUBLICACION.md, sección "Sitio web"):
-#   - variable del repo FIREBASE_PROJECT_ID (ID del proyecto de Firebase)
-#   - secret FIREBASE_SERVICE_ACCOUNT_ROBO_EXPRESS (JSON de la cuenta de servicio)
-# Si faltan, el workflow termina sin publicar nada.
+# Proyecto de Firebase: robo-express (https://robo-express.web.app).
+# Necesita el secret FIREBASE_SERVICE_ACCOUNT_ROBO_EXPRESS (JSON de la cuenta de
+# servicio, ver docs/PUBLICACION.md sección 6). Si falta, termina sin publicar.
+
+env:
+  FIREBASE_PROJECT: robo-express
 
 on:
   push:
@@ -22,10 +24,9 @@ jobs:
         id: cfg
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ROBO_EXPRESS }}
-          PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
         run: |
-          if [ -z "$SA" ] || [ -z "$PROJECT" ]; then
-            echo "::notice::Falta FIREBASE_PROJECT_ID o FIREBASE_SERVICE_ACCOUNT_ROBO_EXPRESS: no se publica."
+          if [ -z "$SA" ]; then
+            echo "::notice::Falta el secret FIREBASE_SERVICE_ACCOUNT_ROBO_EXPRESS: no se publica."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -36,5 +37,5 @@ jobs:
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ROBO_EXPRESS }}
-          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          projectId: ${{ env.FIREBASE_PROJECT }}
           channelId: live
