@@ -315,7 +315,13 @@ jobs:
           unzip -l "$aab" | grep -q "data/missions/m10.json" || { echo "Faltan los JSON de data/ en el AAB"; exit 1; }
           unzip -l "$aab" | grep -q "data/licenses/poing_godot_admob.txt" || { echo "Falta la licencia de Poing en el AAB"; exit 1; }
           unzip -l "$aab" | grep -q "data/licenses/godot_google_play_billing.txt" || { echo "Falta la licencia de Play Billing en el AAB"; exit 1; }
-          curl -sSL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          # A veces la descarga llega cortada: reintentar y comprobar que sea un jar válido.
+          for i in 1 2 3; do
+            curl -fsSL --retry 3 -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar \
+              && unzip -tq /tmp/bundletool.jar > /dev/null && break
+            echo "bundletool: descarga inválida, reintento $i"; sleep 5
+          done
+          unzip -tq /tmp/bundletool.jar > /dev/null
           java -jar /tmp/bundletool.jar dump manifest --bundle "$aab" > /tmp/manifest.xml
           grep -oE 'package="[^"]+"|versionCode="[^"]+"|versionName="[^"]+"|minSdkVersion="[^"]+"|targetSdkVersion="[^"]+"|android:debuggable="[^"]+"' /tmp/manifest.xml | sort -u
           ! grep -q 'android:debuggable="true"' /tmp/manifest.xml
