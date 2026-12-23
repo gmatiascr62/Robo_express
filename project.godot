@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Robo Express"
 config/description="Juego de sigilo y humor: robá, escondete y escapá."
-config/version="0.10.1"
+config/version="0.10.2"
 run/main_scene="res://scenes/ui/splash_screen.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.4", "GL Compatibility")
