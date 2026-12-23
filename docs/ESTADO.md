@@ -126,7 +126,7 @@ Detalle técnico en `docs/ANUNCIOS.md`.
 | Intersticiales solo al salir de resultados; nunca en misión, pausa, inicio, tras bonificado ni tutorial | ✅ |
 | Sin intersticiales en las 3 primeras misiones; 1 cada 3; 5 min; 4 por sesión; sin banners | ✅ |
 | Navegación nunca bloqueada por un intersticial | ✅ |
-| Compra "quitar anuncios" (Play Billing) | 🟡 solo interfaz y campo de guardado, **sin implementar ni simular** |
+| Compra "quitar anuncios" (Play Billing) | 🟡 implementada en la versión 13 (0.11.0) con godot-google-play-billing 3.3.0; falta probar una compra real con una cuenta de tester de licencias |
 | Consentimiento UMP (incluye rechazo) y cambio desde Ajustes | ✅ código; 🟡 no probado en dispositivo |
 | Política de privacidad, seguridad de datos, público objetivo, lista de datos del SDK | 🟡 borradores en `docs/` (requieren revisión legal) |
 | Solo anuncios de prueba; modo sin SDK en PC; desactivar por configuración; registro de eventos | ✅ |
@@ -339,7 +339,7 @@ un poco de reverb; sin grabaciones de terceros) y guardados como OGG en `assets/
 
 ## Pendiente
 
-- **Fase 4 (resto):** compra "quitar anuncios" con Play Billing; revisión legal de la política.
+- **Fase 4 (resto):** probar en un dispositivo la compra "quitar anuncios" (versión 13); revisión legal de la política.
 - **Fase 5 (resto):** arte y audio finales, medir rendimiento en un teléfono, balance jugando.
 - **Para publicar (lo hace el dueño de la cuenta):** clave de subida y secrets, cuenta de Play Console, IDs reales de AdMob, política publicada en una URL (ver `docs/PUBLICACION.md`).
 

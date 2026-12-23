@@ -6,6 +6,7 @@
 		"Diseño, programación, arte y sonido: equipo de Robo Express.",
 		"Hecho con Godot Engine (licencia MIT).",
 		"Anuncios: Google Mobile Ads SDK y User Messaging Platform (Google).",
-		"Puente Godot–AdMob: godot-admob-android de Poing Studios (licencia MIT)."
+		"Puente Godot–AdMob: godot-admob-android de Poing Studios (licencia MIT).",
+		"Compras: Google Play Billing Library (Google) y godot-google-play-billing (licencia MIT)."
 	]
 }

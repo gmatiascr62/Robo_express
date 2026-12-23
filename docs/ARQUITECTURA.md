@@ -17,6 +17,7 @@
 | `GameState` | `autoload/game_state.gd` | Dinero, estrellas, desbloqueos, mejoras y ajustes; usa `Progression` |
 | `Sfx` | `autoload/sfx.gd` | Efectos de sonido provisorios sintetizados |
 | `Music` | `autoload/music.gd` | Tres capas de música sincronizadas (bus `Music`), fundido de 0,8 s entre estados |
+| `Billing` | `autoload/billing.gd` | Compra única "quitar anuncios" con Google Play Billing (solo Android con el plugin); restaura al iniciar |
 | `Lang` | `autoload/lang.gd` | Idioma: carga `data/i18n/en.json` y elige español o inglés según el teléfono o Ajustes |
 
 ## Idiomas

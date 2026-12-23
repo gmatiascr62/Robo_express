@@ -39,6 +39,8 @@ func _build(box: VBoxContainer) -> void:
 		var consent := UiTheme.button("PRIVACIDAD DE ANUNCIOS", AdManager.change_consent, 400)
 		consent.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		v.add_child(consent)
+	# "Quitar anuncios" + "Restaurar compras" (hidden where Billing is unavailable).
+	v.add_child(RemoveAdsOffer.new())
 	var links := HBoxContainer.new()
 	links.alignment = BoxContainer.ALIGNMENT_CENTER
 	links.add_theme_constant_override("separation", 20)
@@ -164,7 +166,11 @@ static func credits_text() -> String:
 	var poing := FileAccess.get_file_as_string("res://data/licenses/poing_godot_admob.txt")
 	if poing != "":
 		out += "\n── godot-admob-android (Poing Studios) ──\n" + poing
+	var billing := FileAccess.get_file_as_string("res://data/licenses/godot_google_play_billing.txt")
+	if billing != "":
+		out += "\n── godot-google-play-billing ──\n" + billing
 	out += "\n" + Loc.t("Google Mobile Ads SDK: sujeto a las condiciones de Google (developers.google.com/admob/terms).")
+	out += "\n" + Loc.t("Google Play Billing Library: sujeta a las condiciones de Google (developer.android.com/google/play/billing).")
 	return out
 
 

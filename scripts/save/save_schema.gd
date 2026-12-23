@@ -22,7 +22,7 @@ static func default_data() -> Dictionary:
 			"rewarded_count": 0,
 			"last_interstitial_unix": 0,
 			"missions_since_interstitial": 0,
-			# Only ever set by a verified Play Billing purchase (not implemented yet).
+			# Only ever set by the Billing autoload from what Google Play reports.
 			"remove_ads_owned": false,
 		},
 		"stats": {"missions_finished": 0, "missions_escaped": 0},

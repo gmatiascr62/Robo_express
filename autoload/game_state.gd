@@ -18,7 +18,11 @@ func save() -> void:
 
 
 func reset_progress() -> void:
+	# A Google Play purchase is not "progress": it survives a reset (and is
+	# re-checked with Google Play at every start anyway).
+	var owned := bool(data.get("ads", {}).get("remove_ads_owned", false))
 	data = SaveSchema.default_data()
+	data["ads"]["remove_ads_owned"] = owned
 	save()
 
 

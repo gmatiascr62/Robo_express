@@ -1,5 +1,6 @@
 extends ScreenBase
-## TIENDA: three permanent upgrades bought with money only.
+## TIENDA: three permanent upgrades bought with in-game money only, plus the
+## optional real-money "Quitar anuncios" (RemoveAdsOffer, Google Play).
 
 const UPGRADES := [
 	{"kind": "backpack", "name": "Mochila", "desc": "Más espacio para el botín"},
@@ -30,6 +31,10 @@ func _build(box: VBoxContainer) -> void:
 	var note := UiTheme.label("Las mejoras son permanentes y solo se compran con el dinero del juego.", 20, Color.WHITE, true)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(note)
+	# Real-money purchase (Google Play), only shown where Billing works.
+	var remove_ads := RemoveAdsOffer.new()
+	remove_ads.on_dark = true
+	box.add_child(remove_ads)
 	_refresh()
 
 

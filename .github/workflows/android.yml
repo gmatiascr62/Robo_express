@@ -112,6 +112,8 @@ jobs:
       GODOT_VERSION: 4.4.1
       ADMOB_PLUGIN_REPO: poingstudios/godot-admob-android
       ADMOB_PLUGIN_TAG: v4.1.0
+      BILLING_PLUGIN_REPO: godotengine/godot-google-play-billing
+      BILLING_PLUGIN_TAG: 3.3.0
     steps:
       - uses: actions/checkout@v4
 
@@ -135,7 +137,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-godot-${{ env.GODOT_VERSION }}-${{ env.ADMOB_PLUGIN_TAG }}
+          key: gradle-godot-${{ env.GODOT_VERSION }}-${{ env.ADMOB_PLUGIN_TAG }}-billing-${{ env.BILLING_PLUGIN_TAG }}
 
       - name: Descargar Godot y plantillas de exportación
         if: steps.cache-godot.outputs.cache-hit != 'true'
@@ -167,6 +169,23 @@ jobs:
           find addons/admob -maxdepth 4 | sort
           test -f addons/admob/android/bin/ads/poing_godot_admob_ads.gd
 
+      - name: Descargar el plugin de Google Play Billing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release download "$BILLING_PLUGIN_TAG" --repo "$BILLING_PLUGIN_REPO" \
+            --pattern "godot-google-play-billing.zip" --dir /tmp/billing
+          # Suma verificada al integrar 3.3.0 (Billing Library 9.1.0): si el archivo publicado cambia, falla.
+          echo "20d75623d6f337f08d8283c83098b73678d5f575e39247af5a8eb80588b18568  /tmp/billing/godot-google-play-billing.zip" | sha256sum -c -
+          unzip -o -q /tmp/billing/godot-google-play-billing.zip -d /tmp/billing/x
+          # Solo las librerías: el código GDScript propio está en autoload/billing.gd y addons/robo_billing.
+          grep -q 'billing-ktx:9.1.0' /tmp/billing/x/GodotGooglePlayBilling/export_plugin.gd
+          mkdir -p addons/billing/bin
+          cp -r /tmp/billing/x/GodotGooglePlayBilling/bin/debug /tmp/billing/x/GodotGooglePlayBilling/bin/release addons/billing/bin/
+          find addons/billing | sort
+          test -f addons/billing/bin/release/GodotGooglePlayBilling-release.aar
+
       - name: Configurar Android SDK y clave de depuración
         run: |
           set -e
@@ -197,6 +216,17 @@ jobs:
             android/build/config.gradle android/build/build.gradle android/build/settings.gradle \
             android/build/gradle/wrapper/gradle-wrapper.properties 2>/dev/null | head -30 || true
 
+      - name: Compilar con SDK 36
+        run: |
+          set -e
+          # Google Play exige un targetSdk reciente y la Play Billing Library 9 pide
+          # compileSdk 36; la plantilla de Godot 4.4.1 compila con 34. Vale para el
+          # APK de prueba y para el AAB de publicación.
+          ls "$ANDROID_HOME/platforms"
+          test -d "$ANDROID_HOME/platforms/android-36" || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+          sed -i -E 's/(compileSdk *: *)[0-9]+/\136/; s/(targetSdk *: *)[0-9]+/\136/' android/build/config.gradle
+          grep -nE "compileSdk|targetSdk|minSdk" android/build/config.gradle
+
       - name: Exportar APK con AdMob
         run: |
           rm -f build/robo_express_admob.apk
@@ -213,6 +243,8 @@ jobs:
           "$bt/aapt" dump badging "$apk" | grep -E "^package|sdkVersion|native-code"
           "$bt/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -A2 -E "APPLICATION_ID|PoingGodotAdMob\"" | head -20
           "$bt/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -q "com.google.android.gms.ads.APPLICATION_ID"
+          "$bt/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -q "com.android.vending.BILLING" || { echo "Falta Play Billing en el APK"; exit 1; }
+          "$bt/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -A2 "GodotGooglePlayBilling" | head -6
           unzip -l "$apk" | grep -c "classes" 
           echo "APK OK: $(du -h "$apk" | cut -f1)"
 
@@ -226,15 +258,6 @@ jobs:
       # los secrets ROBO_UPLOAD_*; sin ellos usa una clave temporal (no sirve para
       # Play). Los IDs reales de AdMob solo se usan al lanzarlo a mano con
       # "ids_reales"; en cualquier otro caso quedan los de prueba de Google.
-      - name: Preparar compilación de publicación (SDK 36)
-        run: |
-          set -e
-          # Google Play exige un targetSdk reciente; la plantilla de Godot 4.4.1 compila con 34.
-          ls "$ANDROID_HOME/platforms"
-          test -d "$ANDROID_HOME/platforms/android-36" || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
-          sed -i -E 's/(compileSdk *: *)[0-9]+/\136/; s/(targetSdk *: *)[0-9]+/\136/' android/build/config.gradle
-          grep -nE "compileSdk|targetSdk|minSdk" android/build/config.gradle
-
       - name: Exportar AAB de publicación
         id: aab
         env:
@@ -291,10 +314,19 @@ jobs:
           unzip -l "$aab" | grep -E "base/lib/arm64-v8a/|base/lib/armeabi-v7a/|BundleConfig" | head -10
           unzip -l "$aab" | grep -q "data/missions/m10.json" || { echo "Faltan los JSON de data/ en el AAB"; exit 1; }
           unzip -l "$aab" | grep -q "data/licenses/poing_godot_admob.txt" || { echo "Falta la licencia de Poing en el AAB"; exit 1; }
-          curl -sSL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          unzip -l "$aab" | grep -q "data/licenses/godot_google_play_billing.txt" || { echo "Falta la licencia de Play Billing en el AAB"; exit 1; }
+          # A veces la descarga llega cortada: reintentar y comprobar que sea un jar válido.
+          for i in 1 2 3; do
+            curl -fsSL --retry 3 -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar \
+              && unzip -tq /tmp/bundletool.jar > /dev/null && break
+            echo "bundletool: descarga inválida, reintento $i"; sleep 5
+          done
+          unzip -tq /tmp/bundletool.jar > /dev/null
           java -jar /tmp/bundletool.jar dump manifest --bundle "$aab" > /tmp/manifest.xml
           grep -oE 'package="[^"]+"|versionCode="[^"]+"|versionName="[^"]+"|minSdkVersion="[^"]+"|targetSdkVersion="[^"]+"|android:debuggable="[^"]+"' /tmp/manifest.xml | sort -u
           ! grep -q 'android:debuggable="true"' /tmp/manifest.xml
+          grep -q "com.android.vending.BILLING" /tmp/manifest.xml || { echo "Falta Play Billing en el AAB"; exit 1; }
+          grep -q "org.godotengine.plugin.v2.GodotGooglePlayBilling" /tmp/manifest.xml || { echo "Falta el plugin de Play Billing en el AAB"; exit 1; }
           grep -A1 "com.google.android.gms.ads.APPLICATION_ID" /tmp/manifest.xml | grep -oE 'ca-app-pub-[0-9]{4}' | head -1
           if [ "$EXPECT_ADS" = "prueba" ]; then
             grep -q "ca-app-pub-3940256099942544~3347511713" /tmp/manifest.xml
