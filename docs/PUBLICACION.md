@@ -92,7 +92,10 @@ Una sola vez, en tu cuenta:
 
 El proyecto es `robo-express` (ya está escrito en el workflow). Queda en `https://robo-express.web.app/privacidad`. Esa URL va en Play Console y en `data/app.json` →
 `privacy_url` (así aparece el botón **POLÍTICA DE PRIVACIDAD** en Ajustes).
-Cuando tengas AdMob, el archivo `web/app-ads.txt` se agrega en esta misma carpeta.
+`web/app-ads.txt` (cuenta de AdMob `pub-8878320080163734`) se publica en
+`https://robo-express.web.app/app-ads.txt`. AdMob lo busca en el sitio web de la ficha de Play
+(Configuración de la tienda → sitio web: `https://robo-express.web.app`) y lo verifica cuando la app
+está publicada; puede tardar hasta 24 h en marcarse como verificado.
 
 ## Qué está verificado
 
