@@ -21,9 +21,10 @@ El progreso se guarda **solo en el dispositivo** (archivo local del juego) y no 
 - Dinero, estrellas, misiones completadas, mejoras compradas.
 - Volúmenes de música y efectos.
 - Contadores de anuncios: cuántos bonificados se vieron hoy, cuántas misiones pasaron desde el
-  último intersticial, y si se compró "quitar anuncios" (cuando exista esa compra).
+  último intersticial, y si se compró "quitar anuncios".
 
-Desinstalar la app o usar **Ajustes → BORRAR PROGRESO** elimina estos datos.
+Desinstalar la app o usar **Ajustes → BORRAR PROGRESO** elimina estos datos. La compra "quitar
+anuncios" no se pierde: queda en la cuenta de Google Play y se restaura sola.
 No tenemos servidores propios ni recibimos estos datos.
 
 ## 3. Anuncios (Google AdMob)
@@ -69,13 +70,25 @@ orientación parental). [Revisar según el público objetivo declarado en Play C
 
 ## 7. Compras
 
-[Cuando exista la compra "Quitar anuncios":] La compra la procesa Google Play. Nosotros no
-recibimos datos de pago; solo se guarda en el dispositivo si la compra está activa.
+Única compra opcional: **"Quitar anuncios"** (pago único). Quita los anuncios de pantalla
+completa entre misiones; los bonificados siguen siendo opcionales. No da ventajas en el juego.
+
+- La procesa **Google Play** (Google Play Billing Library). Pago, cuenta y medios de pago los
+  gestiona Google.
+- **No recibimos datos de pago ni personales** y no tenemos servidores: el juego solo le pregunta a
+  Google Play, desde el dispositivo, si la cuenta tiene la compra, y guarda en el dispositivo si
+  está activa. Se restaura sola al reinstalar o en otro dispositivo (también con
+  **RESTAURAR COMPRAS**).
+- Los reembolsos se piden a Google Play.
+
+La versión publicada (`web/privacidad.html`, https://robo-express.web.app/privacidad) es la que
+vale; este archivo es el borrador de referencia.
 
 ## 8. Permisos de Android
 
 - **Internet y estado de red:** para cargar anuncios.
 - **Identificador de publicidad (`AD_ID`):** lo declara el SDK de anuncios.
+- **Facturación de Google Play (`com.android.vending.BILLING`):** para la compra "Quitar anuncios".
 [Revisar la lista final de permisos del APK/AAB de publicación.]
 
 ## 9. Derechos

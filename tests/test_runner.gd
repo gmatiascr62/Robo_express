@@ -12,10 +12,12 @@ const SUITES := [
 	"res://tests/unit/test_phase2_rules.gd",
 	"res://tests/unit/test_phase3_rules.gd",
 	"res://tests/unit/test_ad_policy.gd",
+	"res://tests/unit/test_purchase_rules.gd",
 	"res://tests/integration/test_mission.gd",
 	"res://tests/integration/test_phase2.gd",
 	"res://tests/integration/test_phase3.gd",
 	"res://tests/integration/test_ads.gd",
+	"res://tests/integration/test_billing.gd",
 	"res://tests/integration/test_tutorial.gd",
 	"res://tests/unit/test_i18n.gd",
 ]

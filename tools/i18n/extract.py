@@ -16,6 +16,7 @@ CODE_DIRS = ["scripts", "autoload"]
 SKIP_FILES = {"scripts/monetization/admob_provider.gd", "scripts/missions/progression.gd",
               "scripts/core/loc.gd", "scripts/save/save_schema.gd", "autoload/save_manager.gd",
               "autoload/game_data.gd", "autoload/sfx.gd", "autoload/music.gd", "autoload/ad_manager.gd",
+              "autoload/billing.gd", "scripts/monetization/purchase_rules.gd",
               "scripts/houses/house_builder.gd", "scripts/player/character_visual.gd"}
 LITERAL = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 IGNORE = {
@@ -24,7 +25,8 @@ IGNORE = {
     "★ ", "being searched", "this can be stolen", "watch an ad for money", "restore purchases",
     "simulated failure", " = interactive overlay, ", "Provider", "Button", "PanelContainer", "Label",
     "Misión no encontrada: %s", "Falta el catálogo de traducciones: %s", "\n\n── Godot Engine ──\n",
-    "\n── godot-admob-android (Poing Studios) ──\n", "Quitar anuncios", "%d", "%d/%d", "%d:%02d",
+    "\n── godot-admob-android (Poing Studios) ──\n", "\n── godot-google-play-billing ──\n",
+    "%d", "%d/%d", "%d:%02d",
     "%s-%d-%d", "E", "Z",
 }
 

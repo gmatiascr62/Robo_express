@@ -222,3 +222,5 @@ func test_credits_include_required_licenses() -> void:
 	r.check(text.contains("Godot Engine"), "credits name Godot")
 	r.check(text.contains("Permission is hereby granted"), "MIT notice included")
 	r.check(text.contains("Poing Studios"), "AdMob bridge credited with its license")
+	r.check(text.contains("godot-google-play-billing"), "Play Billing plugin credited with its license")
+	r.check(text.contains("Copyright (c) 2020 Godot Engine contributors"), "Play Billing MIT notice included")

@@ -24,9 +24,10 @@ UI (resultados, tienda, ajustes) ──► AdManager (autoload) ──► AdProv
 | Proveedor base | `scripts/monetization/ad_provider.gd` | Interfaz (señales `*_loaded/failed/earned/shown/closed`). Sin anuncios. |
 | Simulado | `scripts/monetization/mock_ad_provider.gd` | Pantalla "ANUNCIO DE PRUEBA (SIMULADO)" (bonificado 5 s, intersticial 2 s). Modos automáticos para pruebas. |
 | AdMob | `scripts/monetization/admob_provider.gd` | Consentimiento UMP → inicialización → carga. Reintentos a los 10/30/60/120 s. |
-| Compra "quitar anuncios" | `scripts/monetization/billing_service.gd` | **Solo interfaz**, no implementada (ver abajo). |
+| Compra "quitar anuncios" | `autoload/billing.gd` (+ reglas en `scripts/monetization/purchase_rules.gd`) | Google Play Billing (ver abajo). |
 | Botón de oferta | `scripts/ui/rewarded_offer.gd` | "VER ANUNCIO: +$X · Opcional · quedan N hoy". Se oculta si no hay anuncio cargado o no quedan. |
-| Exportación | `addons/robo_admob/` | Plugin de exportación: agrega las librerías del SDK y el App ID al manifiesto. |
+| Botón de compra | `scripts/ui/remove_ads_offer.gd` | "QUITAR ANUNCIOS · precio" + "RESTAURAR COMPRAS" en Tienda y Ajustes. Oculto si Billing no está disponible. |
+| Exportación | `addons/robo_admob/`, `addons/robo_billing/` | Plugins de exportación: agregan las librerías del SDK de anuncios, el App ID y la Play Billing Library. |
 
 ### Cómo se elige el proveedor
 
@@ -137,20 +138,39 @@ Nunca se guardan en el repositorio. Plan:
 5. Para probar una compilación con IDs reales, registrar el dispositivo en `test_device_ids`
    o en la consola de AdMob: **nunca tocar anuncios reales propios**.
 
-## Compra "quitar anuncios" (preparada, no activa)
+## Compra "quitar anuncios" (Google Play Billing, desde la versión 13)
 
-`BillingService` define el producto `remove_ads` y `is_available()` devuelve `false`, así que la
-tienda no muestra ningún botón de compra. Ya existe el campo `ads.remove_ads_owned` en el guardado y
-`AdPolicy` bloquea los intersticiales cuando vale `true`.
+Producto de Play Console: **`remove_ads`**, producto único (no consumible). Plugin:
+[godot-google-play-billing](https://github.com/godotengine/godot-google-play-billing) 3.3.0
+(MIT, Play Billing Library 9.1.0, Godot 4.2+). CI descarga el ZIP, verifica su SHA-256 y copia solo
+las AAR a `addons/billing/bin/` (no se suben al repo); `addons/robo_billing/` las agrega a las
+exportaciones Gradle. El código GDScript es propio (`autoload/billing.gd`), así que en escritorio y
+en las pruebas no hace falta el plugin.
 
-Para activarla en la Fase 5 hará falta:
+Cómo funciona:
 
-- Un plugin de Google Play Billing para Godot 4.4 con licencia compatible.
-- Consultar compras al iniciar (**restaurar**) y marcar `remove_ads_owned` solo para compras en estado
-  `PURCHASED` y **reconocidas** (acknowledge) — idealmente verificadas en un servidor propio.
-- Debe quitar **solo los intersticiales**: los bonificados siguen disponibles como opción y no
-  da ninguna ventaja de juego.
-- No se simula la compra en ningún lado.
+- Al iniciar (Android con el plugin): conecta con Google Play, pide el precio de `remove_ads` y
+  consulta las compras de la cuenta. Eso **restaura** la compra al reinstalar o en otro
+  dispositivo, y la **quita** si Google Play ya no la devuelve (reembolso). Un error de red no
+  cambia nada.
+- `ads.remove_ads_owned` se pone en `true` **solo** si Google Play informa la compra en estado
+  `PURCHASED` **y reconocida** (acknowledged). Las compras nuevas se reconocen enseguida
+  (si no, Google las reembolsa a los 3 días) y se vuelve a consultar para confirmarlo.
+  Un pago **pendiente** no cuenta hasta que Google Play lo confirme.
+- Quita **solo los intersticiales** (`AdPolicy` → motivo `remove_ads`); los bonificados siguen
+  disponibles y la compra no da ventajas de juego.
+- **BORRAR PROGRESO** no borra la compra (no es progreso).
+- El botón aparece solo si Billing conectó y Google Play devolvió el precio; si no (escritorio,
+  sin Play Store, producto inactivo), no se muestra nada. "RESTAURAR COMPRAS" vuelve a consultar.
+- No hay verificación en un servidor propio (el juego no tiene servidores). La confirmación es la
+  de Google Play en el dispositivo.
+- No se simula la compra en ningún lado. Las pruebas automáticas solo comprueban las reglas con
+  respuestas de ejemplo (`tests/unit/test_purchase_rules.gd`) y que sin Google Play no aparezca nada
+  (`tests/integration/test_billing.gd`).
+
+Probarla de verdad: subir el AAB a la prueba interna, agregar la cuenta como **tester de licencias**
+(Play Console → Configuración → Pruebas de licencias) e instalar desde Play. Con esa cuenta Google
+muestra "Tarjeta de prueba: siempre se aprueba" y no cobra.
 
 ## Limitaciones conocidas
 

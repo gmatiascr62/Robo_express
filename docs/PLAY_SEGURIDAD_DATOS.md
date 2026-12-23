@@ -24,11 +24,22 @@ Los de Google: se gestionan desde la cuenta de Google / restableciendo el ID de 
 | Actividad en la app: interacciones con anuncios | Sí (SDK) | Sí, con Google | Publicidad, Analíticas | No |
 | Información y rendimiento de la app: registros de fallas y diagnóstico | Sí (SDK) | Sí, con Google | Analíticas, Prevención de fraude | No |
 | Información personal (nombre, correo, etc.) | No | No | — | — |
-| Información financiera | No (la compra futura la procesa Google Play) | No | — | — |
+| Información financiera: **historial de compras** | Sí (Google Play Billing Library: el juego consulta si la cuenta tiene "quitar anuncios") | No | Funcionalidad de la app | No (se consulta en cada inicio para restaurar la compra) |
+| Información financiera: datos de pago (tarjeta, etc.) | No (los gestiona Google Play; el juego nunca los ve) | No | — | — |
 | Fotos, audio, contactos, mensajes, salud, archivos | No | No | — | — |
 
 Verificar la tabla contra la página oficial de Google para la versión exacta del SDK
 (`play-services-ads` 24.9.0 en el plugin v4.1.0).
+
+**Historial de compras (desde la versión 13, 0.11.0):** Google pone el uso de la Play Billing Library
+como ejemplo de acceso a información financiera
+(https://developer.android.com/privacy-and-security/declare-data-use). El juego no envía nada a
+servidores propios (no tiene), pero se declara de forma conservadora: recolectado, **no**
+compartido, para funcionalidad de la app. El token de compra solo se usa en el dispositivo para
+confirmar la compra con Google Play.
+
+**Lo que se cargó en Play Console** (22/12/2026, versión 12): eliminación de datos = **No** (no hay
+forma de pedir que se borren los datos de Google desde el juego); público objetivo **18+**.
 
 ## Declaración de anuncios
 
@@ -40,7 +51,8 @@ Verificar la tabla contra la página oficial de Google para la versión exacta d
 
 Recomendación (decisión final del responsable):
 
-- **Público objetivo:** 13 años o más (13–15, 16–17, 18+). **No** seleccionar menores de 13:
+- **Público objetivo:** se declaró **solo 18+** en Play Console (para no entrar en el programa
+  de Familias ni en requisitos para adolescentes). Antes se sugería 13+. **No** seleccionar menores de 13:
   el juego no está diseñado para niños y usa anuncios personalizables. Si se incluyeran menores de
   13 habría que cumplir la política de Familias (SDK de anuncios certificado para familias,
   `tag_for_child_directed_treatment`, sin ID de publicidad, etc.), que no está implementado.
@@ -54,7 +66,9 @@ Recomendación (decisión final del responsable):
 - Temática: robos cómicos sin violencia explícita. No hay sangre, armas que se usen, lenguaje
   ofensivo, drogas, apuestas ni contenido sexual. Ser atrapado solo termina la misión.
 - Interacción entre usuarios, chat o contenido generado por usuarios: **no**.
-- Compras dentro de la app: **no** por ahora (sí cuando exista "quitar anuncios").
+- Compras dentro de la app: **sí** desde la versión 13 ("quitar anuncios", productos digitales).
+  Hay que volver a enviar el cuestionario con esa respuesta (Contenido de la app → Clasificación
+  de contenido) antes de publicar la versión 13. La versión 12 se clasificó con "no".
 - La clasificación resultante la decide el cuestionario; no está garantizada.
 
 ## Antes de enviar a revisión (checklist)

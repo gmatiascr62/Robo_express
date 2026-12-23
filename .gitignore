@@ -17,4 +17,6 @@ export_credentials.cfg
 
 # AdMob plugin binaries (downloaded by CI)
 /addons/admob/
+# Google Play Billing plugin binaries (downloaded by CI)
+/addons/billing/
 __pycache__/
